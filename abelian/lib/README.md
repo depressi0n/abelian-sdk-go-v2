@@ -1,5 +1,22 @@
 # The C Library of the Abelian Go SDK
 
+## Native error handling
+
+Every exported function returns a null pointer when argument decoding, an SDK
+operation, or result encoding fails. Recoverable Go panics within the call also
+return null. Callers must check for null before reading or freeing a result and
+treat it as a failed operation, never as an empty successful protobuf message.
+
+Successful results retain the existing C-allocated buffer: a four-byte native-endian
+signed length followed by the protobuf payload. A zero-length successful payload
+still has a non-null buffer. The caller frees each non-null result as before.
+Recovery does not contain native-library aborts or fatal Go runtime failures.
+
+With liboqs configured, run `go test -race ./abelian/lib` from the repository root
+to check malformed inputs, core errors, panic containment, descriptor errors, and
+root-seed counts, including the empty seed slots used by pseudonym accounts.
+Rebuild and redistribute native libraries to deliver these changes to FFI consumers.
+
 [![GitHub Release](https://img.shields.io/badge/Latest%20release-1.0.0-blue.svg)]()
 [![Made with Java](https://img.shields.io/badge/Powered%20by-Go-lightblue.svg)](https://www.java.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg)](https://opensource.org/licenses/MIT)

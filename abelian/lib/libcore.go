@@ -45,38 +45,36 @@ func packToRetData(data []byte) *C.char {
 	return (*C.char)(retData)
 }
 
-func panicIf(err error) {
-	if err != nil {
-		panic(err)
+// recoverResult contains unexpected Go panics within the C call. Expected errors
+// return NULL explicitly; no partially computed result may escape on failure.
+func recoverResult(result **C.char) {
+	if recover() != nil {
+		*result = nil
 	}
-}
-
-func ignore(args interface{}) {
-}
-
-func unmarshalArgs(argsData []byte, args protoreflect.ProtoMessage) {
-	err := proto.Unmarshal(argsData, args)
-	panicIf(err)
 }
 
 func marshalResultAndPackToRetData(result protoreflect.ProtoMessage) *C.char {
 	resultData, err := proto.Marshal(result)
-	panicIf(err)
-	return (*C.char)(packToRetData(resultData))
+	if err != nil {
+		return nil
+	}
+	return packToRetData(resultData)
 }
 
 //export GenerateEntropySeed
-func GenerateEntropySeed(argsData []byte) *C.char {
+func GenerateEntropySeed(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.GenerateEntropySeedArgs{}
-	unmarshalArgs(argsData, args)
-
-	// Prepare data.
-	ignore(args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Do real work.
 	entropySeed, err := abelian.GenerateEntropySeed()
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.GenerateEntropySeedResult{
@@ -86,17 +84,19 @@ func GenerateEntropySeed(argsData []byte) *C.char {
 }
 
 //export EntropySeedToMnemonics
-func EntropySeedToMnemonics(argsData []byte) *C.char {
+func EntropySeedToMnemonics(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.EntropySeedToMnemonicsArgs{}
-	unmarshalArgs(argsData, args)
-
-	// Prepare data.
-	ignore(args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Do real work.
 	mnemonics, err := abelian.EntropySeedToMnemonics(args.GetEntropySeed())
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.EntropySeedToMnemonicsResult{
@@ -106,17 +106,19 @@ func EntropySeedToMnemonics(argsData []byte) *C.char {
 }
 
 //export MnemonicsToEntropySeed
-func MnemonicsToEntropySeed(argsData []byte) *C.char {
+func MnemonicsToEntropySeed(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.MnemonicsToEntropySeedArgs{}
-	unmarshalArgs(argsData, args)
-
-	// Prepare data.
-	ignore(args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Do real work.
 	entropySeed, err := abelian.MnemonicsToEntropySeed(args.GetMnemonic())
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.MnemonicsToEntropySeedResult{
@@ -126,17 +128,19 @@ func MnemonicsToEntropySeed(argsData []byte) *C.char {
 }
 
 //export EntropySeedToCryptoSeed
-func EntropySeedToCryptoSeed(argsData []byte) *C.char {
+func EntropySeedToCryptoSeed(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.EntropySeedToCryptoSeedArgs{}
-	unmarshalArgs(argsData, args)
-
-	// Prepare data.
-	ignore(args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Do real work.
 	SpendKeyRootSeed, SerialNoKeyRootSeed, DetectorRootKey, ViewKeyRootSeed, err := abelian.EntropySeedToCryptoSeed(args.GetEntropySeed())
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.EntropySeedToCryptoSeedResult{
@@ -149,17 +153,19 @@ func EntropySeedToCryptoSeed(argsData []byte) *C.char {
 }
 
 //export MnemonicsToCryptoSeed
-func MnemonicsToCryptoSeed(argsData []byte) *C.char {
+func MnemonicsToCryptoSeed(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.MnemonicsToCryptoSeedArgs{}
-	unmarshalArgs(argsData, args)
-
-	// Prepare data.
-	ignore(args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Do real work.
 	SpendKeyRootSeed, SerialNoKeyRootSeed, DetectorRootKey, ViewKeyRootSeed, err := abelian.MnemonicsToCryptoSeed(args.GetMnemonic())
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.MnemonicsToCryptoSeedResult{
@@ -172,17 +178,19 @@ func MnemonicsToCryptoSeed(argsData []byte) *C.char {
 }
 
 //export EntropySeedToPublicRandRootSeed
-func EntropySeedToPublicRandRootSeed(argsData []byte) *C.char {
+func EntropySeedToPublicRandRootSeed(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.EntropySeedToPublicRandRootSeedArgs{}
-	unmarshalArgs(argsData, args)
-
-	// Prepare data.
-	ignore(args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Do real work.
 	accountPublicRandRootSeeds, err := abelian.EntropySeedToPublicRandRootSeed(args.GetEntropySeed())
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.EntropySeedToPublicRandRootSeedResult{
@@ -192,17 +200,19 @@ func EntropySeedToPublicRandRootSeed(argsData []byte) *C.char {
 }
 
 //export MnemonicsToPublicRandRootSeed
-func MnemonicsToPublicRandRootSeed(argsData []byte) *C.char {
+func MnemonicsToPublicRandRootSeed(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.MnemonicsToPublicRandRootSeedArgs{}
-	unmarshalArgs(argsData, args)
-
-	// Prepare data.
-	ignore(args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Do real work.
 	accountPublicRandRootSeeds, err := abelian.MnemonicsToPublicRandRootSeed(args.GetMnemonic())
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.MnemonicsToPublicRandRootSeedResult{
@@ -212,17 +222,19 @@ func MnemonicsToPublicRandRootSeed(argsData []byte) *C.char {
 }
 
 //export GenerateSafeCryptoSeed
-func GenerateSafeCryptoSeed(argsData []byte) *C.char {
+func GenerateSafeCryptoSeed(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.GenerateSafeCryptoSeedArgs{}
-	unmarshalArgs(argsData, args)
-
-	// Prepare data.
-	ignore(args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Do real work.
 	cryptoSeed, err := core.GenerateSeed(core.CryptoSchemePQRingCTX, core.PrivacyLevel(args.GetPrivacyLevel()))
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.GenerateSafeCryptoSeedResult{
@@ -235,10 +247,13 @@ func GenerateSafeCryptoSeed(argsData []byte) *C.char {
 }
 
 //export GenerateCryptoKeysAndAddressByRootSeeds
-func GenerateCryptoKeysAndAddressByRootSeeds(argsData []byte) *C.char {
+func GenerateCryptoKeysAndAddressByRootSeeds(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.GenerateCryptoKeysAndAddressByRootSeedsArgs{}
-	unmarshalArgs(argsData, args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Prepare data.
 	cryptoSeed, err := core.NewRootSeeds(
@@ -249,11 +264,15 @@ func GenerateCryptoKeysAndAddressByRootSeeds(argsData []byte) *C.char {
 		args.GetViewKeyRootSeed(),
 		args.GetDetectorRootKey(),
 	)
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Do real work.
 	ckaa, err := core.GenerateCryptoKeysAndAddressByRootSeeds(cryptoSeed)
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.GenerateCryptoKeysAndAddressByRootSeedsResult{
@@ -267,17 +286,19 @@ func GenerateCryptoKeysAndAddressByRootSeeds(argsData []byte) *C.char {
 }
 
 //export SequenceNoToPublicRand
-func SequenceNoToPublicRand(argsData []byte) *C.char {
+func SequenceNoToPublicRand(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.SequenceNoToPublicRandArgs{}
-	unmarshalArgs(argsData, args)
-
-	// Prepare data.
-	ignore(args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Do real work.
 	publicRand, err := abelian.SequenceNoToPublicRand(args.GetPublicRandRootSeed(), args.GetSequenceNo())
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.SequenceNoToPublicRandResult{
@@ -287,10 +308,13 @@ func SequenceNoToPublicRand(argsData []byte) *C.char {
 }
 
 //export GenerateCryptoKeysAndAddressByRootSeedsFromPublicRand
-func GenerateCryptoKeysAndAddressByRootSeedsFromPublicRand(argsData []byte) *C.char {
+func GenerateCryptoKeysAndAddressByRootSeedsFromPublicRand(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.GenerateCryptoKeysAndAddressByRootSeedsFromPublicRandArgs{}
-	unmarshalArgs(argsData, args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Prepare data.
 	cryptoSeed, err := core.NewRootSeeds(
@@ -301,14 +325,20 @@ func GenerateCryptoKeysAndAddressByRootSeedsFromPublicRand(argsData []byte) *C.c
 		args.GetViewKeyRootSeed(),
 		args.GetDetectorRootKey(),
 	)
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 	// Serialize root seeds
 	serializedRootSeeds, err := cryptoSeed.Serialize()
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Do real work.
 	ckaa, err := core.GenerateCryptoKeysAndAddressByRootSeedsFromPublicRand(serializedRootSeeds, args.GetPublicRand())
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.GenerateCryptoKeysAndAddressByRootSeedsFromPublicRandResult{
@@ -322,14 +352,19 @@ func GenerateCryptoKeysAndAddressByRootSeedsFromPublicRand(argsData []byte) *C.c
 }
 
 //export GetCoinAddressFromCryptoAddress
-func GetCoinAddressFromCryptoAddress(argsData []byte) *C.char {
+func GetCoinAddressFromCryptoAddress(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.GetCoinAddressFromCryptoAddressArgs{}
-	unmarshalArgs(argsData, args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Prepare data.
 	cryptoAddress, err := core.NewCryptoAddress(args.GetCryptoAddress())
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Do real work.
 	coinAddress := cryptoAddress.GetCoinAddress()
@@ -342,14 +377,19 @@ func GetCoinAddressFromCryptoAddress(argsData []byte) *C.char {
 }
 
 //export GetAbelAddressFromCryptoAddress
-func GetAbelAddressFromCryptoAddress(argsData []byte) *C.char {
+func GetAbelAddressFromCryptoAddress(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.GetAbelAddressFromCryptoAddressArgs{}
-	unmarshalArgs(argsData, args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Prepare data.
 	cryptoAddress, err := core.NewCryptoAddress(args.GetCryptoAddress())
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 	chainID := args.GetChainID()
 
 	// Do real work.
@@ -363,14 +403,19 @@ func GetAbelAddressFromCryptoAddress(argsData []byte) *C.char {
 }
 
 //export GetCryptoAddressFromAbelAddress
-func GetCryptoAddressFromAbelAddress(argsData []byte) *C.char {
+func GetCryptoAddressFromAbelAddress(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.GetCryptoAddressFromAbelAddressArgs{}
-	unmarshalArgs(argsData, args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Prepare data.
 	abelAddress, err := abelian.NewAbelAddress(args.GetAbelAddress())
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Do real work.
 	cryptoAddress := abelAddress.GetCryptoAddress()
@@ -383,18 +428,25 @@ func GetCryptoAddressFromAbelAddress(argsData []byte) *C.char {
 }
 
 //export GetShortAbelAddressFromAbelAddress
-func GetShortAbelAddressFromAbelAddress(argsData []byte) *C.char {
+func GetShortAbelAddressFromAbelAddress(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.GetShortAbelAddressFromAbelAddressArgs{}
-	unmarshalArgs(argsData, args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Prepare data.
 	abelAddress, err := abelian.NewAbelAddress(args.GetAbelAddress())
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Do real work.
 	shortAbelAddress, err := abelian.GetShortAbelAddressFromAbelAddress(abelAddress)
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.GetShortAbelAddressFromAbelAddressResult{
@@ -404,10 +456,13 @@ func GetShortAbelAddressFromAbelAddress(argsData []byte) *C.char {
 }
 
 //export CoinReceiveFromTxOutData
-func CoinReceiveFromTxOutData(argsData []byte) *C.char {
+func CoinReceiveFromTxOutData(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.CoinReceiveFromTxOutDataArgs{}
-	unmarshalArgs(argsData, args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Prepare data.
 	txVersion := args.GetTxVersion()
@@ -423,13 +478,19 @@ func CoinReceiveFromTxOutData(argsData []byte) *C.char {
 
 	// Do real work.
 	privacyLevel, err := core.GetTxoPrivacyLevel(txVersion, serializedTxOut)
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 	if core.PrivacyLevel(accountPrivacyLevel) == privacyLevel {
 		success, err := core.TxoCoinDetectByCoinDetectorRootKey(txVersion, serializedTxOut, coinDetectorRootKey)
-		panicIf(err)
+		if err != nil {
+			return nil
+		}
 		if success {
 			success, coinValue, err := core.TxoCoinReceiveByRootSeeds(txVersion, serializedTxOut, coinViewSecretRootSeed, coinDetectorRootKey)
-			panicIf(err)
+			if err != nil {
+				return nil
+			}
 			// Marshal result and return it.
 			result.Success = success
 			result.CoinValue = coinValue
@@ -440,17 +501,25 @@ func CoinReceiveFromTxOutData(argsData []byte) *C.char {
 }
 
 //export GenerateRawTxRequest
-func GenerateRawTxRequest(argsData []byte) *C.char {
+func GenerateRawTxRequest(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.GenerateRawTxRequestArgs{}
-	unmarshalArgs(argsData, args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Prepare data.
-	txDesc := newTxDescFromArgs(args)
+	txDesc, err := newTxDescFromArgs(args)
+	if err != nil {
+		return nil
+	}
 
 	// Do real work.
 	unsignedRawTx, err := abelian.GenerateUnsignedRawTx(txDesc)
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.GenerateRawTxRequestResult{
@@ -459,7 +528,7 @@ func GenerateRawTxRequest(argsData []byte) *C.char {
 	return marshalResultAndPackToRetData(result)
 }
 
-func newTxDescFromArgs(args *pb.GenerateRawTxRequestArgs) *abelian.TxDesc {
+func newTxDescFromArgs(args *pb.GenerateRawTxRequestArgs) (*abelian.TxDesc, error) {
 	// Create txInDescs.
 	txInDescMessages := args.GetTxInDescs()
 	txInDescs := make([]*abelian.TxInDesc, 0, len(txInDescMessages))
@@ -472,7 +541,10 @@ func newTxDescFromArgs(args *pb.GenerateRawTxRequestArgs) *abelian.TxDesc {
 	txOutDescMessages := args.GetTxOutDescs()
 	txOutDescs := make([]*abelian.TxOutDesc, 0, len(txOutDescMessages))
 	for _, txOutDescMessage := range txOutDescMessages {
-		txOutDesc := newTxOutDescFromMessage(txOutDescMessage)
+		txOutDesc, err := newTxOutDescFromMessage(txOutDescMessage)
+		if err != nil {
+			return nil, err
+		}
 		txOutDescs = append(txOutDescs, txOutDesc)
 	}
 
@@ -488,7 +560,7 @@ func newTxDescFromArgs(args *pb.GenerateRawTxRequestArgs) *abelian.TxDesc {
 	txFee := args.GetTxFee()
 
 	// Create and return txDesc.
-	return abelian.NewTxDesc(txInDescs, txOutDescs, txFee, txRingBlockDescs)
+	return abelian.NewTxDesc(txInDescs, txOutDescs, txFee, txRingBlockDescs), nil
 }
 
 func newTxInDescFromMessage(txInDescMessage *pb.TxInDescMessage) *abelian.TxInDesc {
@@ -504,13 +576,15 @@ func newTxInDescFromMessage(txInDescMessage *pb.TxInDescMessage) *abelian.TxInDe
 	}
 }
 
-func newTxOutDescFromMessage(txOutDescMessage *pb.TxOutDescMessage) *abelian.TxOutDesc {
+func newTxOutDescFromMessage(txOutDescMessage *pb.TxOutDescMessage) (*abelian.TxOutDesc, error) {
 	abelAddress, err := abelian.NewAbelAddress(txOutDescMessage.GetAbelAddress())
-	panicIf(err)
+	if err != nil {
+		return nil, err
+	}
 	return &abelian.TxOutDesc{
 		AbelAddress: abelAddress,
 		CoinValue:   txOutDescMessage.GetValue(),
-	}
+	}, nil
 }
 
 func newTxRingBlockDescFromMessage(txRingBlockDescMessage *pb.BlockDescMessage) *abelian.TxBlockDesc {
@@ -521,41 +595,26 @@ func newTxRingBlockDescFromMessage(txRingBlockDescMessage *pb.BlockDescMessage) 
 }
 
 //export GenerateRawTxData
-func GenerateRawTxData(argsData []byte) *C.char {
+func GenerateRawTxData(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.GenerateRawTxDataArgs{}
-	unmarshalArgs(argsData, args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Prepare data.
 	serializedTxRequest := args.GetSerializedTxRequest()
-	privacyLevels := args.GetPrivacyLevels()
-	spendKeyRootSeeds := args.GetSpendKeyRootSeeds()
-	serialNoKeyRootSeeds := args.GetSerialNoKeyRootSeeds()
-	viewKeyRootSeeds := args.GetViewKeyRootSeeds()
-	detectorRootKeys := args.GetDetectorRootKeys()
-	numCryptoSeeds := len(privacyLevels)
-	if len(spendKeyRootSeeds) != numCryptoSeeds ||
-		len(spendKeyRootSeeds) != numCryptoSeeds ||
-		len(spendKeyRootSeeds) != numCryptoSeeds ||
-		len(spendKeyRootSeeds) != numCryptoSeeds {
-		panicIf(errors.New("mismatch length for root seeds"))
-	}
-
-	signerCryptoSeeds := make([][]byte, numCryptoSeeds)
-	for i := 0; i < len(privacyLevels); i++ {
-		rootSeeds, err := core.NewRootSeeds(core.CryptoSchemePQRingCTX, core.PrivacyLevel(privacyLevels[i]),
-			spendKeyRootSeeds[i],
-			serialNoKeyRootSeeds[i],
-			viewKeyRootSeeds[i],
-			detectorRootKeys[i])
-		panicIf(err)
-		signerCryptoSeeds[i], err = rootSeeds.Serialize()
-		panicIf(err)
+	signerCryptoSeeds, err := newSignerCryptoSeeds(args)
+	if err != nil {
+		return nil
 	}
 
 	// Do real work.
 	serializedTx, txID, err := core.GenerateTransferTransactionByRootSeeds(serializedTxRequest, signerCryptoSeeds)
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.GenerateRawTxDataResult{
@@ -565,15 +624,52 @@ func GenerateRawTxData(argsData []byte) *C.char {
 	return marshalResultAndPackToRetData(result)
 }
 
+func newSignerCryptoSeeds(args *pb.GenerateRawTxDataArgs) ([][]byte, error) {
+	privacyLevels := args.GetPrivacyLevels()
+	spendKeyRootSeeds := args.GetSpendKeyRootSeeds()
+	serialNoKeyRootSeeds := args.GetSerialNoKeyRootSeeds()
+	viewKeyRootSeeds := args.GetViewKeyRootSeeds()
+	detectorRootKeys := args.GetDetectorRootKeys()
+	numCryptoSeeds := len(privacyLevels)
+	if len(spendKeyRootSeeds) != numCryptoSeeds ||
+		len(serialNoKeyRootSeeds) != numCryptoSeeds ||
+		len(viewKeyRootSeeds) != numCryptoSeeds ||
+		len(detectorRootKeys) != numCryptoSeeds {
+		return nil, errors.New("mismatched root seed counts")
+	}
+
+	signerCryptoSeeds := make([][]byte, numCryptoSeeds)
+	for i := 0; i < len(privacyLevels); i++ {
+		rootSeeds, err := core.NewRootSeeds(core.CryptoSchemePQRingCTX, core.PrivacyLevel(privacyLevels[i]),
+			spendKeyRootSeeds[i],
+			serialNoKeyRootSeeds[i],
+			viewKeyRootSeeds[i],
+			detectorRootKeys[i])
+		if err != nil {
+			return nil, err
+		}
+		signerCryptoSeeds[i], err = rootSeeds.Serialize()
+		if err != nil {
+			return nil, err
+		}
+	}
+	return signerCryptoSeeds, nil
+}
+
 //export GenerateCoinSerialNumber
-func GenerateCoinSerialNumber(argsData []byte) *C.char {
+func GenerateCoinSerialNumber(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.GenerateCoinSerialNumberArgs{}
-	unmarshalArgs(argsData, args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Prepare data.
 	outpoint, err := core.NewOutPointFromTxId(hex.EncodeToString(args.GetTxid()), uint8(args.GetIndex()))
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	serialNoSecretRootSeed := args.GetSerialNoSecretRootSeed()
 
@@ -585,7 +681,9 @@ func GenerateCoinSerialNumber(argsData []byte) *C.char {
 
 	// Do real work.
 	serialNumbers, err := core.GenerateCoinSerialNumberByRootSeeds([]*core.OutPoint{outpoint}, serializedRingBlockDescs, serialNoSecretRootSeed)
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.GenerateCoinSerialNumberResult{
@@ -595,17 +693,22 @@ func GenerateCoinSerialNumber(argsData []byte) *C.char {
 }
 
 //export GetFingerprintFromCoinAddress
-func GetFingerprintFromCoinAddress(argsData []byte) *C.char {
+func GetFingerprintFromCoinAddress(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.GetFingerprintFromCoinAddressArgs{}
-	unmarshalArgs(argsData, args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Prepare data.
 	coinAddressBytes := args.GetCoinAddress()
 
 	// Do real work.
 	coinAddress, err := core.NewCoinAddress(coinAddressBytes)
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.GetFingerprintFromCoinAddressResult{
@@ -615,10 +718,13 @@ func GetFingerprintFromCoinAddress(argsData []byte) *C.char {
 }
 
 //export DecodeCoinAddressFromSerializedTxOutData
-func DecodeCoinAddressFromSerializedTxOutData(argsData []byte) *C.char {
+func DecodeCoinAddressFromSerializedTxOutData(argsData []byte) (ret *C.char) {
+	defer recoverResult(&ret)
 	// Unmarshal args.
 	args := &pb.DecodeCoinAddressFromSerializedTxOutDataArgs{}
-	unmarshalArgs(argsData, args)
+	if err := proto.Unmarshal(argsData, args); err != nil {
+		return nil
+	}
 
 	// Prepare data.
 	txVersion := args.GetTxVersion()
@@ -626,7 +732,9 @@ func DecodeCoinAddressFromSerializedTxOutData(argsData []byte) *C.char {
 
 	// Do real work.
 	coinAddress, err := core.DecodeCoinAddressFromSerializedTxOutData(txVersion, serializedTxOutData)
-	panicIf(err)
+	if err != nil {
+		return nil
+	}
 
 	// Marshal result and return it.
 	result := &pb.DecodeCoinAddressFromSerializedTxOutDataResult{
