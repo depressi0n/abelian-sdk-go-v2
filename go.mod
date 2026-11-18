@@ -15,7 +15,7 @@ require (
 require (
 	github.com/abesuite/go-socks v0.0.0-20170105172521-4720035b7bfd // indirect
 	github.com/cryptosuite/kyber-go v0.0.2-beta // indirect
-	github.com/cryptosuite/liboqs-go v0.9.5-alpha // indirect
+	github.com/cryptosuite/liboqs-go v0.9.5-alpha.0.20261118052925-6d372b720c28 // indirect
 	github.com/cryptosuite/pqringct v0.14.1-0.20260914135743-74fbc3bc47cf // indirect
 	github.com/cryptosuite/pqringctx v0.14.1-0.20261018060337-3271cce0f697 // indirect
 	github.com/cryptosuite/salrs-go v0.0.0-20200918155434-c02eea3b36d1 // indirect

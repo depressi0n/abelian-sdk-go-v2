@@ -11,6 +11,8 @@ github.com/cryptosuite/kyber-go v0.0.2-beta h1:dC77sRR2EgjWVDIfRuKI5ZhYUNUAQiHEO
 github.com/cryptosuite/kyber-go v0.0.2-beta/go.mod h1:1G0Jh7bXJGSUCTrC6ZB9lFpmCF+VFQehDqIwm9dJU3s=
 github.com/cryptosuite/liboqs-go v0.9.5-alpha h1:mmCyD1gZRnm6sD214ylg0h17I37BmY8wDDbcvpW4fDc=
 github.com/cryptosuite/liboqs-go v0.9.5-alpha/go.mod h1:LzuvuQAJHbED51lHoYr91rBbKRdv2MewGcVCwjE1JCk=
+github.com/cryptosuite/liboqs-go v0.9.5-alpha.0.20261118052925-6d372b720c28 h1:mWSC96jXACteE3DSrF3+HX+QzAfcd8cgWwB6stQ47dg=
+github.com/cryptosuite/liboqs-go v0.9.5-alpha.0.20261118052925-6d372b720c28/go.mod h1:LzuvuQAJHbED51lHoYr91rBbKRdv2MewGcVCwjE1JCk=
 github.com/cryptosuite/pqringct v0.14.0 h1:xDFs3YX1x6OtV3cMlYcl4N1BCnCpqfbtomANwn86Eb8=
 github.com/cryptosuite/pqringct v0.14.0/go.mod h1:LVtvih9kNVHzAX60qzOqO6TAIjurfNKYWICRDUegjkg=
 github.com/cryptosuite/pqringct v0.14.1-0.20260914135743-74fbc3bc47cf h1:Udpwg/09n4zr/dOG/XucLOcKba13vORq6/e2ozBq+x4=
