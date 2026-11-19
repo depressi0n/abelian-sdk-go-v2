@@ -7,6 +7,7 @@ import (
 	"os"
 	"sort"
 
+	"github.com/abesuite/abec/abeutil"
 	api "github.com/abesuite/abec/sdkapi/v2"
 	"github.com/pqabelian/abelian-sdk-go-v2/abelian/crypto"
 )
@@ -302,9 +303,28 @@ type SignedRawTx struct {
 	TxID string
 }
 
+func validateTransferAmounts(outputs []*TxOutDesc, fee int64) error {
+	if fee < 0 || fee > int64(abeutil.MaxNeutrino) {
+		return fmt.Errorf("transaction fee must be between 0 and %d neutrinos", abeutil.MaxNeutrino)
+	}
+	for i, output := range outputs {
+		if output == nil {
+			return fmt.Errorf("transaction output %d is nil", i)
+		}
+		if output.CoinValue < 0 || output.CoinValue > int64(abeutil.MaxNeutrino) {
+			return fmt.Errorf("transaction output %d amount must be between 0 and %d neutrinos", i, abeutil.MaxNeutrino)
+		}
+	}
+	return nil
+}
+
 // GenerateUnsignedRawTx make an unsigned transaction,
 // which can be signed with singer key by calling GenerateSignedRawTx
 func GenerateUnsignedRawTx(txDesc *TxDesc) (*UnsignedRawTx, error) {
+	if err := validateTransferAmounts(txDesc.TxOutDescs, txDesc.TxFee); err != nil {
+		return nil, err
+	}
+
 	// Prepare outPointsToSpend.
 	outPointsToSpend := make([]*api.OutPoint, 0, len(txDesc.TxInDescs))
 	for i := 0; i < len(txDesc.TxInDescs); i++ {
@@ -349,6 +369,10 @@ func GenerateUnsignedRawTx(txDesc *TxDesc) (*UnsignedRawTx, error) {
 // GenerateUnsignedRawTxWithRing make an unsigned transaction,
 // which can be signed with singer key by calling GenerateSignedRawTx
 func GenerateUnsignedRawTxWithRing(txDesc *TxDescWithRing) (*UnsignedRawTx, error) {
+	if err := validateTransferAmounts(txDesc.TxOutDescs, txDesc.TxFee); err != nil {
+		return nil, err
+	}
+
 	// Prepare outPointsToSpend and serializedTxoRings.
 	outPointsToSpend := make([]*api.OutPoint, 0, len(txDesc.TxInDescs))
 	serializedTxoRings := make([][]byte, 0, len(txDesc.TxInDescs))

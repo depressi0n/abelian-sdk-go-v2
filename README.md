@@ -195,6 +195,11 @@ And the balances of account can be build based on for complex application.
 For each transfer transaction, it would contain at least one input and at least one output.
 For each input, it would be a spendable coin, and for each output, it need to specify the target address and value. 
 
+Transaction output values and fees are integer neutrinos. For decimal ABEL
+input, pass the original text to `abelian.ParseAbelToNeutrino` and handle its
+error. For example, `"0.57"` converts exactly to `5_700_000` neutrinos. The
+float-based `abelian.AbelToNeutrino` helper is deprecated.
+
 In the directory `examples/transaction`, the main program would generate an unsigned transaction, sign it and submit result transaction to blockchain.
 Without loss of generality, the transaction is constructed in two steps, and it can be demonstrated that the transaction can be completed even when 
 the signing key is stored in isolation.

@@ -83,6 +83,9 @@ func NeutrinoToAbel(neutrinoAmount int64) float64 {
 	return float64(neutrinoAmount) / 1e7
 }
 
+// AbelToNeutrino converts a floating-point amount using truncation.
+//
+// Deprecated: Use ParseAbelToNeutrino with the original decimal text for exact, checked conversion.
 func AbelToNeutrino(abelAmount float64) int64 {
 	return int64(abelAmount * 1e7)
 }
