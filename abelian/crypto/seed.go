@@ -85,6 +85,15 @@ func (s *CryptoSeeds) String() string {
 }
 
 func (s *CryptoSeeds) Validate() error {
+	if s == nil {
+		return ErrCorruptedSeed
+	}
+	seedLen, err := GetCryptoSchemeParamSeedBytesLen(s.cryptoScheme)
+	if err != nil {
+		log.Errorf("invalid crypto scheme: %d", s.cryptoScheme)
+		return ErrInvalidCryptoScheme
+	}
+
 	switch s.cryptoScheme {
 	case CryptoSchemePQRingCT:
 		if s.seedsType != seedsTypeRand {
@@ -95,10 +104,7 @@ func (s *CryptoSeeds) Validate() error {
 			log.Errorf("mismatched privacy level %d with crypto scheme %d", s.privacyLevel, s.cryptoScheme)
 			return ErrMismatchedCryptoSchemePrivacyLevel
 		}
-		if s.coinSpendKeySeed == nil && len(s.coinSpendKeySeed) == 0 {
-			return ErrCorruptedSeed
-		}
-		if s.coinValueKeySeed == nil && len(s.coinValueKeySeed) == 0 {
+		if len(s.coinSpendKeySeed) != seedLen || len(s.coinValueKeySeed) != seedLen {
 			return ErrCorruptedSeed
 		}
 	case CryptoSchemePQRingCTX:
@@ -112,29 +118,25 @@ func (s *CryptoSeeds) Validate() error {
 			log.Errorf("mismatched seed type %d with crypto scheme %d", s.seedsType, s.cryptoScheme)
 			return ErrMismatchedCryptoSchemePrivacyLevel
 		}
-		if s.coinSpendKeySeed == nil && len(s.coinSpendKeySeed) == 0 {
+		if len(s.coinSpendKeySeed) != seedLen {
 			return ErrCorruptedSeed
 		}
-		if s.privacyLevel == PrivacyLevelFullPrivacyRand {
-			if s.coinSerialNumberKeySeed == nil && len(s.coinSerialNumberKeySeed) == 0 {
-				return ErrCorruptedSeed
-			}
-			if s.coinValueKeySeed == nil && len(s.coinValueKeySeed) == 0 {
-				return ErrCorruptedSeed
-			}
-		} else if s.privacyLevel == PrivacyLevelFullPrivacyRand {
-			//if s.coinSerialNumberKeySeed == nil && len(s.coinSerialNumberKeySeed) == 0 {
-			//	return ErrCorruptedSeed
-			//}
-			if s.coinValueKeySeed == nil && len(s.coinValueKeySeed) == 0 {
-				return ErrCorruptedSeed
-			}
+		if s.privacyLevel == PrivacyLevelFullPrivacyRand && len(s.coinSerialNumberKeySeed) != seedLen {
+			return ErrCorruptedSeed
 		}
-		if s.coinDetectorKey == nil && len(s.coinDetectorKey) == 0 {
+		if s.privacyLevel != PrivacyLevelPseudonym && len(s.coinValueKeySeed) != seedLen {
+			return ErrCorruptedSeed
+		}
+		// The serialized PQRingCTX layout uses one seed-sized field for either detector key.
+		if len(s.coinDetectorKey) != seedLen {
 			return ErrCorruptedSeed
 		}
 		if s.seedsType == seedsTypeRand {
-			if s.publicRand == nil || len(s.publicRand) == 0 {
+			publicRandLen, err := GetParamKeyGenPublicRandBytesLen(s.cryptoScheme)
+			if err != nil {
+				return err
+			}
+			if len(s.publicRand) != publicRandLen {
 				return ErrCorruptedSeed
 			}
 		}
@@ -243,6 +245,9 @@ func NewRootSeeds(cryptoScheme CryptoScheme, privacyLevel PrivacyLevel,
 		seed.coinSerialNumberKeySeed = nil
 		//seed.coinValueKeySeed = nil
 	}
+	if err := seed.Validate(); err != nil {
+		return nil, err
+	}
 	return seed, nil
 }
 func NewRandSeeds(cryptoScheme CryptoScheme, privacyLevel PrivacyLevel,
@@ -288,6 +293,9 @@ func NewRandSeeds(cryptoScheme CryptoScheme, privacyLevel PrivacyLevel,
 
 	}
 
+	if err := seed.Validate(); err != nil {
+		return nil, err
+	}
 	return seed, nil
 }
 

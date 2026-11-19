@@ -121,6 +121,9 @@ func GenerateCryptoKeysAndAddressBySeedBytes(seedBytes []byte) (*CryptoKeysAndAd
 // and with that call GenerateRandSeedsByRootSeedsFromPublicRand to generate the rand seed,
 // and then call GenerateCryptoKeysAndAddressByRandSeeds to generate
 func GenerateCryptoKeysAndAddressByRootSeeds(rootSeeds *CryptoSeeds) (*CryptoKeysAndAddress, error) {
+	if err := rootSeeds.Validate(); err != nil {
+		return nil, err
+	}
 	if rootSeeds.seedsType != seedsTypeRoot {
 		return nil, AssertError("call GenerateCryptoKeysAndAddressByRootSeeds with invalid type seeds")
 	}
@@ -201,20 +204,18 @@ func GenerateRandSeedsByRootSeedsFromPublicRand(rootSeedBytes []byte, publicRand
 // GenerateCryptoKeysAndAddressByRandSeeds generate an address key pair from rand seeds
 // Different from GenerateCryptoKeysAndAddressByRootSeeds, multiple call use will produce THE SAME pairs
 func GenerateCryptoKeysAndAddressByRandSeeds(randSeeds *CryptoSeeds) (*CryptoKeysAndAddress, error) {
+	if err := randSeeds.Validate(); err != nil {
+		return nil, err
+	}
 	if randSeeds.seedsType != seedsTypeRand {
 		log.Errorf("call GenerateCryptoKeysAndAddressByRandSeeds with invalid type seeds")
 		return nil, AssertError("call GenerateCryptoKeysAndAddressByRandSeeds invalid seeds")
 	}
-	var coinDetectorKey []byte
-	if randSeeds.coinDetectorKey != nil {
-		coinDetectorKey = randSeeds.coinDetectorKey
-	}
-
 	cryptoAddressBytes, cryptoSpendSecretKey, cryptoSerialNoSecretKey,
 		cryptoViewSecretKey, cryptoDetectorKey, err := api.CryptoAddressKeyGenByRandSeeds(
 		randSeeds.cryptoScheme, randSeeds.privacyLevel,
 		randSeeds.coinSpendKeySeed, randSeeds.coinSerialNumberKeySeed,
-		randSeeds.coinValueKeySeed, coinDetectorKey,
+		randSeeds.coinValueKeySeed, randSeeds.coinDetectorKey,
 		randSeeds.publicRand)
 	if err != nil {
 		return nil, err
