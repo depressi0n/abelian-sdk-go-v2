@@ -28,6 +28,9 @@ func (address *AbelAddress) Data() []byte {
 }
 
 func (address *AbelAddress) Validate() error {
+	if address == nil {
+		return fmt.Errorf("abel address is required")
+	}
 	if len(address.data) != ABEL_ADDRESS_LENGTH_FULL_PRIVACT_PRE &&
 		len(address.data) != ABEL_ADDRESS_LENGTH_RINGCT &&
 		len(address.data) != ABEL_ADDRESS_LENGTH_PSEUDONYM &&
@@ -41,39 +44,48 @@ func (address *AbelAddress) Validate() error {
 	}
 
 	chainID := address.GetNetID()
-	if chainID < 0 || chainID > 15 {
-		return fmt.Errorf("abel address chain id is not in range [0, 15]")
+	if chainID > SimNet || byte(chainID) != address.data[0] {
+		return fmt.Errorf("invalid abel address network ID")
+	}
+
+	payload := address.data[:len(address.data)-abelAddr.CheckSumLength()]
+	if !bytes.Equal(address.data[len(payload):], abelAddr.CheckSum(payload)) {
+		return fmt.Errorf("abel address checksum is not valid")
 	}
 
 	cryptoAddress := address.GetCryptoAddress()
-	bl, _ := api.CheckCryptoAddress(cryptoAddress.Data())
-	if !bl {
-		return fmt.Errorf("abel address crypto address is not cryptographically valid")
+	if cryptoAddress == nil || !bytes.Equal(cryptoAddress.Data(), payload[1:]) {
+		return fmt.Errorf("invalid abel address payload")
 	}
-
-	checksum := address.GetChecksum()
-	calculatedChecksum := abelAddr.CheckSum(append([]byte{byte(chainID)}, cryptoAddress.Data()...))
-	if !bytes.Equal(checksum, calculatedChecksum) {
-		return fmt.Errorf("abel address checksum is not valid")
+	valid, err := api.CheckCryptoAddress(cryptoAddress.Data())
+	if err != nil {
+		return fmt.Errorf("invalid crypto address: %w", err)
+	}
+	if !valid {
+		return fmt.Errorf("abel address crypto address is not cryptographically valid")
 	}
 
 	return nil
 }
+
 func NewAbelAddress(data []byte) (*AbelAddress, error) {
 	var abelAddress AbelAddress
 	if len(data) <= 1+abelAddr.CheckSumLength() {
-		return nil, fmt.Errorf("specifed address has invalid length")
+		return nil, fmt.Errorf("specified address has invalid length")
 	}
-	if int(data[0]) > len(NetName2NetID) {
-		return nil, fmt.Errorf("specifed address has unknown net ID")
+	if NetworkID(data[0]) > SimNet {
+		return nil, fmt.Errorf("specified address has unknown net ID")
 	}
 	var err error
 	abelAddress.netID = NetworkID(data[0])
 	abelAddress.cryptoAddress, err = crypto.NewCryptoAddress(data[1 : len(data)-abelAddr.CheckSumLength()])
 	if err != nil {
-		return nil, fmt.Errorf("fail to create crypto address: %s", err)
+		return nil, fmt.Errorf("fail to create crypto address: %w", err)
 	}
 	abelAddress.data = data
+	if err := abelAddress.Validate(); err != nil {
+		return nil, err
+	}
 	return &abelAddress, nil
 }
 
@@ -99,7 +111,8 @@ func (address *AbelAddress) GetCryptoAddress() *crypto.CryptoAddress {
 }
 
 func (address *AbelAddress) GetChecksum() []byte {
-	instanceAddress := abelAddr.NewInstanceAddress(byte(address.netID), address.cryptoAddress.Data())
-	serializedInstanceAddress := instanceAddress.Serialize()
-	return abelAddr.CheckSum(serializedInstanceAddress)
+	if address == nil || len(address.data) < abelAddr.CheckSumLength() {
+		return nil
+	}
+	return bytes.Clone(address.data[len(address.data)-abelAddr.CheckSumLength():])
 }
