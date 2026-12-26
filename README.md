@@ -141,6 +141,10 @@ tx with id 19809396d07f240e97680b284db5e887428384f475a9956618088102ec14a0b1: &ab
 mempool has no unconfirmed transactions.
 ```
 
+The [autsender](examples/autsender) example lists the distinct coin address fingerprints
+of the outputs consumed by each CTAUT transfer. Configure the node in `abelian-sdk-conf.json`,
+then run `go run ./examples/autsender <txid> [txid ...]` from the repository root.
+
 ### 3. Account
 Account is the key concept of Abelian SDK. In [Abelian SDK v1](https://github.com/pqabelian/abelian-sdk-go), an account contain an address and keys pair, and scan the blockchain will determine the account's current available balance and the history of transactions on blockchain.
 This kind of account can be viewed as single address account, and named `CryptoKeysAccount` in Abelian SDK v2.
