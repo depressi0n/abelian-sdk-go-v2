@@ -1,1 +1,10 @@
 lib/proto
+
+# Local SDK and example data
+.abelian/
+abelian_sdk.db
+abelian_sdk.db-*
+
+# Editor and macOS files
+.idea/
+.DS_Store
