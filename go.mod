@@ -4,7 +4,6 @@ go 1.26.0
 
 require (
 	github.com/abesuite/abec v1.0.1-0.20261018085003-fe85eb09fd45
-	github.com/jrick/logrotate v1.0.0
 	github.com/mattn/go-sqlite3 v1.14.22
 	github.com/pqabelian/abelian-aip11-go v0.0.0-20251105063917-baa94431c9cb
 	github.com/pqabelian/abeutil v0.0.0-20231107022913-d6d3bf295938
