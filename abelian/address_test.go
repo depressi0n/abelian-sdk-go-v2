@@ -39,10 +39,20 @@ func TestAbelAddressValidation(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			cryptoAddress := testCryptoAddress(t, tc.scheme, tc.privacy)
+			if err := cryptoAddress.GetCoinAddress().Validate(); err != nil {
+				t.Fatalf("generated coin address is invalid: %v", err)
+			}
 			address := NewAbelAddressFromCryptoAddress(tc.network, cryptoAddress)
 			parsed, err := NewAbelAddress(bytes.Clone(address.Data()))
 			if err != nil || parsed.GetNetID() != tc.network || !bytes.Equal(parsed.Data(), address.Data()) {
 				t.Fatalf("generated Abel address failed to parse: %v", err)
+			}
+			short, err := GetShortAbelAddressFromAbelAddress(parsed)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := short.Validate(); err != nil {
+				t.Fatal(err)
 			}
 			parsed.Data()[len(parsed.Data())-1] ^= 1
 			if !bytes.Equal(parsed.GetChecksum(), parsed.Data()[len(parsed.Data())-sha256.Size:]) {
@@ -50,6 +60,9 @@ func TestAbelAddressValidation(t *testing.T) {
 			}
 			if err := parsed.Validate(); err == nil {
 				t.Fatal("changed checksum accepted by Validate")
+			}
+			if _, err := GetShortAbelAddressFromAbelAddress(parsed); err == nil {
+				t.Fatal("derived a short address from an invalid checksum")
 			}
 			if _, err := NewAbelAddress(parsed.Data()); err == nil {
 				t.Fatal("changed checksum accepted by NewAbelAddress")
@@ -70,5 +83,29 @@ func TestAbelAddressValidation(t *testing.T) {
 				t.Fatal("unknown network accepted")
 			}
 		})
+	}
+}
+
+func TestShortAbelAddressFieldBounds(t *testing.T) {
+	fingerprint := make([]byte, sha256.Size+1)
+	hash := make([]byte, sha256.Size-1)
+	metadata := &MetaData{Version: 1, NetID: SimNet, CryptoScheme: crypto.CryptoSchemePQRingCTX, PrivacyLevel: crypto.PrivacyLevelPseudonymCT}
+	if _, err := NewShortAbelAddress(SimNet, fingerprint, hash); err == nil {
+		t.Error("legacy short address accepted incorrectly sized fields")
+	}
+	if _, err := NewShortAbelAddressV2(metadata, fingerprint, hash); err == nil {
+		t.Error("v2 short address accepted incorrectly sized fields")
+	}
+	for _, metadata := range []MetaData{{CryptoScheme: 4}, {PrivacyLevel: 4}} {
+		if _, err := metadata.Bytes(); err == nil {
+			t.Error("short address metadata accepted a value outside two bits")
+		}
+	}
+	legacy, err := NewShortAbelAddress(15, make([]byte, sha256.Size), make([]byte, sha256.Size))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := legacy.Validate(); err != nil {
+		t.Fatalf("legacy chain ID at the upper bound is invalid: %v", err)
 	}
 }

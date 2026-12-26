@@ -22,6 +22,9 @@ func (address *ShortAbelAddress) Data() []byte {
 }
 
 func (address *ShortAbelAddress) Validate() error {
+	if address == nil {
+		return crypto.ErrInvalidAddress
+	}
 	if len(address.data) != SHORT_ABEL_ADDRESS_LENGTH && len(address.data) != SHORT_ABEL_ADDRESS_V2_LENGTH {
 		return fmt.Errorf("short abel address data length is not %d or %d", SHORT_ABEL_ADDRESS_LENGTH, SHORT_ABEL_ADDRESS_V2_LENGTH)
 	}
@@ -30,9 +33,12 @@ func (address *ShortAbelAddress) Validate() error {
 		return fmt.Errorf("short abel address data is not prefixed with 0xab")
 	}
 
-	chainID := address.data[1] - 0xe0
-	if chainID < 0 || chainID > 15 {
-		return fmt.Errorf("short abel address chain id is not in range [0, 15]")
+	if len(address.data) == SHORT_ABEL_ADDRESS_LENGTH {
+		if address.data[1] < 0xe1 || address.data[1] > 0xf0 {
+			return fmt.Errorf("short abel address chain id is not in range [0, 15]")
+		}
+	} else if address.data[1] != 0xe0 {
+		return fmt.Errorf("invalid v2 short abel address prefix")
 	}
 
 	return nil
@@ -40,14 +46,13 @@ func (address *ShortAbelAddress) Validate() error {
 
 // NewShortAbelAddress
 func NewShortAbelAddress(chainID NetworkID, fingerprint []byte, abelAddressHash []byte) (*ShortAbelAddress, error) {
-	saData := make([]byte, 0, 2+len(fingerprint)+len(abelAddressHash))
+	if chainID > 15 || len(fingerprint) != sha256.Size || len(abelAddressHash) != sha256.Size {
+		return nil, crypto.ErrInvalidAddress
+	}
+	saData := make([]byte, 0, SHORT_ABEL_ADDRESS_LENGTH)
 	saData = append(saData, 0xab, 0xe1+byte(chainID))
 	saData = append(saData, fingerprint...)
 	saData = append(saData, abelAddressHash...)
-
-	if len(saData) != SHORT_ABEL_ADDRESS_LENGTH {
-		return nil, crypto.ErrInvalidAddress
-	}
 
 	return &ShortAbelAddress{data: saData}, nil
 }
@@ -60,16 +65,19 @@ type MetaData struct {
 }
 
 func (metadata *MetaData) Validate() error {
-	if metadata.Version < 0 || metadata.Version > 15 {
+	if metadata == nil {
+		return errors.New("short address metadata is required")
+	}
+	if metadata.Version > 15 {
 		return errors.New("invalid version for short address")
 	}
-	if metadata.NetID < 0 || metadata.NetID > 15 {
+	if metadata.NetID > 15 {
 		return fmt.Errorf("invalid abelian network id")
 	}
-	if metadata.CryptoScheme < 0 || metadata.CryptoScheme > 4 {
+	if metadata.CryptoScheme > 3 {
 		return fmt.Errorf("invalid crypto scheme")
 	}
-	if metadata.PrivacyLevel < 0 || metadata.PrivacyLevel > 4 {
+	if metadata.PrivacyLevel > 3 {
 		return fmt.Errorf("invalid privacy level")
 	}
 	return nil
@@ -83,27 +91,27 @@ func (metadata *MetaData) Bytes() ([]byte, error) {
 	return []byte{firstBytes, secondBytes}, nil
 }
 func NewShortAbelAddressV2(metadata *MetaData, fingerprint []byte, cryptoAddressHash []byte) (*ShortAbelAddress, error) {
-	saData := make([]byte, 0, 2+2+len(fingerprint)+len(cryptoAddressHash))
-
-	saData = append(saData, 0xab, 0xe0)
-
-	bytesForMetaData, err := metadata.Bytes()
-	if err != nil {
+	if len(fingerprint) != sha256.Size || len(cryptoAddressHash) != sha256.Size {
 		return nil, crypto.ErrInvalidAddress
 	}
+	bytesForMetaData, err := metadata.Bytes()
+	if err != nil {
+		return nil, fmt.Errorf("%w: %w", crypto.ErrInvalidAddress, err)
+	}
+	saData := make([]byte, 0, SHORT_ABEL_ADDRESS_V2_LENGTH)
+	saData = append(saData, 0xab, 0xe0)
 	saData = append(saData, bytesForMetaData...) // metadata
 
 	saData = append(saData, fingerprint...)
 	saData = append(saData, cryptoAddressHash...)
 
-	if len(saData) != SHORT_ABEL_ADDRESS_V2_LENGTH {
-		return nil, crypto.ErrInvalidAddress
-	}
-
 	return &ShortAbelAddress{data: saData}, nil
 }
 
 func GetShortAbelAddressFromAbelAddress(address *AbelAddress) (*ShortAbelAddress, error) {
+	if err := address.Validate(); err != nil {
+		return nil, err
+	}
 	hash := sha256.Sum256(address.data)
 
 	if address.cryptoAddress.GetCryptoScheme() == crypto.CryptoSchemePQRingCT {

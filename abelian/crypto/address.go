@@ -198,7 +198,7 @@ func (address *CoinAddressPseudonym) Validate() error {
 		log.Errorf("invalid coin address %v with length %d for privacy level %d", address.data, len(address.data), COIN_ADDRESS_LENGTH_PSEUDONYM)
 		return fmt.Errorf("coin address data length is not %d", COIN_ADDRESS_LENGTH_PSEUDONYM)
 	}
-	if address.data[0] != uint8(COIN_ADDRESS_LENGTH_PSEUDONYM) {
+	if address.data[0] != uint8(COIN_ADDRESS_TYPE_PSEUDONYM) {
 		return fmt.Errorf("coin address data type is not %d", COIN_ADDRESS_TYPE_PSEUDONYM)
 	}
 
