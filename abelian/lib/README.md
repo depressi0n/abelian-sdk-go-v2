@@ -17,6 +17,26 @@ to check malformed inputs, core errors, panic containment, descriptor errors, an
 root-seed counts, including the empty seed slots used by pseudonym accounts.
 Rebuild and redistribute native libraries to deliver these changes to FFI consumers.
 
+## Message and transaction APIs
+
+Each function takes the serialized `<FunctionName>Args` from
+[`core.proto`](resources/protobuf/core.proto) and returns a length-prefixed
+`<FunctionName>Result`. Pass binary values directly, including full Abel addresses.
+
+| Export | Contract |
+| --- | --- |
+| `ExtractPublicRandFromCoinAddress` | Takes the coin address from `GetCoinAddressFromCryptoAddress`. Legacy pre-MLP coin addresses have no public randomness. |
+| `MessageSignatureSign` | Signs nonempty message bytes with the root seeds matching the full address. The address determines the network and privacy level. |
+| `MessageSignatureVerify` | Check the decoded `valid` field. A failed verification returns `false` (an empty protobuf payload). A malformed request or a missing field returns NULL. |
+| `GenerateUnsignedRawTxWithRing` | Builds a transaction request from ordered inputs with complete ring members, outputs, fee in neutrinos and optional memo. Decode displayed hex transaction and block IDs into 32 bytes without reversing them. |
+| `GenerateSignedRawTxForCTAUT` | Pass a `GenerateRawTxDataArgs` in `transaction`, the network ID in `chainID` and the matching `autWitness`. Registration and re-registration use an empty witness. Mint, transfer and burn require the witness matching the script in the memo. |
+
+Use the unsigned result's `data` as `serializedTxRequest`. Preserve input order
+and include one entry in every root-seed array per input, including empty slots.
+For ordinary ABEL transfers use `GenerateRawTxData`. Both signing functions
+return full transaction bytes and a raw `txid`. Reverse the ID bytes before
+hex encoding for display.
+
 [![GitHub Release](https://img.shields.io/badge/Latest%20release-1.0.0-blue.svg)]()
 [![Made with Java](https://img.shields.io/badge/Powered%20by-Go-lightblue.svg)](https://www.java.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg)](https://opensource.org/licenses/MIT)

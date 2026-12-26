@@ -2,9 +2,12 @@ package main
 
 import (
 	"bytes"
+	"encoding/hex"
 	"fmt"
 	"testing"
 
+	"github.com/abesuite/abec/chainhash"
+	"github.com/abesuite/abec/wire"
 	core "github.com/pqabelian/abelian-sdk-go-v2/abelian/crypto"
 	pb "github.com/pqabelian/abelian-sdk-go-v2/abelian/lib/proto"
 	"google.golang.org/protobuf/proto"
@@ -12,6 +15,45 @@ import (
 
 func returnsNull[T any](call func([]byte) *T) func([]byte) bool {
 	return func(input []byte) bool { return call(input) == nil }
+}
+
+func TestNativeRingInput(t *testing.T) {
+	id := bytes.Repeat([]byte{1}, chainhash.HashSize)
+	id[0] = 2
+	var buf bytes.Buffer
+	out := wire.NewTxOutAbe(wire.TxVersion, []byte{1, 2, 3})
+	if err := wire.WriteTxOutAbe(&buf, 0, wire.TxVersion, out); err != nil {
+		t.Fatal(err)
+	}
+	valid := &pb.TxInDescWithRingMessage{
+		TxID: id, Index: 2, RingVersion: wire.TxVersion, RingBlockHeight: 480000,
+		BlockIDs: [][]byte{id, id, id},
+		Members:  []*pb.RingMemberMessage{{TxID: id, Index: 2, TxOutData: buf.Bytes()}},
+	}
+	input, err := ringInput(valid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if input.TxID != hex.EncodeToString(id) || input.TxOutIndex != 2 ||
+		!bytes.Equal(input.TxoRing.SerializedTxOuts[0], buf.Bytes()) {
+		t.Fatal("ring descriptor changed the outpoint or serialized output")
+	}
+	for name, change := range map[string]func(*pb.TxInDescWithRingMessage){
+		"index":          func(m *pb.TxInDescWithRingMessage) { m.Index = -1 },
+		"member index":   func(m *pb.TxInDescWithRingMessage) { m.Members[0].Index = 256 },
+		"short txid":     func(m *pb.TxInDescWithRingMessage) { m.Members[0].TxID = id[1:] },
+		"missing block":  func(m *pb.TxInDescWithRingMessage) { m.BlockIDs = m.BlockIDs[:2] },
+		"missing member": func(m *pb.TxInDescWithRingMessage) { m.Members = nil },
+		"trailing data":  func(m *pb.TxInDescWithRingMessage) { m.Members[0].TxOutData = append(m.Members[0].TxOutData, 0) },
+	} {
+		t.Run(name, func(t *testing.T) {
+			bad := proto.Clone(valid).(*pb.TxInDescWithRingMessage)
+			change(bad)
+			if _, err := ringInput(bad); err == nil {
+				t.Fatal("invalid ring input accepted")
+			}
+		})
+	}
 }
 
 func panickingResult[T any](recoverer func(**T)) (result *T) {
@@ -49,6 +91,11 @@ func TestNativeMalformedProtobuf(t *testing.T) {
 		"GenerateCoinSerialNumber":                              returnsNull(GenerateCoinSerialNumber),
 		"GetFingerprintFromCoinAddress":                         returnsNull(GetFingerprintFromCoinAddress),
 		"DecodeCoinAddressFromSerializedTxOutData":              returnsNull(DecodeCoinAddressFromSerializedTxOutData),
+		"ExtractPublicRandFromCoinAddress":                      returnsNull(ExtractPublicRandFromCoinAddress),
+		"MessageSignatureSign":                                  returnsNull(MessageSignatureSign),
+		"MessageSignatureVerify":                                returnsNull(MessageSignatureVerify),
+		"GenerateUnsignedRawTxWithRing":                         returnsNull(GenerateUnsignedRawTxWithRing),
+		"GenerateSignedRawTxForCTAUT":                           returnsNull(GenerateSignedRawTxForCTAUT),
 	}
 	for name, call := range exports {
 		t.Run(name, func(t *testing.T) {
@@ -69,6 +116,11 @@ func TestNativeCoreErrors(t *testing.T) {
 		"crypto-address": returnsNull(GetCoinAddressFromCryptoAddress),
 		"abel-address":   returnsNull(GetCryptoAddressFromAbelAddress),
 		"tx-output":      returnsNull(DecodeCoinAddressFromSerializedTxOutData),
+		"public-rand":    returnsNull(ExtractPublicRandFromCoinAddress),
+		"message-sign":   returnsNull(MessageSignatureSign),
+		"message-verify": returnsNull(MessageSignatureVerify),
+		"ring-request":   returnsNull(GenerateUnsignedRawTxWithRing),
+		"ctaut":          returnsNull(GenerateSignedRawTxForCTAUT),
 	} {
 		t.Run(name, func(t *testing.T) {
 			if !call(nil) {
@@ -146,7 +198,38 @@ func TestNativeRootSeedCounts(t *testing.T) {
 				if GenerateRawTxData(input) != nil {
 					t.Fatal("mismatched seed counts must return NULL")
 				}
+				ctaut, err := proto.Marshal(&pb.GenerateSignedRawTxForCTAUTArgs{Transaction: args})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if GenerateSignedRawTxForCTAUT(ctaut) != nil {
+					t.Fatal("CTAUT accepted mismatched seed counts")
+				}
 			})
 		}
+	}
+}
+
+func TestNativeNumericFieldBounds(t *testing.T) {
+	for _, index := range []int32{-1, 256} {
+		args := &pb.GenerateRawTxRequestArgs{TxInDescs: []*pb.TxInDescMessage{{Index: index}}}
+		if _, err := newTxDescFromArgs(args); err == nil {
+			t.Errorf("invalid input index %d accepted", index)
+		}
+	}
+	desc, err := newTxInDescFromMessage(&pb.TxInDescMessage{Index: 255})
+	if err != nil || desc.TxOutIndex != 255 {
+		t.Fatalf("valid output index changed: %v", err)
+	}
+	privacy := int32(core.PrivacyLevelPseudonym)
+	if got, err := checkedPrivacyLevel(int64(privacy)); err != nil || got != core.PrivacyLevelPseudonym {
+		t.Fatalf("valid privacy level changed: %v", err)
+	}
+	payload, err := proto.Marshal(&pb.GenerateSafeCryptoSeedArgs{PrivacyLevel: privacy + 256})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if GenerateSafeCryptoSeed(payload) != nil {
+		t.Error("out-of-range privacy level must return NULL")
 	}
 }

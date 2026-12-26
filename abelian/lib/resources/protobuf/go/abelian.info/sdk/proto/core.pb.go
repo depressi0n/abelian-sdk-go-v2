@@ -2566,6 +2566,625 @@ func (x *DecodeCoinAddressFromSerializedTxOutDataResult) GetCoinAddress() []byte
 	return nil
 }
 
+type MessageSignatureSignArgs struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	AbelAddress         []byte `protobuf:"bytes,1,opt,name=abelAddress,proto3" json:"abelAddress,omitempty"` // Full binary address, including network and checksum.
+	Message             []byte `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	SpendKeyRootSeed    []byte `protobuf:"bytes,3,opt,name=spendKeyRootSeed,proto3" json:"spendKeyRootSeed,omitempty"`
+	SerialNoKeyRootSeed []byte `protobuf:"bytes,4,opt,name=serialNoKeyRootSeed,proto3" json:"serialNoKeyRootSeed,omitempty"`
+	ViewKeyRootSeed     []byte `protobuf:"bytes,5,opt,name=viewKeyRootSeed,proto3" json:"viewKeyRootSeed,omitempty"`
+	DetectorRootKey     []byte `protobuf:"bytes,6,opt,name=detectorRootKey,proto3" json:"detectorRootKey,omitempty"`
+}
+
+func (x *MessageSignatureSignArgs) Reset() {
+	*x = MessageSignatureSignArgs{}
+	mi := &file_core_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MessageSignatureSignArgs) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MessageSignatureSignArgs) ProtoMessage() {}
+
+func (x *MessageSignatureSignArgs) ProtoReflect() protoreflect.Message {
+	mi := &file_core_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MessageSignatureSignArgs.ProtoReflect.Descriptor instead.
+func (*MessageSignatureSignArgs) Descriptor() ([]byte, []int) {
+	return file_core_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *MessageSignatureSignArgs) GetAbelAddress() []byte {
+	if x != nil {
+		return x.AbelAddress
+	}
+	return nil
+}
+
+func (x *MessageSignatureSignArgs) GetMessage() []byte {
+	if x != nil {
+		return x.Message
+	}
+	return nil
+}
+
+func (x *MessageSignatureSignArgs) GetSpendKeyRootSeed() []byte {
+	if x != nil {
+		return x.SpendKeyRootSeed
+	}
+	return nil
+}
+
+func (x *MessageSignatureSignArgs) GetSerialNoKeyRootSeed() []byte {
+	if x != nil {
+		return x.SerialNoKeyRootSeed
+	}
+	return nil
+}
+
+func (x *MessageSignatureSignArgs) GetViewKeyRootSeed() []byte {
+	if x != nil {
+		return x.ViewKeyRootSeed
+	}
+	return nil
+}
+
+func (x *MessageSignatureSignArgs) GetDetectorRootKey() []byte {
+	if x != nil {
+		return x.DetectorRootKey
+	}
+	return nil
+}
+
+type MessageSignatureSignResult struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Signature []byte `protobuf:"bytes,1,opt,name=signature,proto3" json:"signature,omitempty"`
+}
+
+func (x *MessageSignatureSignResult) Reset() {
+	*x = MessageSignatureSignResult{}
+	mi := &file_core_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MessageSignatureSignResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MessageSignatureSignResult) ProtoMessage() {}
+
+func (x *MessageSignatureSignResult) ProtoReflect() protoreflect.Message {
+	mi := &file_core_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MessageSignatureSignResult.ProtoReflect.Descriptor instead.
+func (*MessageSignatureSignResult) Descriptor() ([]byte, []int) {
+	return file_core_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *MessageSignatureSignResult) GetSignature() []byte {
+	if x != nil {
+		return x.Signature
+	}
+	return nil
+}
+
+type MessageSignatureVerifyArgs struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	AbelAddress []byte `protobuf:"bytes,1,opt,name=abelAddress,proto3" json:"abelAddress,omitempty"`
+	Message     []byte `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	Signature   []byte `protobuf:"bytes,3,opt,name=signature,proto3" json:"signature,omitempty"`
+}
+
+func (x *MessageSignatureVerifyArgs) Reset() {
+	*x = MessageSignatureVerifyArgs{}
+	mi := &file_core_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MessageSignatureVerifyArgs) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MessageSignatureVerifyArgs) ProtoMessage() {}
+
+func (x *MessageSignatureVerifyArgs) ProtoReflect() protoreflect.Message {
+	mi := &file_core_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MessageSignatureVerifyArgs.ProtoReflect.Descriptor instead.
+func (*MessageSignatureVerifyArgs) Descriptor() ([]byte, []int) {
+	return file_core_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *MessageSignatureVerifyArgs) GetAbelAddress() []byte {
+	if x != nil {
+		return x.AbelAddress
+	}
+	return nil
+}
+
+func (x *MessageSignatureVerifyArgs) GetMessage() []byte {
+	if x != nil {
+		return x.Message
+	}
+	return nil
+}
+
+func (x *MessageSignatureVerifyArgs) GetSignature() []byte {
+	if x != nil {
+		return x.Signature
+	}
+	return nil
+}
+
+type MessageSignatureVerifyResult struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Valid bool `protobuf:"varint,1,opt,name=valid,proto3" json:"valid,omitempty"`
+}
+
+func (x *MessageSignatureVerifyResult) Reset() {
+	*x = MessageSignatureVerifyResult{}
+	mi := &file_core_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MessageSignatureVerifyResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MessageSignatureVerifyResult) ProtoMessage() {}
+
+func (x *MessageSignatureVerifyResult) ProtoReflect() protoreflect.Message {
+	mi := &file_core_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MessageSignatureVerifyResult.ProtoReflect.Descriptor instead.
+func (*MessageSignatureVerifyResult) Descriptor() ([]byte, []int) {
+	return file_core_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *MessageSignatureVerifyResult) GetValid() bool {
+	if x != nil {
+		return x.Valid
+	}
+	return false
+}
+
+// IDs in ring requests are 32 bytes decoded from the displayed hex string.
+type RingMemberMessage struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	TxID      []byte `protobuf:"bytes,1,opt,name=txID,proto3" json:"txID,omitempty"`
+	Index     int32  `protobuf:"varint,2,opt,name=index,proto3" json:"index,omitempty"`
+	TxOutData []byte `protobuf:"bytes,3,opt,name=txOutData,proto3" json:"txOutData,omitempty"` // Complete wire.TxOutAbe, including the version.
+}
+
+func (x *RingMemberMessage) Reset() {
+	*x = RingMemberMessage{}
+	mi := &file_core_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RingMemberMessage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RingMemberMessage) ProtoMessage() {}
+
+func (x *RingMemberMessage) ProtoReflect() protoreflect.Message {
+	mi := &file_core_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RingMemberMessage.ProtoReflect.Descriptor instead.
+func (*RingMemberMessage) Descriptor() ([]byte, []int) {
+	return file_core_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *RingMemberMessage) GetTxID() []byte {
+	if x != nil {
+		return x.TxID
+	}
+	return nil
+}
+
+func (x *RingMemberMessage) GetIndex() int32 {
+	if x != nil {
+		return x.Index
+	}
+	return 0
+}
+
+func (x *RingMemberMessage) GetTxOutData() []byte {
+	if x != nil {
+		return x.TxOutData
+	}
+	return nil
+}
+
+type TxInDescWithRingMessage struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	TxID            []byte               `protobuf:"bytes,1,opt,name=txID,proto3" json:"txID,omitempty"`
+	Index           int32                `protobuf:"varint,2,opt,name=index,proto3" json:"index,omitempty"`
+	RingVersion     uint32               `protobuf:"varint,3,opt,name=ringVersion,proto3" json:"ringVersion,omitempty"`
+	RingBlockHeight int32                `protobuf:"varint,4,opt,name=ringBlockHeight,proto3" json:"ringBlockHeight,omitempty"`
+	BlockIDs        [][]byte             `protobuf:"bytes,5,rep,name=blockIDs,proto3" json:"blockIDs,omitempty"`
+	Members         []*RingMemberMessage `protobuf:"bytes,6,rep,name=members,proto3" json:"members,omitempty"`
+	IsCoinbase      bool                 `protobuf:"varint,7,opt,name=isCoinbase,proto3" json:"isCoinbase,omitempty"`
+}
+
+func (x *TxInDescWithRingMessage) Reset() {
+	*x = TxInDescWithRingMessage{}
+	mi := &file_core_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TxInDescWithRingMessage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TxInDescWithRingMessage) ProtoMessage() {}
+
+func (x *TxInDescWithRingMessage) ProtoReflect() protoreflect.Message {
+	mi := &file_core_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TxInDescWithRingMessage.ProtoReflect.Descriptor instead.
+func (*TxInDescWithRingMessage) Descriptor() ([]byte, []int) {
+	return file_core_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *TxInDescWithRingMessage) GetTxID() []byte {
+	if x != nil {
+		return x.TxID
+	}
+	return nil
+}
+
+func (x *TxInDescWithRingMessage) GetIndex() int32 {
+	if x != nil {
+		return x.Index
+	}
+	return 0
+}
+
+func (x *TxInDescWithRingMessage) GetRingVersion() uint32 {
+	if x != nil {
+		return x.RingVersion
+	}
+	return 0
+}
+
+func (x *TxInDescWithRingMessage) GetRingBlockHeight() int32 {
+	if x != nil {
+		return x.RingBlockHeight
+	}
+	return 0
+}
+
+func (x *TxInDescWithRingMessage) GetBlockIDs() [][]byte {
+	if x != nil {
+		return x.BlockIDs
+	}
+	return nil
+}
+
+func (x *TxInDescWithRingMessage) GetMembers() []*RingMemberMessage {
+	if x != nil {
+		return x.Members
+	}
+	return nil
+}
+
+func (x *TxInDescWithRingMessage) GetIsCoinbase() bool {
+	if x != nil {
+		return x.IsCoinbase
+	}
+	return false
+}
+
+type GenerateUnsignedRawTxWithRingArgs struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	TxInDescs  []*TxInDescWithRingMessage `protobuf:"bytes,1,rep,name=txInDescs,proto3" json:"txInDescs,omitempty"`
+	TxOutDescs []*TxOutDescMessage        `protobuf:"bytes,2,rep,name=txOutDescs,proto3" json:"txOutDescs,omitempty"`
+	TxFee      int64                      `protobuf:"varint,3,opt,name=txFee,proto3" json:"txFee,omitempty"`
+	TxMemo     []byte                     `protobuf:"bytes,4,opt,name=txMemo,proto3" json:"txMemo,omitempty"` // For CTAUT this contains the packaged script.
+}
+
+func (x *GenerateUnsignedRawTxWithRingArgs) Reset() {
+	*x = GenerateUnsignedRawTxWithRingArgs{}
+	mi := &file_core_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GenerateUnsignedRawTxWithRingArgs) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GenerateUnsignedRawTxWithRingArgs) ProtoMessage() {}
+
+func (x *GenerateUnsignedRawTxWithRingArgs) ProtoReflect() protoreflect.Message {
+	mi := &file_core_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GenerateUnsignedRawTxWithRingArgs.ProtoReflect.Descriptor instead.
+func (*GenerateUnsignedRawTxWithRingArgs) Descriptor() ([]byte, []int) {
+	return file_core_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *GenerateUnsignedRawTxWithRingArgs) GetTxInDescs() []*TxInDescWithRingMessage {
+	if x != nil {
+		return x.TxInDescs
+	}
+	return nil
+}
+
+func (x *GenerateUnsignedRawTxWithRingArgs) GetTxOutDescs() []*TxOutDescMessage {
+	if x != nil {
+		return x.TxOutDescs
+	}
+	return nil
+}
+
+func (x *GenerateUnsignedRawTxWithRingArgs) GetTxFee() int64 {
+	if x != nil {
+		return x.TxFee
+	}
+	return 0
+}
+
+func (x *GenerateUnsignedRawTxWithRingArgs) GetTxMemo() []byte {
+	if x != nil {
+		return x.TxMemo
+	}
+	return nil
+}
+
+type GenerateUnsignedRawTxWithRingResult struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Data []byte `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+}
+
+func (x *GenerateUnsignedRawTxWithRingResult) Reset() {
+	*x = GenerateUnsignedRawTxWithRingResult{}
+	mi := &file_core_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GenerateUnsignedRawTxWithRingResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GenerateUnsignedRawTxWithRingResult) ProtoMessage() {}
+
+func (x *GenerateUnsignedRawTxWithRingResult) ProtoReflect() protoreflect.Message {
+	mi := &file_core_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GenerateUnsignedRawTxWithRingResult.ProtoReflect.Descriptor instead.
+func (*GenerateUnsignedRawTxWithRingResult) Descriptor() ([]byte, []int) {
+	return file_core_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *GenerateUnsignedRawTxWithRingResult) GetData() []byte {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type GenerateSignedRawTxForCTAUTArgs struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Transaction *GenerateRawTxDataArgs `protobuf:"bytes,1,opt,name=transaction,proto3" json:"transaction,omitempty"` // One seed slot per input, in request order.
+	AutWitness  []byte                 `protobuf:"bytes,2,opt,name=autWitness,proto3" json:"autWitness,omitempty"`
+	ChainID     int32                  `protobuf:"varint,3,opt,name=chainID,proto3" json:"chainID,omitempty"`
+}
+
+func (x *GenerateSignedRawTxForCTAUTArgs) Reset() {
+	*x = GenerateSignedRawTxForCTAUTArgs{}
+	mi := &file_core_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GenerateSignedRawTxForCTAUTArgs) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GenerateSignedRawTxForCTAUTArgs) ProtoMessage() {}
+
+func (x *GenerateSignedRawTxForCTAUTArgs) ProtoReflect() protoreflect.Message {
+	mi := &file_core_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GenerateSignedRawTxForCTAUTArgs.ProtoReflect.Descriptor instead.
+func (*GenerateSignedRawTxForCTAUTArgs) Descriptor() ([]byte, []int) {
+	return file_core_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *GenerateSignedRawTxForCTAUTArgs) GetTransaction() *GenerateRawTxDataArgs {
+	if x != nil {
+		return x.Transaction
+	}
+	return nil
+}
+
+func (x *GenerateSignedRawTxForCTAUTArgs) GetAutWitness() []byte {
+	if x != nil {
+		return x.AutWitness
+	}
+	return nil
+}
+
+func (x *GenerateSignedRawTxForCTAUTArgs) GetChainID() int32 {
+	if x != nil {
+		return x.ChainID
+	}
+	return 0
+}
+
+type GenerateSignedRawTxForCTAUTResult struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Data []byte `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+	Txid []byte `protobuf:"bytes,2,opt,name=txid,proto3" json:"txid,omitempty"` // Same internal byte order as GenerateRawTxDataResult.
+}
+
+func (x *GenerateSignedRawTxForCTAUTResult) Reset() {
+	*x = GenerateSignedRawTxForCTAUTResult{}
+	mi := &file_core_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GenerateSignedRawTxForCTAUTResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GenerateSignedRawTxForCTAUTResult) ProtoMessage() {}
+
+func (x *GenerateSignedRawTxForCTAUTResult) ProtoReflect() protoreflect.Message {
+	mi := &file_core_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GenerateSignedRawTxForCTAUTResult.ProtoReflect.Descriptor instead.
+func (*GenerateSignedRawTxForCTAUTResult) Descriptor() ([]byte, []int) {
+	return file_core_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *GenerateSignedRawTxForCTAUTResult) GetData() []byte {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *GenerateSignedRawTxForCTAUTResult) GetTxid() []byte {
+	if x != nil {
+		return x.Txid
+	}
+	return nil
+}
+
 var File_core_proto protoreflect.FileDescriptor
 
 var file_core_proto_rawDesc = []byte{
@@ -2914,10 +3533,94 @@ var file_core_proto_rawDesc = []byte{
 	0x7a, 0x65, 0x64, 0x54, 0x78, 0x4f, 0x75, 0x74, 0x44, 0x61, 0x74, 0x61, 0x52, 0x65, 0x73, 0x75,
 	0x6c, 0x74, 0x12, 0x20, 0x0a, 0x0b, 0x63, 0x6f, 0x69, 0x6e, 0x41, 0x64, 0x64, 0x72, 0x65, 0x73,
 	0x73, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x0b, 0x63, 0x6f, 0x69, 0x6e, 0x41, 0x64, 0x64,
-	0x72, 0x65, 0x73, 0x73, 0x42, 0x30, 0x0a, 0x16, 0x69, 0x6e, 0x66, 0x6f, 0x2e, 0x61, 0x62, 0x65,
-	0x6c, 0x69, 0x61, 0x6e, 0x2e, 0x73, 0x64, 0x6b, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x5a, 0x16,
-	0x61, 0x62, 0x65, 0x6c, 0x69, 0x61, 0x6e, 0x2e, 0x69, 0x6e, 0x66, 0x6f, 0x2f, 0x73, 0x64, 0x6b,
-	0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x72, 0x65, 0x73, 0x73, 0x22, 0x88, 0x02, 0x0a, 0x18, 0x4d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65,
+	0x53, 0x69, 0x67, 0x6e, 0x61, 0x74, 0x75, 0x72, 0x65, 0x53, 0x69, 0x67, 0x6e, 0x41, 0x72, 0x67,
+	0x73, 0x12, 0x20, 0x0a, 0x0b, 0x61, 0x62, 0x65, 0x6c, 0x41, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73,
+	0x18, 0x01, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x0b, 0x61, 0x62, 0x65, 0x6c, 0x41, 0x64, 0x64, 0x72,
+	0x65, 0x73, 0x73, 0x12, 0x18, 0x0a, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x18, 0x02,
+	0x20, 0x01, 0x28, 0x0c, 0x52, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x12, 0x2a, 0x0a,
+	0x10, 0x73, 0x70, 0x65, 0x6e, 0x64, 0x4b, 0x65, 0x79, 0x52, 0x6f, 0x6f, 0x74, 0x53, 0x65, 0x65,
+	0x64, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x10, 0x73, 0x70, 0x65, 0x6e, 0x64, 0x4b, 0x65,
+	0x79, 0x52, 0x6f, 0x6f, 0x74, 0x53, 0x65, 0x65, 0x64, 0x12, 0x30, 0x0a, 0x13, 0x73, 0x65, 0x72,
+	0x69, 0x61, 0x6c, 0x4e, 0x6f, 0x4b, 0x65, 0x79, 0x52, 0x6f, 0x6f, 0x74, 0x53, 0x65, 0x65, 0x64,
+	0x18, 0x04, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x13, 0x73, 0x65, 0x72, 0x69, 0x61, 0x6c, 0x4e, 0x6f,
+	0x4b, 0x65, 0x79, 0x52, 0x6f, 0x6f, 0x74, 0x53, 0x65, 0x65, 0x64, 0x12, 0x28, 0x0a, 0x0f, 0x76,
+	0x69, 0x65, 0x77, 0x4b, 0x65, 0x79, 0x52, 0x6f, 0x6f, 0x74, 0x53, 0x65, 0x65, 0x64, 0x18, 0x05,
+	0x20, 0x01, 0x28, 0x0c, 0x52, 0x0f, 0x76, 0x69, 0x65, 0x77, 0x4b, 0x65, 0x79, 0x52, 0x6f, 0x6f,
+	0x74, 0x53, 0x65, 0x65, 0x64, 0x12, 0x28, 0x0a, 0x0f, 0x64, 0x65, 0x74, 0x65, 0x63, 0x74, 0x6f,
+	0x72, 0x52, 0x6f, 0x6f, 0x74, 0x4b, 0x65, 0x79, 0x18, 0x06, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x0f,
+	0x64, 0x65, 0x74, 0x65, 0x63, 0x74, 0x6f, 0x72, 0x52, 0x6f, 0x6f, 0x74, 0x4b, 0x65, 0x79, 0x22,
+	0x3a, 0x0a, 0x1a, 0x4d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x53, 0x69, 0x67, 0x6e, 0x61, 0x74,
+	0x75, 0x72, 0x65, 0x53, 0x69, 0x67, 0x6e, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x12, 0x1c, 0x0a,
+	0x09, 0x73, 0x69, 0x67, 0x6e, 0x61, 0x74, 0x75, 0x72, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0c,
+	0x52, 0x09, 0x73, 0x69, 0x67, 0x6e, 0x61, 0x74, 0x75, 0x72, 0x65, 0x22, 0x76, 0x0a, 0x1a, 0x4d,
+	0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x53, 0x69, 0x67, 0x6e, 0x61, 0x74, 0x75, 0x72, 0x65, 0x56,
+	0x65, 0x72, 0x69, 0x66, 0x79, 0x41, 0x72, 0x67, 0x73, 0x12, 0x20, 0x0a, 0x0b, 0x61, 0x62, 0x65,
+	0x6c, 0x41, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x0b,
+	0x61, 0x62, 0x65, 0x6c, 0x41, 0x64, 0x64, 0x72, 0x65, 0x73, 0x73, 0x12, 0x18, 0x0a, 0x07, 0x6d,
+	0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x07, 0x6d, 0x65,
+	0x73, 0x73, 0x61, 0x67, 0x65, 0x12, 0x1c, 0x0a, 0x09, 0x73, 0x69, 0x67, 0x6e, 0x61, 0x74, 0x75,
+	0x72, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x09, 0x73, 0x69, 0x67, 0x6e, 0x61, 0x74,
+	0x75, 0x72, 0x65, 0x22, 0x34, 0x0a, 0x1c, 0x4d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x53, 0x69,
+	0x67, 0x6e, 0x61, 0x74, 0x75, 0x72, 0x65, 0x56, 0x65, 0x72, 0x69, 0x66, 0x79, 0x52, 0x65, 0x73,
+	0x75, 0x6c, 0x74, 0x12, 0x14, 0x0a, 0x05, 0x76, 0x61, 0x6c, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01,
+	0x28, 0x08, 0x52, 0x05, 0x76, 0x61, 0x6c, 0x69, 0x64, 0x22, 0x5b, 0x0a, 0x11, 0x52, 0x69, 0x6e,
+	0x67, 0x4d, 0x65, 0x6d, 0x62, 0x65, 0x72, 0x4d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x12, 0x12,
+	0x0a, 0x04, 0x74, 0x78, 0x49, 0x44, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x04, 0x74, 0x78,
+	0x49, 0x44, 0x12, 0x14, 0x0a, 0x05, 0x69, 0x6e, 0x64, 0x65, 0x78, 0x18, 0x02, 0x20, 0x01, 0x28,
+	0x05, 0x52, 0x05, 0x69, 0x6e, 0x64, 0x65, 0x78, 0x12, 0x1c, 0x0a, 0x09, 0x74, 0x78, 0x4f, 0x75,
+	0x74, 0x44, 0x61, 0x74, 0x61, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x09, 0x74, 0x78, 0x4f,
+	0x75, 0x74, 0x44, 0x61, 0x74, 0x61, 0x22, 0xfe, 0x01, 0x0a, 0x17, 0x54, 0x78, 0x49, 0x6e, 0x44,
+	0x65, 0x73, 0x63, 0x57, 0x69, 0x74, 0x68, 0x52, 0x69, 0x6e, 0x67, 0x4d, 0x65, 0x73, 0x73, 0x61,
+	0x67, 0x65, 0x12, 0x12, 0x0a, 0x04, 0x74, 0x78, 0x49, 0x44, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0c,
+	0x52, 0x04, 0x74, 0x78, 0x49, 0x44, 0x12, 0x14, 0x0a, 0x05, 0x69, 0x6e, 0x64, 0x65, 0x78, 0x18,
+	0x02, 0x20, 0x01, 0x28, 0x05, 0x52, 0x05, 0x69, 0x6e, 0x64, 0x65, 0x78, 0x12, 0x20, 0x0a, 0x0b,
+	0x72, 0x69, 0x6e, 0x67, 0x56, 0x65, 0x72, 0x73, 0x69, 0x6f, 0x6e, 0x18, 0x03, 0x20, 0x01, 0x28,
+	0x0d, 0x52, 0x0b, 0x72, 0x69, 0x6e, 0x67, 0x56, 0x65, 0x72, 0x73, 0x69, 0x6f, 0x6e, 0x12, 0x28,
+	0x0a, 0x0f, 0x72, 0x69, 0x6e, 0x67, 0x42, 0x6c, 0x6f, 0x63, 0x6b, 0x48, 0x65, 0x69, 0x67, 0x68,
+	0x74, 0x18, 0x04, 0x20, 0x01, 0x28, 0x05, 0x52, 0x0f, 0x72, 0x69, 0x6e, 0x67, 0x42, 0x6c, 0x6f,
+	0x63, 0x6b, 0x48, 0x65, 0x69, 0x67, 0x68, 0x74, 0x12, 0x1a, 0x0a, 0x08, 0x62, 0x6c, 0x6f, 0x63,
+	0x6b, 0x49, 0x44, 0x73, 0x18, 0x05, 0x20, 0x03, 0x28, 0x0c, 0x52, 0x08, 0x62, 0x6c, 0x6f, 0x63,
+	0x6b, 0x49, 0x44, 0x73, 0x12, 0x31, 0x0a, 0x07, 0x6d, 0x65, 0x6d, 0x62, 0x65, 0x72, 0x73, 0x18,
+	0x06, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x17, 0x2e, 0x63, 0x6f, 0x72, 0x65, 0x2e, 0x52, 0x69, 0x6e,
+	0x67, 0x4d, 0x65, 0x6d, 0x62, 0x65, 0x72, 0x4d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x52, 0x07,
+	0x6d, 0x65, 0x6d, 0x62, 0x65, 0x72, 0x73, 0x12, 0x1e, 0x0a, 0x0a, 0x69, 0x73, 0x43, 0x6f, 0x69,
+	0x6e, 0x62, 0x61, 0x73, 0x65, 0x18, 0x07, 0x20, 0x01, 0x28, 0x08, 0x52, 0x0a, 0x69, 0x73, 0x43,
+	0x6f, 0x69, 0x6e, 0x62, 0x61, 0x73, 0x65, 0x22, 0xc6, 0x01, 0x0a, 0x21, 0x47, 0x65, 0x6e, 0x65,
+	0x72, 0x61, 0x74, 0x65, 0x55, 0x6e, 0x73, 0x69, 0x67, 0x6e, 0x65, 0x64, 0x52, 0x61, 0x77, 0x54,
+	0x78, 0x57, 0x69, 0x74, 0x68, 0x52, 0x69, 0x6e, 0x67, 0x41, 0x72, 0x67, 0x73, 0x12, 0x3b, 0x0a,
+	0x09, 0x74, 0x78, 0x49, 0x6e, 0x44, 0x65, 0x73, 0x63, 0x73, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b,
+	0x32, 0x1d, 0x2e, 0x63, 0x6f, 0x72, 0x65, 0x2e, 0x54, 0x78, 0x49, 0x6e, 0x44, 0x65, 0x73, 0x63,
+	0x57, 0x69, 0x74, 0x68, 0x52, 0x69, 0x6e, 0x67, 0x4d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x52,
+	0x09, 0x74, 0x78, 0x49, 0x6e, 0x44, 0x65, 0x73, 0x63, 0x73, 0x12, 0x36, 0x0a, 0x0a, 0x74, 0x78,
+	0x4f, 0x75, 0x74, 0x44, 0x65, 0x73, 0x63, 0x73, 0x18, 0x02, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x16,
+	0x2e, 0x63, 0x6f, 0x72, 0x65, 0x2e, 0x54, 0x78, 0x4f, 0x75, 0x74, 0x44, 0x65, 0x73, 0x63, 0x4d,
+	0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x52, 0x0a, 0x74, 0x78, 0x4f, 0x75, 0x74, 0x44, 0x65, 0x73,
+	0x63, 0x73, 0x12, 0x14, 0x0a, 0x05, 0x74, 0x78, 0x46, 0x65, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28,
+	0x03, 0x52, 0x05, 0x74, 0x78, 0x46, 0x65, 0x65, 0x12, 0x16, 0x0a, 0x06, 0x74, 0x78, 0x4d, 0x65,
+	0x6d, 0x6f, 0x18, 0x04, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x06, 0x74, 0x78, 0x4d, 0x65, 0x6d, 0x6f,
+	0x22, 0x39, 0x0a, 0x23, 0x47, 0x65, 0x6e, 0x65, 0x72, 0x61, 0x74, 0x65, 0x55, 0x6e, 0x73, 0x69,
+	0x67, 0x6e, 0x65, 0x64, 0x52, 0x61, 0x77, 0x54, 0x78, 0x57, 0x69, 0x74, 0x68, 0x52, 0x69, 0x6e,
+	0x67, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x12, 0x12, 0x0a, 0x04, 0x64, 0x61, 0x74, 0x61, 0x18,
+	0x01, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x04, 0x64, 0x61, 0x74, 0x61, 0x22, 0x9a, 0x01, 0x0a, 0x1f,
+	0x47, 0x65, 0x6e, 0x65, 0x72, 0x61, 0x74, 0x65, 0x53, 0x69, 0x67, 0x6e, 0x65, 0x64, 0x52, 0x61,
+	0x77, 0x54, 0x78, 0x46, 0x6f, 0x72, 0x43, 0x54, 0x41, 0x55, 0x54, 0x41, 0x72, 0x67, 0x73, 0x12,
+	0x3d, 0x0a, 0x0b, 0x74, 0x72, 0x61, 0x6e, 0x73, 0x61, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x18, 0x01,
+	0x20, 0x01, 0x28, 0x0b, 0x32, 0x1b, 0x2e, 0x63, 0x6f, 0x72, 0x65, 0x2e, 0x47, 0x65, 0x6e, 0x65,
+	0x72, 0x61, 0x74, 0x65, 0x52, 0x61, 0x77, 0x54, 0x78, 0x44, 0x61, 0x74, 0x61, 0x41, 0x72, 0x67,
+	0x73, 0x52, 0x0b, 0x74, 0x72, 0x61, 0x6e, 0x73, 0x61, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x1e,
+	0x0a, 0x0a, 0x61, 0x75, 0x74, 0x57, 0x69, 0x74, 0x6e, 0x65, 0x73, 0x73, 0x18, 0x02, 0x20, 0x01,
+	0x28, 0x0c, 0x52, 0x0a, 0x61, 0x75, 0x74, 0x57, 0x69, 0x74, 0x6e, 0x65, 0x73, 0x73, 0x12, 0x18,
+	0x0a, 0x07, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x49, 0x44, 0x18, 0x03, 0x20, 0x01, 0x28, 0x05, 0x52,
+	0x07, 0x63, 0x68, 0x61, 0x69, 0x6e, 0x49, 0x44, 0x22, 0x4b, 0x0a, 0x21, 0x47, 0x65, 0x6e, 0x65,
+	0x72, 0x61, 0x74, 0x65, 0x53, 0x69, 0x67, 0x6e, 0x65, 0x64, 0x52, 0x61, 0x77, 0x54, 0x78, 0x46,
+	0x6f, 0x72, 0x43, 0x54, 0x41, 0x55, 0x54, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x12, 0x12, 0x0a,
+	0x04, 0x64, 0x61, 0x74, 0x61, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x04, 0x64, 0x61, 0x74,
+	0x61, 0x12, 0x12, 0x0a, 0x04, 0x74, 0x78, 0x69, 0x64, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0c, 0x52,
+	0x04, 0x74, 0x78, 0x69, 0x64, 0x42, 0x30, 0x0a, 0x16, 0x69, 0x6e, 0x66, 0x6f, 0x2e, 0x61, 0x62,
+	0x65, 0x6c, 0x69, 0x61, 0x6e, 0x2e, 0x73, 0x64, 0x6b, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x5a,
+	0x16, 0x61, 0x62, 0x65, 0x6c, 0x69, 0x61, 0x6e, 0x2e, 0x69, 0x6e, 0x66, 0x6f, 0x2f, 0x73, 0x64,
+	0x6b, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -2932,7 +3635,7 @@ func file_core_proto_rawDescGZIP() []byte {
 	return file_core_proto_rawDescData
 }
 
-var file_core_proto_msgTypes = make([]protoimpl.MessageInfo, 47)
+var file_core_proto_msgTypes = make([]protoimpl.MessageInfo, 57)
 var file_core_proto_goTypes = []any{
 	(*TxInDescMessage)(nil),                                             // 0: core.TxInDescMessage
 	(*TxOutDescMessage)(nil),                                            // 1: core.TxOutDescMessage
@@ -2981,17 +3684,31 @@ var file_core_proto_goTypes = []any{
 	(*GetFingerprintFromCoinAddressResult)(nil),                         // 44: core.GetFingerprintFromCoinAddressResult
 	(*DecodeCoinAddressFromSerializedTxOutDataArgs)(nil),                // 45: core.DecodeCoinAddressFromSerializedTxOutDataArgs
 	(*DecodeCoinAddressFromSerializedTxOutDataResult)(nil),              // 46: core.DecodeCoinAddressFromSerializedTxOutDataResult
+	(*MessageSignatureSignArgs)(nil),                                    // 47: core.MessageSignatureSignArgs
+	(*MessageSignatureSignResult)(nil),                                  // 48: core.MessageSignatureSignResult
+	(*MessageSignatureVerifyArgs)(nil),                                  // 49: core.MessageSignatureVerifyArgs
+	(*MessageSignatureVerifyResult)(nil),                                // 50: core.MessageSignatureVerifyResult
+	(*RingMemberMessage)(nil),                                           // 51: core.RingMemberMessage
+	(*TxInDescWithRingMessage)(nil),                                     // 52: core.TxInDescWithRingMessage
+	(*GenerateUnsignedRawTxWithRingArgs)(nil),                           // 53: core.GenerateUnsignedRawTxWithRingArgs
+	(*GenerateUnsignedRawTxWithRingResult)(nil),                         // 54: core.GenerateUnsignedRawTxWithRingResult
+	(*GenerateSignedRawTxForCTAUTArgs)(nil),                             // 55: core.GenerateSignedRawTxForCTAUTArgs
+	(*GenerateSignedRawTxForCTAUTResult)(nil),                           // 56: core.GenerateSignedRawTxForCTAUTResult
 }
 var file_core_proto_depIdxs = []int32{
-	0, // 0: core.GenerateRawTxRequestArgs.txInDescs:type_name -> core.TxInDescMessage
-	1, // 1: core.GenerateRawTxRequestArgs.txOutDescs:type_name -> core.TxOutDescMessage
-	2, // 2: core.GenerateRawTxRequestArgs.txRingBlockDescs:type_name -> core.BlockDescMessage
-	2, // 3: core.GenerateCoinSerialNumberArgs.ringBlockDescs:type_name -> core.BlockDescMessage
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	0,  // 0: core.GenerateRawTxRequestArgs.txInDescs:type_name -> core.TxInDescMessage
+	1,  // 1: core.GenerateRawTxRequestArgs.txOutDescs:type_name -> core.TxOutDescMessage
+	2,  // 2: core.GenerateRawTxRequestArgs.txRingBlockDescs:type_name -> core.BlockDescMessage
+	2,  // 3: core.GenerateCoinSerialNumberArgs.ringBlockDescs:type_name -> core.BlockDescMessage
+	51, // 4: core.TxInDescWithRingMessage.members:type_name -> core.RingMemberMessage
+	52, // 5: core.GenerateUnsignedRawTxWithRingArgs.txInDescs:type_name -> core.TxInDescWithRingMessage
+	1,  // 6: core.GenerateUnsignedRawTxWithRingArgs.txOutDescs:type_name -> core.TxOutDescMessage
+	39, // 7: core.GenerateSignedRawTxForCTAUTArgs.transaction:type_name -> core.GenerateRawTxDataArgs
+	8,  // [8:8] is the sub-list for method output_type
+	8,  // [8:8] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_core_proto_init() }
@@ -3005,7 +3722,7 @@ func file_core_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_core_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   47,
+			NumMessages:   57,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

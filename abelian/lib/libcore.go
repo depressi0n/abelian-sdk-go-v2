@@ -7,6 +7,8 @@ import "C"
 
 import (
 	"encoding/hex"
+	"fmt"
+	"math"
 
 	"github.com/pqabelian/abelian-sdk-go-v2/abelian"
 	core "github.com/pqabelian/abelian-sdk-go-v2/abelian/crypto"
@@ -18,6 +20,23 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/reflect/protoreflect"
 )
+
+func checkedPrivacyLevel(value int64) (core.PrivacyLevel, error) {
+	switch value {
+	case int64(core.PrivacyLevelFullPrivacyPre), int64(core.PrivacyLevelFullPrivacyRand),
+		int64(core.PrivacyLevelPseudonym), int64(core.PrivacyLevelPseudonymCT):
+		return core.PrivacyLevel(value), nil
+	default:
+		return 0, fmt.Errorf("invalid privacy level %d", value)
+	}
+}
+
+func checkedTxOutIndex(index int32) (uint8, error) {
+	if index < 0 || index > math.MaxUint8 {
+		return 0, fmt.Errorf("invalid transaction output index %d", index)
+	}
+	return uint8(index), nil
+}
 
 func packToOutData(data []byte, outData []byte) error {
 	size := len(data)
@@ -231,7 +250,11 @@ func GenerateSafeCryptoSeed(argsData []byte) (ret *C.char) {
 	}
 
 	// Do real work.
-	cryptoSeed, err := core.GenerateSeed(core.CryptoSchemePQRingCTX, core.PrivacyLevel(args.GetPrivacyLevel()))
+	privacyLevel, err := checkedPrivacyLevel(int64(args.GetPrivacyLevel()))
+	if err != nil {
+		return nil
+	}
+	cryptoSeed, err := core.GenerateSeed(core.CryptoSchemePQRingCTX, privacyLevel)
 	if err != nil {
 		return nil
 	}
@@ -256,9 +279,13 @@ func GenerateCryptoKeysAndAddressByRootSeeds(argsData []byte) (ret *C.char) {
 	}
 
 	// Prepare data.
+	privacyLevel, err := checkedPrivacyLevel(int64(args.GetPrivacyLevel()))
+	if err != nil {
+		return nil
+	}
 	cryptoSeed, err := core.NewRootSeeds(
 		core.CryptoSchemePQRingCTX,
-		core.PrivacyLevel(args.GetPrivacyLevel()),
+		privacyLevel,
 		args.GetSpendKeyRootSeed(),
 		args.GetSerialNoKeyRootSeed(),
 		args.GetViewKeyRootSeed(),
@@ -317,9 +344,13 @@ func GenerateCryptoKeysAndAddressByRootSeedsFromPublicRand(argsData []byte) (ret
 	}
 
 	// Prepare data.
+	privacyLevel, err := checkedPrivacyLevel(int64(args.GetPrivacyLevel()))
+	if err != nil {
+		return nil
+	}
 	cryptoSeed, err := core.NewRootSeeds(
 		core.CryptoSchemePQRingCTX,
-		core.PrivacyLevel(args.GetPrivacyLevel()),
+		privacyLevel,
 		args.GetSpendKeyRootSeed(),
 		args.GetSerialNoKeyRootSeed(),
 		args.GetViewKeyRootSeed(),
@@ -391,6 +422,9 @@ func GetAbelAddressFromCryptoAddress(argsData []byte) (ret *C.char) {
 		return nil
 	}
 	chainID := args.GetChainID()
+	if chainID < int32(abelian.MainNet) || chainID > int32(abelian.SimNet) {
+		return nil
+	}
 
 	// Do real work.
 	abelAddress := abelian.NewAbelAddressFromCryptoAddress(abelian.NetworkID(chainID), cryptoAddress)
@@ -467,7 +501,10 @@ func CoinReceiveFromTxOutData(argsData []byte) (ret *C.char) {
 	// Prepare data.
 	txVersion := args.GetTxVersion()
 	serializedTxOut := args.GetTxOutData()
-	accountPrivacyLevel := args.GetAccountPrivacyLevel()
+	accountPrivacyLevel, err := checkedPrivacyLevel(int64(args.GetAccountPrivacyLevel()))
+	if err != nil {
+		return nil
+	}
 	coinDetectorRootKey := args.GetCoinDetectorRootKey()
 	coinViewSecretRootSeed := args.GetCoinViewSecretRootSeed()
 
@@ -481,7 +518,7 @@ func CoinReceiveFromTxOutData(argsData []byte) (ret *C.char) {
 	if err != nil {
 		return nil
 	}
-	if core.PrivacyLevel(accountPrivacyLevel) == privacyLevel {
+	if accountPrivacyLevel == privacyLevel {
 		success, err := core.TxoCoinDetectByCoinDetectorRootKey(txVersion, serializedTxOut, coinDetectorRootKey)
 		if err != nil {
 			return nil
@@ -533,19 +570,16 @@ func newTxDescFromArgs(args *pb.GenerateRawTxRequestArgs) (*abelian.TxDesc, erro
 	txInDescMessages := args.GetTxInDescs()
 	txInDescs := make([]*abelian.TxInDesc, 0, len(txInDescMessages))
 	for _, txInDescMessage := range txInDescMessages {
-		txInDesc := newTxInDescFromMessage(txInDescMessage)
-		txInDescs = append(txInDescs, txInDesc)
-	}
-
-	// Create txOutDescs.
-	txOutDescMessages := args.GetTxOutDescs()
-	txOutDescs := make([]*abelian.TxOutDesc, 0, len(txOutDescMessages))
-	for _, txOutDescMessage := range txOutDescMessages {
-		txOutDesc, err := newTxOutDescFromMessage(txOutDescMessage)
+		txInDesc, err := newTxInDescFromMessage(txInDescMessage)
 		if err != nil {
 			return nil, err
 		}
-		txOutDescs = append(txOutDescs, txOutDesc)
+		txInDescs = append(txInDescs, txInDesc)
+	}
+
+	txOutDescs, err := newTxOutDescs(args.GetTxOutDescs())
+	if err != nil {
+		return nil, err
 	}
 
 	// Create txRingBlockDescs.
@@ -563,28 +597,33 @@ func newTxDescFromArgs(args *pb.GenerateRawTxRequestArgs) (*abelian.TxDesc, erro
 	return abelian.NewTxDesc(txInDescs, txOutDescs, txFee, txRingBlockDescs), nil
 }
 
-func newTxInDescFromMessage(txInDescMessage *pb.TxInDescMessage) *abelian.TxInDesc {
+func newTxInDescFromMessage(txInDescMessage *pb.TxInDescMessage) (*abelian.TxInDesc, error) {
+	index, err := checkedTxOutIndex(txInDescMessage.GetIndex())
+	if err != nil {
+		return nil, err
+	}
 	return &abelian.TxInDesc{
 		BlockHeight:      txInDescMessage.GetHeight(),
 		BlockID:          hex.EncodeToString(txInDescMessage.GetBlockID()),
 		TxVersion:        txInDescMessage.GetTxVersion(),
 		TxID:             hex.EncodeToString(txInDescMessage.GetTxID()),
-		TxOutIndex:       uint8(txInDescMessage.GetIndex()),
+		TxOutIndex:       index,
 		TxOutData:        txInDescMessage.GetTxOutData(),
 		CoinValue:        txInDescMessage.GetValue(),
 		CoinSerialNumber: txInDescMessage.GetCoinSerialNumber(),
-	}
+	}, nil
 }
 
-func newTxOutDescFromMessage(txOutDescMessage *pb.TxOutDescMessage) (*abelian.TxOutDesc, error) {
-	abelAddress, err := abelian.NewAbelAddress(txOutDescMessage.GetAbelAddress())
-	if err != nil {
-		return nil, err
+func newTxOutDescs(messages []*pb.TxOutDescMessage) ([]*abelian.TxOutDesc, error) {
+	outputs := make([]*abelian.TxOutDesc, len(messages))
+	for i, message := range messages {
+		address, err := abelian.NewAbelAddress(message.GetAbelAddress())
+		if err != nil {
+			return nil, fmt.Errorf("output %d: %w", i, err)
+		}
+		outputs[i] = &abelian.TxOutDesc{AbelAddress: address, CoinValue: message.GetValue()}
 	}
-	return &abelian.TxOutDesc{
-		AbelAddress: abelAddress,
-		CoinValue:   txOutDescMessage.GetValue(),
-	}, nil
+	return outputs, nil
 }
 
 func newTxRingBlockDescFromMessage(txRingBlockDescMessage *pb.BlockDescMessage) *abelian.TxBlockDesc {
@@ -625,6 +664,21 @@ func GenerateRawTxData(argsData []byte) (ret *C.char) {
 }
 
 func newSignerCryptoSeeds(args *pb.GenerateRawTxDataArgs) ([][]byte, error) {
+	roots, err := newSignerRoots(args)
+	if err != nil {
+		return nil, err
+	}
+	serialized := make([][]byte, len(roots))
+	for i, root := range roots {
+		serialized[i], err = root.Serialize()
+		if err != nil {
+			return nil, err
+		}
+	}
+	return serialized, nil
+}
+
+func newSignerRoots(args *pb.GenerateRawTxDataArgs) ([]*core.CryptoSeeds, error) {
 	privacyLevels := args.GetPrivacyLevels()
 	spendKeyRootSeeds := args.GetSpendKeyRootSeeds()
 	serialNoKeyRootSeeds := args.GetSerialNoKeyRootSeeds()
@@ -638,9 +692,13 @@ func newSignerCryptoSeeds(args *pb.GenerateRawTxDataArgs) ([][]byte, error) {
 		return nil, errors.New("mismatched root seed counts")
 	}
 
-	signerCryptoSeeds := make([][]byte, numCryptoSeeds)
-	for i := 0; i < len(privacyLevels); i++ {
-		rootSeeds, err := core.NewRootSeeds(core.CryptoSchemePQRingCTX, core.PrivacyLevel(privacyLevels[i]),
+	roots := make([]*core.CryptoSeeds, numCryptoSeeds)
+	for i := range privacyLevels {
+		privacyLevel, err := checkedPrivacyLevel(int64(privacyLevels[i]))
+		if err != nil {
+			return nil, err
+		}
+		roots[i], err = core.NewRootSeeds(core.CryptoSchemePQRingCTX, privacyLevel,
 			spendKeyRootSeeds[i],
 			serialNoKeyRootSeeds[i],
 			viewKeyRootSeeds[i],
@@ -648,12 +706,8 @@ func newSignerCryptoSeeds(args *pb.GenerateRawTxDataArgs) ([][]byte, error) {
 		if err != nil {
 			return nil, err
 		}
-		signerCryptoSeeds[i], err = rootSeeds.Serialize()
-		if err != nil {
-			return nil, err
-		}
 	}
-	return signerCryptoSeeds, nil
+	return roots, nil
 }
 
 //export GenerateCoinSerialNumber
@@ -666,7 +720,11 @@ func GenerateCoinSerialNumber(argsData []byte) (ret *C.char) {
 	}
 
 	// Prepare data.
-	outpoint, err := core.NewOutPointFromTxId(hex.EncodeToString(args.GetTxid()), uint8(args.GetIndex()))
+	index, err := checkedTxOutIndex(args.GetIndex())
+	if err != nil {
+		return nil
+	}
+	outpoint, err := core.NewOutPointFromTxId(hex.EncodeToString(args.GetTxid()), index)
 	if err != nil {
 		return nil
 	}

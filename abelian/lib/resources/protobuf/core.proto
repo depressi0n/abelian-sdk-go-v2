@@ -244,3 +244,65 @@ message DecodeCoinAddressFromSerializedTxOutDataArgs {
 message DecodeCoinAddressFromSerializedTxOutDataResult {
   bytes coinAddress = 1;
 }
+
+message MessageSignatureSignArgs {
+  bytes abelAddress = 1; // Full binary address, including network and checksum.
+  bytes message = 2;
+  bytes spendKeyRootSeed = 3;
+  bytes serialNoKeyRootSeed = 4;
+  bytes viewKeyRootSeed = 5;
+  bytes detectorRootKey = 6;
+}
+
+message MessageSignatureSignResult {
+  bytes signature = 1;
+}
+
+message MessageSignatureVerifyArgs {
+  bytes abelAddress = 1;
+  bytes message = 2;
+  bytes signature = 3;
+}
+
+message MessageSignatureVerifyResult {
+  bool valid = 1;
+}
+
+// IDs in ring requests are 32 bytes decoded from the displayed hex string.
+message RingMemberMessage {
+  bytes txID = 1;
+  int32 index = 2;
+  bytes txOutData = 3; // Complete wire.TxOutAbe, including the version.
+}
+
+message TxInDescWithRingMessage {
+  bytes txID = 1;
+  int32 index = 2;
+  uint32 ringVersion = 3;
+  int32 ringBlockHeight = 4;
+  repeated bytes blockIDs = 5;
+  repeated RingMemberMessage members = 6;
+  bool isCoinbase = 7;
+}
+
+message GenerateUnsignedRawTxWithRingArgs {
+  repeated TxInDescWithRingMessage txInDescs = 1;
+  repeated TxOutDescMessage txOutDescs = 2;
+  int64 txFee = 3;
+  bytes txMemo = 4; // For CTAUT this contains the packaged script.
+}
+
+message GenerateUnsignedRawTxWithRingResult {
+  bytes data = 1;
+}
+
+message GenerateSignedRawTxForCTAUTArgs {
+  GenerateRawTxDataArgs transaction = 1; // One seed slot per input, in request order.
+  bytes autWitness = 2;
+  int32 chainID = 3;
+}
+
+message GenerateSignedRawTxForCTAUTResult {
+  bytes data = 1;
+  bytes txid = 2; // Same internal byte order as GenerateRawTxDataResult.
+}

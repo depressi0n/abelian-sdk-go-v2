@@ -26681,6 +26681,7176 @@ public final class Core {
 
   }
 
+  public interface MessageSignatureSignArgsOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:core.MessageSignatureSignArgs)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Full binary address, including network and checksum.
+     * </pre>
+     *
+     * <code>bytes abelAddress = 1;</code>
+     * @return The abelAddress.
+     */
+    com.google.protobuf.ByteString getAbelAddress();
+
+    /**
+     * <code>bytes message = 2;</code>
+     * @return The message.
+     */
+    com.google.protobuf.ByteString getMessage();
+
+    /**
+     * <code>bytes spendKeyRootSeed = 3;</code>
+     * @return The spendKeyRootSeed.
+     */
+    com.google.protobuf.ByteString getSpendKeyRootSeed();
+
+    /**
+     * <code>bytes serialNoKeyRootSeed = 4;</code>
+     * @return The serialNoKeyRootSeed.
+     */
+    com.google.protobuf.ByteString getSerialNoKeyRootSeed();
+
+    /**
+     * <code>bytes viewKeyRootSeed = 5;</code>
+     * @return The viewKeyRootSeed.
+     */
+    com.google.protobuf.ByteString getViewKeyRootSeed();
+
+    /**
+     * <code>bytes detectorRootKey = 6;</code>
+     * @return The detectorRootKey.
+     */
+    com.google.protobuf.ByteString getDetectorRootKey();
+  }
+  /**
+   * Protobuf type {@code core.MessageSignatureSignArgs}
+   */
+  public static final class MessageSignatureSignArgs extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:core.MessageSignatureSignArgs)
+      MessageSignatureSignArgsOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        MessageSignatureSignArgs.class.getName());
+    }
+    // Use MessageSignatureSignArgs.newBuilder() to construct.
+    private MessageSignatureSignArgs(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private MessageSignatureSignArgs() {
+      abelAddress_ = com.google.protobuf.ByteString.EMPTY;
+      message_ = com.google.protobuf.ByteString.EMPTY;
+      spendKeyRootSeed_ = com.google.protobuf.ByteString.EMPTY;
+      serialNoKeyRootSeed_ = com.google.protobuf.ByteString.EMPTY;
+      viewKeyRootSeed_ = com.google.protobuf.ByteString.EMPTY;
+      detectorRootKey_ = com.google.protobuf.ByteString.EMPTY;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureSignArgs_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureSignArgs_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              info.abelian.sdk.proto.Core.MessageSignatureSignArgs.class, info.abelian.sdk.proto.Core.MessageSignatureSignArgs.Builder.class);
+    }
+
+    public static final int ABELADDRESS_FIELD_NUMBER = 1;
+    private com.google.protobuf.ByteString abelAddress_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <pre>
+     * Full binary address, including network and checksum.
+     * </pre>
+     *
+     * <code>bytes abelAddress = 1;</code>
+     * @return The abelAddress.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getAbelAddress() {
+      return abelAddress_;
+    }
+
+    public static final int MESSAGE_FIELD_NUMBER = 2;
+    private com.google.protobuf.ByteString message_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes message = 2;</code>
+     * @return The message.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getMessage() {
+      return message_;
+    }
+
+    public static final int SPENDKEYROOTSEED_FIELD_NUMBER = 3;
+    private com.google.protobuf.ByteString spendKeyRootSeed_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes spendKeyRootSeed = 3;</code>
+     * @return The spendKeyRootSeed.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getSpendKeyRootSeed() {
+      return spendKeyRootSeed_;
+    }
+
+    public static final int SERIALNOKEYROOTSEED_FIELD_NUMBER = 4;
+    private com.google.protobuf.ByteString serialNoKeyRootSeed_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes serialNoKeyRootSeed = 4;</code>
+     * @return The serialNoKeyRootSeed.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getSerialNoKeyRootSeed() {
+      return serialNoKeyRootSeed_;
+    }
+
+    public static final int VIEWKEYROOTSEED_FIELD_NUMBER = 5;
+    private com.google.protobuf.ByteString viewKeyRootSeed_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes viewKeyRootSeed = 5;</code>
+     * @return The viewKeyRootSeed.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getViewKeyRootSeed() {
+      return viewKeyRootSeed_;
+    }
+
+    public static final int DETECTORROOTKEY_FIELD_NUMBER = 6;
+    private com.google.protobuf.ByteString detectorRootKey_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes detectorRootKey = 6;</code>
+     * @return The detectorRootKey.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getDetectorRootKey() {
+      return detectorRootKey_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!abelAddress_.isEmpty()) {
+        output.writeBytes(1, abelAddress_);
+      }
+      if (!message_.isEmpty()) {
+        output.writeBytes(2, message_);
+      }
+      if (!spendKeyRootSeed_.isEmpty()) {
+        output.writeBytes(3, spendKeyRootSeed_);
+      }
+      if (!serialNoKeyRootSeed_.isEmpty()) {
+        output.writeBytes(4, serialNoKeyRootSeed_);
+      }
+      if (!viewKeyRootSeed_.isEmpty()) {
+        output.writeBytes(5, viewKeyRootSeed_);
+      }
+      if (!detectorRootKey_.isEmpty()) {
+        output.writeBytes(6, detectorRootKey_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!abelAddress_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, abelAddress_);
+      }
+      if (!message_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, message_);
+      }
+      if (!spendKeyRootSeed_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, spendKeyRootSeed_);
+      }
+      if (!serialNoKeyRootSeed_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(4, serialNoKeyRootSeed_);
+      }
+      if (!viewKeyRootSeed_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(5, viewKeyRootSeed_);
+      }
+      if (!detectorRootKey_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(6, detectorRootKey_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof info.abelian.sdk.proto.Core.MessageSignatureSignArgs)) {
+        return super.equals(obj);
+      }
+      info.abelian.sdk.proto.Core.MessageSignatureSignArgs other = (info.abelian.sdk.proto.Core.MessageSignatureSignArgs) obj;
+
+      if (!getAbelAddress()
+          .equals(other.getAbelAddress())) return false;
+      if (!getMessage()
+          .equals(other.getMessage())) return false;
+      if (!getSpendKeyRootSeed()
+          .equals(other.getSpendKeyRootSeed())) return false;
+      if (!getSerialNoKeyRootSeed()
+          .equals(other.getSerialNoKeyRootSeed())) return false;
+      if (!getViewKeyRootSeed()
+          .equals(other.getViewKeyRootSeed())) return false;
+      if (!getDetectorRootKey()
+          .equals(other.getDetectorRootKey())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ABELADDRESS_FIELD_NUMBER;
+      hash = (53 * hash) + getAbelAddress().hashCode();
+      hash = (37 * hash) + MESSAGE_FIELD_NUMBER;
+      hash = (53 * hash) + getMessage().hashCode();
+      hash = (37 * hash) + SPENDKEYROOTSEED_FIELD_NUMBER;
+      hash = (53 * hash) + getSpendKeyRootSeed().hashCode();
+      hash = (37 * hash) + SERIALNOKEYROOTSEED_FIELD_NUMBER;
+      hash = (53 * hash) + getSerialNoKeyRootSeed().hashCode();
+      hash = (37 * hash) + VIEWKEYROOTSEED_FIELD_NUMBER;
+      hash = (53 * hash) + getViewKeyRootSeed().hashCode();
+      hash = (37 * hash) + DETECTORROOTKEY_FIELD_NUMBER;
+      hash = (53 * hash) + getDetectorRootKey().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignArgs parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignArgs parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignArgs parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignArgs parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignArgs parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignArgs parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignArgs parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignArgs parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignArgs parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignArgs parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignArgs parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignArgs parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(info.abelian.sdk.proto.Core.MessageSignatureSignArgs prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code core.MessageSignatureSignArgs}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:core.MessageSignatureSignArgs)
+        info.abelian.sdk.proto.Core.MessageSignatureSignArgsOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureSignArgs_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureSignArgs_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                info.abelian.sdk.proto.Core.MessageSignatureSignArgs.class, info.abelian.sdk.proto.Core.MessageSignatureSignArgs.Builder.class);
+      }
+
+      // Construct using info.abelian.sdk.proto.Core.MessageSignatureSignArgs.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        abelAddress_ = com.google.protobuf.ByteString.EMPTY;
+        message_ = com.google.protobuf.ByteString.EMPTY;
+        spendKeyRootSeed_ = com.google.protobuf.ByteString.EMPTY;
+        serialNoKeyRootSeed_ = com.google.protobuf.ByteString.EMPTY;
+        viewKeyRootSeed_ = com.google.protobuf.ByteString.EMPTY;
+        detectorRootKey_ = com.google.protobuf.ByteString.EMPTY;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureSignArgs_descriptor;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.MessageSignatureSignArgs getDefaultInstanceForType() {
+        return info.abelian.sdk.proto.Core.MessageSignatureSignArgs.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.MessageSignatureSignArgs build() {
+        info.abelian.sdk.proto.Core.MessageSignatureSignArgs result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.MessageSignatureSignArgs buildPartial() {
+        info.abelian.sdk.proto.Core.MessageSignatureSignArgs result = new info.abelian.sdk.proto.Core.MessageSignatureSignArgs(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(info.abelian.sdk.proto.Core.MessageSignatureSignArgs result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.abelAddress_ = abelAddress_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.message_ = message_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.spendKeyRootSeed_ = spendKeyRootSeed_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.serialNoKeyRootSeed_ = serialNoKeyRootSeed_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.viewKeyRootSeed_ = viewKeyRootSeed_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.detectorRootKey_ = detectorRootKey_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof info.abelian.sdk.proto.Core.MessageSignatureSignArgs) {
+          return mergeFrom((info.abelian.sdk.proto.Core.MessageSignatureSignArgs)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(info.abelian.sdk.proto.Core.MessageSignatureSignArgs other) {
+        if (other == info.abelian.sdk.proto.Core.MessageSignatureSignArgs.getDefaultInstance()) return this;
+        if (other.getAbelAddress() != com.google.protobuf.ByteString.EMPTY) {
+          setAbelAddress(other.getAbelAddress());
+        }
+        if (other.getMessage() != com.google.protobuf.ByteString.EMPTY) {
+          setMessage(other.getMessage());
+        }
+        if (other.getSpendKeyRootSeed() != com.google.protobuf.ByteString.EMPTY) {
+          setSpendKeyRootSeed(other.getSpendKeyRootSeed());
+        }
+        if (other.getSerialNoKeyRootSeed() != com.google.protobuf.ByteString.EMPTY) {
+          setSerialNoKeyRootSeed(other.getSerialNoKeyRootSeed());
+        }
+        if (other.getViewKeyRootSeed() != com.google.protobuf.ByteString.EMPTY) {
+          setViewKeyRootSeed(other.getViewKeyRootSeed());
+        }
+        if (other.getDetectorRootKey() != com.google.protobuf.ByteString.EMPTY) {
+          setDetectorRootKey(other.getDetectorRootKey());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                abelAddress_ = input.readBytes();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                message_ = input.readBytes();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                spendKeyRootSeed_ = input.readBytes();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              case 34: {
+                serialNoKeyRootSeed_ = input.readBytes();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 34
+              case 42: {
+                viewKeyRootSeed_ = input.readBytes();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 42
+              case 50: {
+                detectorRootKey_ = input.readBytes();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 50
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.ByteString abelAddress_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <pre>
+       * Full binary address, including network and checksum.
+       * </pre>
+       *
+       * <code>bytes abelAddress = 1;</code>
+       * @return The abelAddress.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getAbelAddress() {
+        return abelAddress_;
+      }
+      /**
+       * <pre>
+       * Full binary address, including network and checksum.
+       * </pre>
+       *
+       * <code>bytes abelAddress = 1;</code>
+       * @param value The abelAddress to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAbelAddress(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        abelAddress_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Full binary address, including network and checksum.
+       * </pre>
+       *
+       * <code>bytes abelAddress = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAbelAddress() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        abelAddress_ = getDefaultInstance().getAbelAddress();
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString message_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes message = 2;</code>
+       * @return The message.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getMessage() {
+        return message_;
+      }
+      /**
+       * <code>bytes message = 2;</code>
+       * @param value The message to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMessage(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        message_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes message = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMessage() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        message_ = getDefaultInstance().getMessage();
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString spendKeyRootSeed_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes spendKeyRootSeed = 3;</code>
+       * @return The spendKeyRootSeed.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getSpendKeyRootSeed() {
+        return spendKeyRootSeed_;
+      }
+      /**
+       * <code>bytes spendKeyRootSeed = 3;</code>
+       * @param value The spendKeyRootSeed to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSpendKeyRootSeed(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        spendKeyRootSeed_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes spendKeyRootSeed = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSpendKeyRootSeed() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        spendKeyRootSeed_ = getDefaultInstance().getSpendKeyRootSeed();
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString serialNoKeyRootSeed_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes serialNoKeyRootSeed = 4;</code>
+       * @return The serialNoKeyRootSeed.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getSerialNoKeyRootSeed() {
+        return serialNoKeyRootSeed_;
+      }
+      /**
+       * <code>bytes serialNoKeyRootSeed = 4;</code>
+       * @param value The serialNoKeyRootSeed to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSerialNoKeyRootSeed(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        serialNoKeyRootSeed_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes serialNoKeyRootSeed = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSerialNoKeyRootSeed() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        serialNoKeyRootSeed_ = getDefaultInstance().getSerialNoKeyRootSeed();
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString viewKeyRootSeed_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes viewKeyRootSeed = 5;</code>
+       * @return The viewKeyRootSeed.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getViewKeyRootSeed() {
+        return viewKeyRootSeed_;
+      }
+      /**
+       * <code>bytes viewKeyRootSeed = 5;</code>
+       * @param value The viewKeyRootSeed to set.
+       * @return This builder for chaining.
+       */
+      public Builder setViewKeyRootSeed(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        viewKeyRootSeed_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes viewKeyRootSeed = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearViewKeyRootSeed() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        viewKeyRootSeed_ = getDefaultInstance().getViewKeyRootSeed();
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString detectorRootKey_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes detectorRootKey = 6;</code>
+       * @return The detectorRootKey.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getDetectorRootKey() {
+        return detectorRootKey_;
+      }
+      /**
+       * <code>bytes detectorRootKey = 6;</code>
+       * @param value The detectorRootKey to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDetectorRootKey(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        detectorRootKey_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes detectorRootKey = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDetectorRootKey() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        detectorRootKey_ = getDefaultInstance().getDetectorRootKey();
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:core.MessageSignatureSignArgs)
+    }
+
+    // @@protoc_insertion_point(class_scope:core.MessageSignatureSignArgs)
+    private static final info.abelian.sdk.proto.Core.MessageSignatureSignArgs DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new info.abelian.sdk.proto.Core.MessageSignatureSignArgs();
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignArgs getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<MessageSignatureSignArgs>
+        PARSER = new com.google.protobuf.AbstractParser<MessageSignatureSignArgs>() {
+      @java.lang.Override
+      public MessageSignatureSignArgs parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<MessageSignatureSignArgs> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<MessageSignatureSignArgs> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.MessageSignatureSignArgs getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface MessageSignatureSignResultOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:core.MessageSignatureSignResult)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>bytes signature = 1;</code>
+     * @return The signature.
+     */
+    com.google.protobuf.ByteString getSignature();
+  }
+  /**
+   * Protobuf type {@code core.MessageSignatureSignResult}
+   */
+  public static final class MessageSignatureSignResult extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:core.MessageSignatureSignResult)
+      MessageSignatureSignResultOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        MessageSignatureSignResult.class.getName());
+    }
+    // Use MessageSignatureSignResult.newBuilder() to construct.
+    private MessageSignatureSignResult(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private MessageSignatureSignResult() {
+      signature_ = com.google.protobuf.ByteString.EMPTY;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureSignResult_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureSignResult_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              info.abelian.sdk.proto.Core.MessageSignatureSignResult.class, info.abelian.sdk.proto.Core.MessageSignatureSignResult.Builder.class);
+    }
+
+    public static final int SIGNATURE_FIELD_NUMBER = 1;
+    private com.google.protobuf.ByteString signature_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes signature = 1;</code>
+     * @return The signature.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getSignature() {
+      return signature_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!signature_.isEmpty()) {
+        output.writeBytes(1, signature_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!signature_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, signature_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof info.abelian.sdk.proto.Core.MessageSignatureSignResult)) {
+        return super.equals(obj);
+      }
+      info.abelian.sdk.proto.Core.MessageSignatureSignResult other = (info.abelian.sdk.proto.Core.MessageSignatureSignResult) obj;
+
+      if (!getSignature()
+          .equals(other.getSignature())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + SIGNATURE_FIELD_NUMBER;
+      hash = (53 * hash) + getSignature().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignResult parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignResult parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignResult parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignResult parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignResult parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignResult parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignResult parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignResult parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignResult parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignResult parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignResult parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignResult parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(info.abelian.sdk.proto.Core.MessageSignatureSignResult prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code core.MessageSignatureSignResult}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:core.MessageSignatureSignResult)
+        info.abelian.sdk.proto.Core.MessageSignatureSignResultOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureSignResult_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureSignResult_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                info.abelian.sdk.proto.Core.MessageSignatureSignResult.class, info.abelian.sdk.proto.Core.MessageSignatureSignResult.Builder.class);
+      }
+
+      // Construct using info.abelian.sdk.proto.Core.MessageSignatureSignResult.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        signature_ = com.google.protobuf.ByteString.EMPTY;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureSignResult_descriptor;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.MessageSignatureSignResult getDefaultInstanceForType() {
+        return info.abelian.sdk.proto.Core.MessageSignatureSignResult.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.MessageSignatureSignResult build() {
+        info.abelian.sdk.proto.Core.MessageSignatureSignResult result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.MessageSignatureSignResult buildPartial() {
+        info.abelian.sdk.proto.Core.MessageSignatureSignResult result = new info.abelian.sdk.proto.Core.MessageSignatureSignResult(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(info.abelian.sdk.proto.Core.MessageSignatureSignResult result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.signature_ = signature_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof info.abelian.sdk.proto.Core.MessageSignatureSignResult) {
+          return mergeFrom((info.abelian.sdk.proto.Core.MessageSignatureSignResult)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(info.abelian.sdk.proto.Core.MessageSignatureSignResult other) {
+        if (other == info.abelian.sdk.proto.Core.MessageSignatureSignResult.getDefaultInstance()) return this;
+        if (other.getSignature() != com.google.protobuf.ByteString.EMPTY) {
+          setSignature(other.getSignature());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                signature_ = input.readBytes();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.ByteString signature_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes signature = 1;</code>
+       * @return The signature.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getSignature() {
+        return signature_;
+      }
+      /**
+       * <code>bytes signature = 1;</code>
+       * @param value The signature to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSignature(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        signature_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes signature = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSignature() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        signature_ = getDefaultInstance().getSignature();
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:core.MessageSignatureSignResult)
+    }
+
+    // @@protoc_insertion_point(class_scope:core.MessageSignatureSignResult)
+    private static final info.abelian.sdk.proto.Core.MessageSignatureSignResult DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new info.abelian.sdk.proto.Core.MessageSignatureSignResult();
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureSignResult getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<MessageSignatureSignResult>
+        PARSER = new com.google.protobuf.AbstractParser<MessageSignatureSignResult>() {
+      @java.lang.Override
+      public MessageSignatureSignResult parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<MessageSignatureSignResult> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<MessageSignatureSignResult> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.MessageSignatureSignResult getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface MessageSignatureVerifyArgsOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:core.MessageSignatureVerifyArgs)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>bytes abelAddress = 1;</code>
+     * @return The abelAddress.
+     */
+    com.google.protobuf.ByteString getAbelAddress();
+
+    /**
+     * <code>bytes message = 2;</code>
+     * @return The message.
+     */
+    com.google.protobuf.ByteString getMessage();
+
+    /**
+     * <code>bytes signature = 3;</code>
+     * @return The signature.
+     */
+    com.google.protobuf.ByteString getSignature();
+  }
+  /**
+   * Protobuf type {@code core.MessageSignatureVerifyArgs}
+   */
+  public static final class MessageSignatureVerifyArgs extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:core.MessageSignatureVerifyArgs)
+      MessageSignatureVerifyArgsOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        MessageSignatureVerifyArgs.class.getName());
+    }
+    // Use MessageSignatureVerifyArgs.newBuilder() to construct.
+    private MessageSignatureVerifyArgs(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private MessageSignatureVerifyArgs() {
+      abelAddress_ = com.google.protobuf.ByteString.EMPTY;
+      message_ = com.google.protobuf.ByteString.EMPTY;
+      signature_ = com.google.protobuf.ByteString.EMPTY;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureVerifyArgs_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureVerifyArgs_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs.class, info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs.Builder.class);
+    }
+
+    public static final int ABELADDRESS_FIELD_NUMBER = 1;
+    private com.google.protobuf.ByteString abelAddress_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes abelAddress = 1;</code>
+     * @return The abelAddress.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getAbelAddress() {
+      return abelAddress_;
+    }
+
+    public static final int MESSAGE_FIELD_NUMBER = 2;
+    private com.google.protobuf.ByteString message_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes message = 2;</code>
+     * @return The message.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getMessage() {
+      return message_;
+    }
+
+    public static final int SIGNATURE_FIELD_NUMBER = 3;
+    private com.google.protobuf.ByteString signature_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes signature = 3;</code>
+     * @return The signature.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getSignature() {
+      return signature_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!abelAddress_.isEmpty()) {
+        output.writeBytes(1, abelAddress_);
+      }
+      if (!message_.isEmpty()) {
+        output.writeBytes(2, message_);
+      }
+      if (!signature_.isEmpty()) {
+        output.writeBytes(3, signature_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!abelAddress_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, abelAddress_);
+      }
+      if (!message_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, message_);
+      }
+      if (!signature_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, signature_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs)) {
+        return super.equals(obj);
+      }
+      info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs other = (info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs) obj;
+
+      if (!getAbelAddress()
+          .equals(other.getAbelAddress())) return false;
+      if (!getMessage()
+          .equals(other.getMessage())) return false;
+      if (!getSignature()
+          .equals(other.getSignature())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ABELADDRESS_FIELD_NUMBER;
+      hash = (53 * hash) + getAbelAddress().hashCode();
+      hash = (37 * hash) + MESSAGE_FIELD_NUMBER;
+      hash = (53 * hash) + getMessage().hashCode();
+      hash = (37 * hash) + SIGNATURE_FIELD_NUMBER;
+      hash = (53 * hash) + getSignature().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code core.MessageSignatureVerifyArgs}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:core.MessageSignatureVerifyArgs)
+        info.abelian.sdk.proto.Core.MessageSignatureVerifyArgsOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureVerifyArgs_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureVerifyArgs_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs.class, info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs.Builder.class);
+      }
+
+      // Construct using info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        abelAddress_ = com.google.protobuf.ByteString.EMPTY;
+        message_ = com.google.protobuf.ByteString.EMPTY;
+        signature_ = com.google.protobuf.ByteString.EMPTY;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureVerifyArgs_descriptor;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs getDefaultInstanceForType() {
+        return info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs build() {
+        info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs buildPartial() {
+        info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs result = new info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.abelAddress_ = abelAddress_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.message_ = message_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.signature_ = signature_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs) {
+          return mergeFrom((info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs other) {
+        if (other == info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs.getDefaultInstance()) return this;
+        if (other.getAbelAddress() != com.google.protobuf.ByteString.EMPTY) {
+          setAbelAddress(other.getAbelAddress());
+        }
+        if (other.getMessage() != com.google.protobuf.ByteString.EMPTY) {
+          setMessage(other.getMessage());
+        }
+        if (other.getSignature() != com.google.protobuf.ByteString.EMPTY) {
+          setSignature(other.getSignature());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                abelAddress_ = input.readBytes();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                message_ = input.readBytes();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 26: {
+                signature_ = input.readBytes();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.ByteString abelAddress_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes abelAddress = 1;</code>
+       * @return The abelAddress.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getAbelAddress() {
+        return abelAddress_;
+      }
+      /**
+       * <code>bytes abelAddress = 1;</code>
+       * @param value The abelAddress to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAbelAddress(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        abelAddress_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes abelAddress = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAbelAddress() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        abelAddress_ = getDefaultInstance().getAbelAddress();
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString message_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes message = 2;</code>
+       * @return The message.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getMessage() {
+        return message_;
+      }
+      /**
+       * <code>bytes message = 2;</code>
+       * @param value The message to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMessage(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        message_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes message = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMessage() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        message_ = getDefaultInstance().getMessage();
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString signature_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes signature = 3;</code>
+       * @return The signature.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getSignature() {
+        return signature_;
+      }
+      /**
+       * <code>bytes signature = 3;</code>
+       * @param value The signature to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSignature(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        signature_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes signature = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSignature() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        signature_ = getDefaultInstance().getSignature();
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:core.MessageSignatureVerifyArgs)
+    }
+
+    // @@protoc_insertion_point(class_scope:core.MessageSignatureVerifyArgs)
+    private static final info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs();
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<MessageSignatureVerifyArgs>
+        PARSER = new com.google.protobuf.AbstractParser<MessageSignatureVerifyArgs>() {
+      @java.lang.Override
+      public MessageSignatureVerifyArgs parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<MessageSignatureVerifyArgs> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<MessageSignatureVerifyArgs> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.MessageSignatureVerifyArgs getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface MessageSignatureVerifyResultOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:core.MessageSignatureVerifyResult)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>bool valid = 1;</code>
+     * @return The valid.
+     */
+    boolean getValid();
+  }
+  /**
+   * Protobuf type {@code core.MessageSignatureVerifyResult}
+   */
+  public static final class MessageSignatureVerifyResult extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:core.MessageSignatureVerifyResult)
+      MessageSignatureVerifyResultOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        MessageSignatureVerifyResult.class.getName());
+    }
+    // Use MessageSignatureVerifyResult.newBuilder() to construct.
+    private MessageSignatureVerifyResult(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private MessageSignatureVerifyResult() {
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureVerifyResult_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureVerifyResult_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              info.abelian.sdk.proto.Core.MessageSignatureVerifyResult.class, info.abelian.sdk.proto.Core.MessageSignatureVerifyResult.Builder.class);
+    }
+
+    public static final int VALID_FIELD_NUMBER = 1;
+    private boolean valid_ = false;
+    /**
+     * <code>bool valid = 1;</code>
+     * @return The valid.
+     */
+    @java.lang.Override
+    public boolean getValid() {
+      return valid_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (valid_ != false) {
+        output.writeBool(1, valid_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (valid_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(1, valid_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof info.abelian.sdk.proto.Core.MessageSignatureVerifyResult)) {
+        return super.equals(obj);
+      }
+      info.abelian.sdk.proto.Core.MessageSignatureVerifyResult other = (info.abelian.sdk.proto.Core.MessageSignatureVerifyResult) obj;
+
+      if (getValid()
+          != other.getValid()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + VALID_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getValid());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyResult parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyResult parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyResult parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyResult parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyResult parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyResult parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyResult parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyResult parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyResult parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyResult parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyResult parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyResult parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(info.abelian.sdk.proto.Core.MessageSignatureVerifyResult prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code core.MessageSignatureVerifyResult}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:core.MessageSignatureVerifyResult)
+        info.abelian.sdk.proto.Core.MessageSignatureVerifyResultOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureVerifyResult_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureVerifyResult_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                info.abelian.sdk.proto.Core.MessageSignatureVerifyResult.class, info.abelian.sdk.proto.Core.MessageSignatureVerifyResult.Builder.class);
+      }
+
+      // Construct using info.abelian.sdk.proto.Core.MessageSignatureVerifyResult.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        valid_ = false;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return info.abelian.sdk.proto.Core.internal_static_core_MessageSignatureVerifyResult_descriptor;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.MessageSignatureVerifyResult getDefaultInstanceForType() {
+        return info.abelian.sdk.proto.Core.MessageSignatureVerifyResult.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.MessageSignatureVerifyResult build() {
+        info.abelian.sdk.proto.Core.MessageSignatureVerifyResult result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.MessageSignatureVerifyResult buildPartial() {
+        info.abelian.sdk.proto.Core.MessageSignatureVerifyResult result = new info.abelian.sdk.proto.Core.MessageSignatureVerifyResult(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(info.abelian.sdk.proto.Core.MessageSignatureVerifyResult result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.valid_ = valid_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof info.abelian.sdk.proto.Core.MessageSignatureVerifyResult) {
+          return mergeFrom((info.abelian.sdk.proto.Core.MessageSignatureVerifyResult)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(info.abelian.sdk.proto.Core.MessageSignatureVerifyResult other) {
+        if (other == info.abelian.sdk.proto.Core.MessageSignatureVerifyResult.getDefaultInstance()) return this;
+        if (other.getValid() != false) {
+          setValid(other.getValid());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8: {
+                valid_ = input.readBool();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private boolean valid_ ;
+      /**
+       * <code>bool valid = 1;</code>
+       * @return The valid.
+       */
+      @java.lang.Override
+      public boolean getValid() {
+        return valid_;
+      }
+      /**
+       * <code>bool valid = 1;</code>
+       * @param value The valid to set.
+       * @return This builder for chaining.
+       */
+      public Builder setValid(boolean value) {
+
+        valid_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bool valid = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearValid() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        valid_ = false;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:core.MessageSignatureVerifyResult)
+    }
+
+    // @@protoc_insertion_point(class_scope:core.MessageSignatureVerifyResult)
+    private static final info.abelian.sdk.proto.Core.MessageSignatureVerifyResult DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new info.abelian.sdk.proto.Core.MessageSignatureVerifyResult();
+    }
+
+    public static info.abelian.sdk.proto.Core.MessageSignatureVerifyResult getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<MessageSignatureVerifyResult>
+        PARSER = new com.google.protobuf.AbstractParser<MessageSignatureVerifyResult>() {
+      @java.lang.Override
+      public MessageSignatureVerifyResult parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<MessageSignatureVerifyResult> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<MessageSignatureVerifyResult> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.MessageSignatureVerifyResult getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface RingMemberMessageOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:core.RingMemberMessage)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>bytes txID = 1;</code>
+     * @return The txID.
+     */
+    com.google.protobuf.ByteString getTxID();
+
+    /**
+     * <code>int32 index = 2;</code>
+     * @return The index.
+     */
+    int getIndex();
+
+    /**
+     * <pre>
+     * Complete wire.TxOutAbe, including the version.
+     * </pre>
+     *
+     * <code>bytes txOutData = 3;</code>
+     * @return The txOutData.
+     */
+    com.google.protobuf.ByteString getTxOutData();
+  }
+  /**
+   * <pre>
+   * IDs in ring requests are 32 bytes decoded from the displayed hex string.
+   * </pre>
+   *
+   * Protobuf type {@code core.RingMemberMessage}
+   */
+  public static final class RingMemberMessage extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:core.RingMemberMessage)
+      RingMemberMessageOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        RingMemberMessage.class.getName());
+    }
+    // Use RingMemberMessage.newBuilder() to construct.
+    private RingMemberMessage(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private RingMemberMessage() {
+      txID_ = com.google.protobuf.ByteString.EMPTY;
+      txOutData_ = com.google.protobuf.ByteString.EMPTY;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return info.abelian.sdk.proto.Core.internal_static_core_RingMemberMessage_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return info.abelian.sdk.proto.Core.internal_static_core_RingMemberMessage_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              info.abelian.sdk.proto.Core.RingMemberMessage.class, info.abelian.sdk.proto.Core.RingMemberMessage.Builder.class);
+    }
+
+    public static final int TXID_FIELD_NUMBER = 1;
+    private com.google.protobuf.ByteString txID_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes txID = 1;</code>
+     * @return The txID.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getTxID() {
+      return txID_;
+    }
+
+    public static final int INDEX_FIELD_NUMBER = 2;
+    private int index_ = 0;
+    /**
+     * <code>int32 index = 2;</code>
+     * @return The index.
+     */
+    @java.lang.Override
+    public int getIndex() {
+      return index_;
+    }
+
+    public static final int TXOUTDATA_FIELD_NUMBER = 3;
+    private com.google.protobuf.ByteString txOutData_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <pre>
+     * Complete wire.TxOutAbe, including the version.
+     * </pre>
+     *
+     * <code>bytes txOutData = 3;</code>
+     * @return The txOutData.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getTxOutData() {
+      return txOutData_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!txID_.isEmpty()) {
+        output.writeBytes(1, txID_);
+      }
+      if (index_ != 0) {
+        output.writeInt32(2, index_);
+      }
+      if (!txOutData_.isEmpty()) {
+        output.writeBytes(3, txOutData_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!txID_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, txID_);
+      }
+      if (index_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, index_);
+      }
+      if (!txOutData_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(3, txOutData_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof info.abelian.sdk.proto.Core.RingMemberMessage)) {
+        return super.equals(obj);
+      }
+      info.abelian.sdk.proto.Core.RingMemberMessage other = (info.abelian.sdk.proto.Core.RingMemberMessage) obj;
+
+      if (!getTxID()
+          .equals(other.getTxID())) return false;
+      if (getIndex()
+          != other.getIndex()) return false;
+      if (!getTxOutData()
+          .equals(other.getTxOutData())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + TXID_FIELD_NUMBER;
+      hash = (53 * hash) + getTxID().hashCode();
+      hash = (37 * hash) + INDEX_FIELD_NUMBER;
+      hash = (53 * hash) + getIndex();
+      hash = (37 * hash) + TXOUTDATA_FIELD_NUMBER;
+      hash = (53 * hash) + getTxOutData().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static info.abelian.sdk.proto.Core.RingMemberMessage parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.RingMemberMessage parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.RingMemberMessage parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.RingMemberMessage parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.RingMemberMessage parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.RingMemberMessage parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.RingMemberMessage parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.RingMemberMessage parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static info.abelian.sdk.proto.Core.RingMemberMessage parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static info.abelian.sdk.proto.Core.RingMemberMessage parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.RingMemberMessage parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.RingMemberMessage parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(info.abelian.sdk.proto.Core.RingMemberMessage prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * IDs in ring requests are 32 bytes decoded from the displayed hex string.
+     * </pre>
+     *
+     * Protobuf type {@code core.RingMemberMessage}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:core.RingMemberMessage)
+        info.abelian.sdk.proto.Core.RingMemberMessageOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return info.abelian.sdk.proto.Core.internal_static_core_RingMemberMessage_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return info.abelian.sdk.proto.Core.internal_static_core_RingMemberMessage_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                info.abelian.sdk.proto.Core.RingMemberMessage.class, info.abelian.sdk.proto.Core.RingMemberMessage.Builder.class);
+      }
+
+      // Construct using info.abelian.sdk.proto.Core.RingMemberMessage.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        txID_ = com.google.protobuf.ByteString.EMPTY;
+        index_ = 0;
+        txOutData_ = com.google.protobuf.ByteString.EMPTY;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return info.abelian.sdk.proto.Core.internal_static_core_RingMemberMessage_descriptor;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.RingMemberMessage getDefaultInstanceForType() {
+        return info.abelian.sdk.proto.Core.RingMemberMessage.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.RingMemberMessage build() {
+        info.abelian.sdk.proto.Core.RingMemberMessage result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.RingMemberMessage buildPartial() {
+        info.abelian.sdk.proto.Core.RingMemberMessage result = new info.abelian.sdk.proto.Core.RingMemberMessage(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(info.abelian.sdk.proto.Core.RingMemberMessage result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.txID_ = txID_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.index_ = index_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.txOutData_ = txOutData_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof info.abelian.sdk.proto.Core.RingMemberMessage) {
+          return mergeFrom((info.abelian.sdk.proto.Core.RingMemberMessage)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(info.abelian.sdk.proto.Core.RingMemberMessage other) {
+        if (other == info.abelian.sdk.proto.Core.RingMemberMessage.getDefaultInstance()) return this;
+        if (other.getTxID() != com.google.protobuf.ByteString.EMPTY) {
+          setTxID(other.getTxID());
+        }
+        if (other.getIndex() != 0) {
+          setIndex(other.getIndex());
+        }
+        if (other.getTxOutData() != com.google.protobuf.ByteString.EMPTY) {
+          setTxOutData(other.getTxOutData());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                txID_ = input.readBytes();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 16: {
+                index_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              case 26: {
+                txOutData_ = input.readBytes();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.ByteString txID_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes txID = 1;</code>
+       * @return The txID.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getTxID() {
+        return txID_;
+      }
+      /**
+       * <code>bytes txID = 1;</code>
+       * @param value The txID to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTxID(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        txID_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes txID = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTxID() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        txID_ = getDefaultInstance().getTxID();
+        onChanged();
+        return this;
+      }
+
+      private int index_ ;
+      /**
+       * <code>int32 index = 2;</code>
+       * @return The index.
+       */
+      @java.lang.Override
+      public int getIndex() {
+        return index_;
+      }
+      /**
+       * <code>int32 index = 2;</code>
+       * @param value The index to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIndex(int value) {
+
+        index_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 index = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearIndex() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        index_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString txOutData_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <pre>
+       * Complete wire.TxOutAbe, including the version.
+       * </pre>
+       *
+       * <code>bytes txOutData = 3;</code>
+       * @return The txOutData.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getTxOutData() {
+        return txOutData_;
+      }
+      /**
+       * <pre>
+       * Complete wire.TxOutAbe, including the version.
+       * </pre>
+       *
+       * <code>bytes txOutData = 3;</code>
+       * @param value The txOutData to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTxOutData(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        txOutData_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Complete wire.TxOutAbe, including the version.
+       * </pre>
+       *
+       * <code>bytes txOutData = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTxOutData() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        txOutData_ = getDefaultInstance().getTxOutData();
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:core.RingMemberMessage)
+    }
+
+    // @@protoc_insertion_point(class_scope:core.RingMemberMessage)
+    private static final info.abelian.sdk.proto.Core.RingMemberMessage DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new info.abelian.sdk.proto.Core.RingMemberMessage();
+    }
+
+    public static info.abelian.sdk.proto.Core.RingMemberMessage getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<RingMemberMessage>
+        PARSER = new com.google.protobuf.AbstractParser<RingMemberMessage>() {
+      @java.lang.Override
+      public RingMemberMessage parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<RingMemberMessage> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<RingMemberMessage> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.RingMemberMessage getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface TxInDescWithRingMessageOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:core.TxInDescWithRingMessage)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>bytes txID = 1;</code>
+     * @return The txID.
+     */
+    com.google.protobuf.ByteString getTxID();
+
+    /**
+     * <code>int32 index = 2;</code>
+     * @return The index.
+     */
+    int getIndex();
+
+    /**
+     * <code>uint32 ringVersion = 3;</code>
+     * @return The ringVersion.
+     */
+    int getRingVersion();
+
+    /**
+     * <code>int32 ringBlockHeight = 4;</code>
+     * @return The ringBlockHeight.
+     */
+    int getRingBlockHeight();
+
+    /**
+     * <code>repeated bytes blockIDs = 5;</code>
+     * @return A list containing the blockIDs.
+     */
+    java.util.List<com.google.protobuf.ByteString> getBlockIDsList();
+    /**
+     * <code>repeated bytes blockIDs = 5;</code>
+     * @return The count of blockIDs.
+     */
+    int getBlockIDsCount();
+    /**
+     * <code>repeated bytes blockIDs = 5;</code>
+     * @param index The index of the element to return.
+     * @return The blockIDs at the given index.
+     */
+    com.google.protobuf.ByteString getBlockIDs(int index);
+
+    /**
+     * <code>repeated .core.RingMemberMessage members = 6;</code>
+     */
+    java.util.List<info.abelian.sdk.proto.Core.RingMemberMessage>
+        getMembersList();
+    /**
+     * <code>repeated .core.RingMemberMessage members = 6;</code>
+     */
+    info.abelian.sdk.proto.Core.RingMemberMessage getMembers(int index);
+    /**
+     * <code>repeated .core.RingMemberMessage members = 6;</code>
+     */
+    int getMembersCount();
+    /**
+     * <code>repeated .core.RingMemberMessage members = 6;</code>
+     */
+    java.util.List<? extends info.abelian.sdk.proto.Core.RingMemberMessageOrBuilder>
+        getMembersOrBuilderList();
+    /**
+     * <code>repeated .core.RingMemberMessage members = 6;</code>
+     */
+    info.abelian.sdk.proto.Core.RingMemberMessageOrBuilder getMembersOrBuilder(
+        int index);
+
+    /**
+     * <code>bool isCoinbase = 7;</code>
+     * @return The isCoinbase.
+     */
+    boolean getIsCoinbase();
+  }
+  /**
+   * Protobuf type {@code core.TxInDescWithRingMessage}
+   */
+  public static final class TxInDescWithRingMessage extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:core.TxInDescWithRingMessage)
+      TxInDescWithRingMessageOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        TxInDescWithRingMessage.class.getName());
+    }
+    // Use TxInDescWithRingMessage.newBuilder() to construct.
+    private TxInDescWithRingMessage(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private TxInDescWithRingMessage() {
+      txID_ = com.google.protobuf.ByteString.EMPTY;
+      blockIDs_ = emptyList(com.google.protobuf.ByteString.class);
+      members_ = java.util.Collections.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return info.abelian.sdk.proto.Core.internal_static_core_TxInDescWithRingMessage_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return info.abelian.sdk.proto.Core.internal_static_core_TxInDescWithRingMessage_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              info.abelian.sdk.proto.Core.TxInDescWithRingMessage.class, info.abelian.sdk.proto.Core.TxInDescWithRingMessage.Builder.class);
+    }
+
+    public static final int TXID_FIELD_NUMBER = 1;
+    private com.google.protobuf.ByteString txID_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes txID = 1;</code>
+     * @return The txID.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getTxID() {
+      return txID_;
+    }
+
+    public static final int INDEX_FIELD_NUMBER = 2;
+    private int index_ = 0;
+    /**
+     * <code>int32 index = 2;</code>
+     * @return The index.
+     */
+    @java.lang.Override
+    public int getIndex() {
+      return index_;
+    }
+
+    public static final int RINGVERSION_FIELD_NUMBER = 3;
+    private int ringVersion_ = 0;
+    /**
+     * <code>uint32 ringVersion = 3;</code>
+     * @return The ringVersion.
+     */
+    @java.lang.Override
+    public int getRingVersion() {
+      return ringVersion_;
+    }
+
+    public static final int RINGBLOCKHEIGHT_FIELD_NUMBER = 4;
+    private int ringBlockHeight_ = 0;
+    /**
+     * <code>int32 ringBlockHeight = 4;</code>
+     * @return The ringBlockHeight.
+     */
+    @java.lang.Override
+    public int getRingBlockHeight() {
+      return ringBlockHeight_;
+    }
+
+    public static final int BLOCKIDS_FIELD_NUMBER = 5;
+    @SuppressWarnings("serial")
+    private com.google.protobuf.Internal.ProtobufList<com.google.protobuf.ByteString> blockIDs_ =
+        emptyList(com.google.protobuf.ByteString.class);
+    /**
+     * <code>repeated bytes blockIDs = 5;</code>
+     * @return A list containing the blockIDs.
+     */
+    @java.lang.Override
+    public java.util.List<com.google.protobuf.ByteString>
+        getBlockIDsList() {
+      return blockIDs_;
+    }
+    /**
+     * <code>repeated bytes blockIDs = 5;</code>
+     * @return The count of blockIDs.
+     */
+    public int getBlockIDsCount() {
+      return blockIDs_.size();
+    }
+    /**
+     * <code>repeated bytes blockIDs = 5;</code>
+     * @param index The index of the element to return.
+     * @return The blockIDs at the given index.
+     */
+    public com.google.protobuf.ByteString getBlockIDs(int index) {
+      return blockIDs_.get(index);
+    }
+
+    public static final int MEMBERS_FIELD_NUMBER = 6;
+    @SuppressWarnings("serial")
+    private java.util.List<info.abelian.sdk.proto.Core.RingMemberMessage> members_;
+    /**
+     * <code>repeated .core.RingMemberMessage members = 6;</code>
+     */
+    @java.lang.Override
+    public java.util.List<info.abelian.sdk.proto.Core.RingMemberMessage> getMembersList() {
+      return members_;
+    }
+    /**
+     * <code>repeated .core.RingMemberMessage members = 6;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends info.abelian.sdk.proto.Core.RingMemberMessageOrBuilder>
+        getMembersOrBuilderList() {
+      return members_;
+    }
+    /**
+     * <code>repeated .core.RingMemberMessage members = 6;</code>
+     */
+    @java.lang.Override
+    public int getMembersCount() {
+      return members_.size();
+    }
+    /**
+     * <code>repeated .core.RingMemberMessage members = 6;</code>
+     */
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.RingMemberMessage getMembers(int index) {
+      return members_.get(index);
+    }
+    /**
+     * <code>repeated .core.RingMemberMessage members = 6;</code>
+     */
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.RingMemberMessageOrBuilder getMembersOrBuilder(
+        int index) {
+      return members_.get(index);
+    }
+
+    public static final int ISCOINBASE_FIELD_NUMBER = 7;
+    private boolean isCoinbase_ = false;
+    /**
+     * <code>bool isCoinbase = 7;</code>
+     * @return The isCoinbase.
+     */
+    @java.lang.Override
+    public boolean getIsCoinbase() {
+      return isCoinbase_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!txID_.isEmpty()) {
+        output.writeBytes(1, txID_);
+      }
+      if (index_ != 0) {
+        output.writeInt32(2, index_);
+      }
+      if (ringVersion_ != 0) {
+        output.writeUInt32(3, ringVersion_);
+      }
+      if (ringBlockHeight_ != 0) {
+        output.writeInt32(4, ringBlockHeight_);
+      }
+      for (int i = 0; i < blockIDs_.size(); i++) {
+        output.writeBytes(5, blockIDs_.get(i));
+      }
+      for (int i = 0; i < members_.size(); i++) {
+        output.writeMessage(6, members_.get(i));
+      }
+      if (isCoinbase_ != false) {
+        output.writeBool(7, isCoinbase_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!txID_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, txID_);
+      }
+      if (index_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(2, index_);
+      }
+      if (ringVersion_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(3, ringVersion_);
+      }
+      if (ringBlockHeight_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(4, ringBlockHeight_);
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < blockIDs_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeBytesSizeNoTag(blockIDs_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getBlockIDsList().size();
+      }
+      for (int i = 0; i < members_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(6, members_.get(i));
+      }
+      if (isCoinbase_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(7, isCoinbase_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof info.abelian.sdk.proto.Core.TxInDescWithRingMessage)) {
+        return super.equals(obj);
+      }
+      info.abelian.sdk.proto.Core.TxInDescWithRingMessage other = (info.abelian.sdk.proto.Core.TxInDescWithRingMessage) obj;
+
+      if (!getTxID()
+          .equals(other.getTxID())) return false;
+      if (getIndex()
+          != other.getIndex()) return false;
+      if (getRingVersion()
+          != other.getRingVersion()) return false;
+      if (getRingBlockHeight()
+          != other.getRingBlockHeight()) return false;
+      if (!getBlockIDsList()
+          .equals(other.getBlockIDsList())) return false;
+      if (!getMembersList()
+          .equals(other.getMembersList())) return false;
+      if (getIsCoinbase()
+          != other.getIsCoinbase()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + TXID_FIELD_NUMBER;
+      hash = (53 * hash) + getTxID().hashCode();
+      hash = (37 * hash) + INDEX_FIELD_NUMBER;
+      hash = (53 * hash) + getIndex();
+      hash = (37 * hash) + RINGVERSION_FIELD_NUMBER;
+      hash = (53 * hash) + getRingVersion();
+      hash = (37 * hash) + RINGBLOCKHEIGHT_FIELD_NUMBER;
+      hash = (53 * hash) + getRingBlockHeight();
+      if (getBlockIDsCount() > 0) {
+        hash = (37 * hash) + BLOCKIDS_FIELD_NUMBER;
+        hash = (53 * hash) + getBlockIDsList().hashCode();
+      }
+      if (getMembersCount() > 0) {
+        hash = (37 * hash) + MEMBERS_FIELD_NUMBER;
+        hash = (53 * hash) + getMembersList().hashCode();
+      }
+      hash = (37 * hash) + ISCOINBASE_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getIsCoinbase());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static info.abelian.sdk.proto.Core.TxInDescWithRingMessage parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.TxInDescWithRingMessage parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.TxInDescWithRingMessage parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.TxInDescWithRingMessage parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.TxInDescWithRingMessage parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.TxInDescWithRingMessage parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.TxInDescWithRingMessage parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.TxInDescWithRingMessage parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static info.abelian.sdk.proto.Core.TxInDescWithRingMessage parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static info.abelian.sdk.proto.Core.TxInDescWithRingMessage parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.TxInDescWithRingMessage parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.TxInDescWithRingMessage parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(info.abelian.sdk.proto.Core.TxInDescWithRingMessage prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code core.TxInDescWithRingMessage}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:core.TxInDescWithRingMessage)
+        info.abelian.sdk.proto.Core.TxInDescWithRingMessageOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return info.abelian.sdk.proto.Core.internal_static_core_TxInDescWithRingMessage_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return info.abelian.sdk.proto.Core.internal_static_core_TxInDescWithRingMessage_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                info.abelian.sdk.proto.Core.TxInDescWithRingMessage.class, info.abelian.sdk.proto.Core.TxInDescWithRingMessage.Builder.class);
+      }
+
+      // Construct using info.abelian.sdk.proto.Core.TxInDescWithRingMessage.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        txID_ = com.google.protobuf.ByteString.EMPTY;
+        index_ = 0;
+        ringVersion_ = 0;
+        ringBlockHeight_ = 0;
+        blockIDs_ = emptyList(com.google.protobuf.ByteString.class);
+        if (membersBuilder_ == null) {
+          members_ = java.util.Collections.emptyList();
+        } else {
+          members_ = null;
+          membersBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000020);
+        isCoinbase_ = false;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return info.abelian.sdk.proto.Core.internal_static_core_TxInDescWithRingMessage_descriptor;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.TxInDescWithRingMessage getDefaultInstanceForType() {
+        return info.abelian.sdk.proto.Core.TxInDescWithRingMessage.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.TxInDescWithRingMessage build() {
+        info.abelian.sdk.proto.Core.TxInDescWithRingMessage result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.TxInDescWithRingMessage buildPartial() {
+        info.abelian.sdk.proto.Core.TxInDescWithRingMessage result = new info.abelian.sdk.proto.Core.TxInDescWithRingMessage(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(info.abelian.sdk.proto.Core.TxInDescWithRingMessage result) {
+        if (membersBuilder_ == null) {
+          if (((bitField0_ & 0x00000020) != 0)) {
+            members_ = java.util.Collections.unmodifiableList(members_);
+            bitField0_ = (bitField0_ & ~0x00000020);
+          }
+          result.members_ = members_;
+        } else {
+          result.members_ = membersBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(info.abelian.sdk.proto.Core.TxInDescWithRingMessage result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.txID_ = txID_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.index_ = index_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.ringVersion_ = ringVersion_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.ringBlockHeight_ = ringBlockHeight_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          blockIDs_.makeImmutable();
+          result.blockIDs_ = blockIDs_;
+        }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.isCoinbase_ = isCoinbase_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof info.abelian.sdk.proto.Core.TxInDescWithRingMessage) {
+          return mergeFrom((info.abelian.sdk.proto.Core.TxInDescWithRingMessage)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(info.abelian.sdk.proto.Core.TxInDescWithRingMessage other) {
+        if (other == info.abelian.sdk.proto.Core.TxInDescWithRingMessage.getDefaultInstance()) return this;
+        if (other.getTxID() != com.google.protobuf.ByteString.EMPTY) {
+          setTxID(other.getTxID());
+        }
+        if (other.getIndex() != 0) {
+          setIndex(other.getIndex());
+        }
+        if (other.getRingVersion() != 0) {
+          setRingVersion(other.getRingVersion());
+        }
+        if (other.getRingBlockHeight() != 0) {
+          setRingBlockHeight(other.getRingBlockHeight());
+        }
+        if (!other.blockIDs_.isEmpty()) {
+          if (blockIDs_.isEmpty()) {
+            blockIDs_ = other.blockIDs_;
+            blockIDs_.makeImmutable();
+            bitField0_ |= 0x00000010;
+          } else {
+            ensureBlockIDsIsMutable();
+            blockIDs_.addAll(other.blockIDs_);
+          }
+          onChanged();
+        }
+        if (membersBuilder_ == null) {
+          if (!other.members_.isEmpty()) {
+            if (members_.isEmpty()) {
+              members_ = other.members_;
+              bitField0_ = (bitField0_ & ~0x00000020);
+            } else {
+              ensureMembersIsMutable();
+              members_.addAll(other.members_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.members_.isEmpty()) {
+            if (membersBuilder_.isEmpty()) {
+              membersBuilder_.dispose();
+              membersBuilder_ = null;
+              members_ = other.members_;
+              bitField0_ = (bitField0_ & ~0x00000020);
+              membersBuilder_ =
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getMembersFieldBuilder() : null;
+            } else {
+              membersBuilder_.addAllMessages(other.members_);
+            }
+          }
+        }
+        if (other.getIsCoinbase() != false) {
+          setIsCoinbase(other.getIsCoinbase());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                txID_ = input.readBytes();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 16: {
+                index_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              case 24: {
+                ringVersion_ = input.readUInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              case 32: {
+                ringBlockHeight_ = input.readInt32();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
+              case 42: {
+                com.google.protobuf.ByteString v = input.readBytes();
+                ensureBlockIDsIsMutable();
+                blockIDs_.add(v);
+                break;
+              } // case 42
+              case 50: {
+                info.abelian.sdk.proto.Core.RingMemberMessage m =
+                    input.readMessage(
+                        info.abelian.sdk.proto.Core.RingMemberMessage.parser(),
+                        extensionRegistry);
+                if (membersBuilder_ == null) {
+                  ensureMembersIsMutable();
+                  members_.add(m);
+                } else {
+                  membersBuilder_.addMessage(m);
+                }
+                break;
+              } // case 50
+              case 56: {
+                isCoinbase_ = input.readBool();
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 56
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.ByteString txID_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes txID = 1;</code>
+       * @return The txID.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getTxID() {
+        return txID_;
+      }
+      /**
+       * <code>bytes txID = 1;</code>
+       * @param value The txID to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTxID(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        txID_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes txID = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTxID() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        txID_ = getDefaultInstance().getTxID();
+        onChanged();
+        return this;
+      }
+
+      private int index_ ;
+      /**
+       * <code>int32 index = 2;</code>
+       * @return The index.
+       */
+      @java.lang.Override
+      public int getIndex() {
+        return index_;
+      }
+      /**
+       * <code>int32 index = 2;</code>
+       * @param value The index to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIndex(int value) {
+
+        index_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 index = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearIndex() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        index_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int ringVersion_ ;
+      /**
+       * <code>uint32 ringVersion = 3;</code>
+       * @return The ringVersion.
+       */
+      @java.lang.Override
+      public int getRingVersion() {
+        return ringVersion_;
+      }
+      /**
+       * <code>uint32 ringVersion = 3;</code>
+       * @param value The ringVersion to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRingVersion(int value) {
+
+        ringVersion_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 ringVersion = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRingVersion() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        ringVersion_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int ringBlockHeight_ ;
+      /**
+       * <code>int32 ringBlockHeight = 4;</code>
+       * @return The ringBlockHeight.
+       */
+      @java.lang.Override
+      public int getRingBlockHeight() {
+        return ringBlockHeight_;
+      }
+      /**
+       * <code>int32 ringBlockHeight = 4;</code>
+       * @param value The ringBlockHeight to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRingBlockHeight(int value) {
+
+        ringBlockHeight_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 ringBlockHeight = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRingBlockHeight() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        ringBlockHeight_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.Internal.ProtobufList<com.google.protobuf.ByteString> blockIDs_ = emptyList(com.google.protobuf.ByteString.class);
+      private void ensureBlockIDsIsMutable() {
+        if (!blockIDs_.isModifiable()) {
+          blockIDs_ = makeMutableCopy(blockIDs_);
+        }
+        bitField0_ |= 0x00000010;
+      }
+      /**
+       * <code>repeated bytes blockIDs = 5;</code>
+       * @return A list containing the blockIDs.
+       */
+      public java.util.List<com.google.protobuf.ByteString>
+          getBlockIDsList() {
+        blockIDs_.makeImmutable();
+        return blockIDs_;
+      }
+      /**
+       * <code>repeated bytes blockIDs = 5;</code>
+       * @return The count of blockIDs.
+       */
+      public int getBlockIDsCount() {
+        return blockIDs_.size();
+      }
+      /**
+       * <code>repeated bytes blockIDs = 5;</code>
+       * @param index The index of the element to return.
+       * @return The blockIDs at the given index.
+       */
+      public com.google.protobuf.ByteString getBlockIDs(int index) {
+        return blockIDs_.get(index);
+      }
+      /**
+       * <code>repeated bytes blockIDs = 5;</code>
+       * @param index The index to set the value at.
+       * @param value The blockIDs to set.
+       * @return This builder for chaining.
+       */
+      public Builder setBlockIDs(
+          int index, com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureBlockIDsIsMutable();
+        blockIDs_.set(index, value);
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated bytes blockIDs = 5;</code>
+       * @param value The blockIDs to add.
+       * @return This builder for chaining.
+       */
+      public Builder addBlockIDs(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        ensureBlockIDsIsMutable();
+        blockIDs_.add(value);
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated bytes blockIDs = 5;</code>
+       * @param values The blockIDs to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllBlockIDs(
+          java.lang.Iterable<? extends com.google.protobuf.ByteString> values) {
+        ensureBlockIDsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, blockIDs_);
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated bytes blockIDs = 5;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearBlockIDs() {
+        blockIDs_ = emptyList(com.google.protobuf.ByteString.class);
+        bitField0_ = (bitField0_ & ~0x00000010);
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<info.abelian.sdk.proto.Core.RingMemberMessage> members_ =
+        java.util.Collections.emptyList();
+      private void ensureMembersIsMutable() {
+        if (!((bitField0_ & 0x00000020) != 0)) {
+          members_ = new java.util.ArrayList<info.abelian.sdk.proto.Core.RingMemberMessage>(members_);
+          bitField0_ |= 0x00000020;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          info.abelian.sdk.proto.Core.RingMemberMessage, info.abelian.sdk.proto.Core.RingMemberMessage.Builder, info.abelian.sdk.proto.Core.RingMemberMessageOrBuilder> membersBuilder_;
+
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public java.util.List<info.abelian.sdk.proto.Core.RingMemberMessage> getMembersList() {
+        if (membersBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(members_);
+        } else {
+          return membersBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public int getMembersCount() {
+        if (membersBuilder_ == null) {
+          return members_.size();
+        } else {
+          return membersBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public info.abelian.sdk.proto.Core.RingMemberMessage getMembers(int index) {
+        if (membersBuilder_ == null) {
+          return members_.get(index);
+        } else {
+          return membersBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public Builder setMembers(
+          int index, info.abelian.sdk.proto.Core.RingMemberMessage value) {
+        if (membersBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureMembersIsMutable();
+          members_.set(index, value);
+          onChanged();
+        } else {
+          membersBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public Builder setMembers(
+          int index, info.abelian.sdk.proto.Core.RingMemberMessage.Builder builderForValue) {
+        if (membersBuilder_ == null) {
+          ensureMembersIsMutable();
+          members_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          membersBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public Builder addMembers(info.abelian.sdk.proto.Core.RingMemberMessage value) {
+        if (membersBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureMembersIsMutable();
+          members_.add(value);
+          onChanged();
+        } else {
+          membersBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public Builder addMembers(
+          int index, info.abelian.sdk.proto.Core.RingMemberMessage value) {
+        if (membersBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureMembersIsMutable();
+          members_.add(index, value);
+          onChanged();
+        } else {
+          membersBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public Builder addMembers(
+          info.abelian.sdk.proto.Core.RingMemberMessage.Builder builderForValue) {
+        if (membersBuilder_ == null) {
+          ensureMembersIsMutable();
+          members_.add(builderForValue.build());
+          onChanged();
+        } else {
+          membersBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public Builder addMembers(
+          int index, info.abelian.sdk.proto.Core.RingMemberMessage.Builder builderForValue) {
+        if (membersBuilder_ == null) {
+          ensureMembersIsMutable();
+          members_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          membersBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public Builder addAllMembers(
+          java.lang.Iterable<? extends info.abelian.sdk.proto.Core.RingMemberMessage> values) {
+        if (membersBuilder_ == null) {
+          ensureMembersIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, members_);
+          onChanged();
+        } else {
+          membersBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public Builder clearMembers() {
+        if (membersBuilder_ == null) {
+          members_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000020);
+          onChanged();
+        } else {
+          membersBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public Builder removeMembers(int index) {
+        if (membersBuilder_ == null) {
+          ensureMembersIsMutable();
+          members_.remove(index);
+          onChanged();
+        } else {
+          membersBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public info.abelian.sdk.proto.Core.RingMemberMessage.Builder getMembersBuilder(
+          int index) {
+        return getMembersFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public info.abelian.sdk.proto.Core.RingMemberMessageOrBuilder getMembersOrBuilder(
+          int index) {
+        if (membersBuilder_ == null) {
+          return members_.get(index);  } else {
+          return membersBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public java.util.List<? extends info.abelian.sdk.proto.Core.RingMemberMessageOrBuilder>
+           getMembersOrBuilderList() {
+        if (membersBuilder_ != null) {
+          return membersBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(members_);
+        }
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public info.abelian.sdk.proto.Core.RingMemberMessage.Builder addMembersBuilder() {
+        return getMembersFieldBuilder().addBuilder(
+            info.abelian.sdk.proto.Core.RingMemberMessage.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public info.abelian.sdk.proto.Core.RingMemberMessage.Builder addMembersBuilder(
+          int index) {
+        return getMembersFieldBuilder().addBuilder(
+            index, info.abelian.sdk.proto.Core.RingMemberMessage.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .core.RingMemberMessage members = 6;</code>
+       */
+      public java.util.List<info.abelian.sdk.proto.Core.RingMemberMessage.Builder>
+           getMembersBuilderList() {
+        return getMembersFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          info.abelian.sdk.proto.Core.RingMemberMessage, info.abelian.sdk.proto.Core.RingMemberMessage.Builder, info.abelian.sdk.proto.Core.RingMemberMessageOrBuilder>
+          getMembersFieldBuilder() {
+        if (membersBuilder_ == null) {
+          membersBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              info.abelian.sdk.proto.Core.RingMemberMessage, info.abelian.sdk.proto.Core.RingMemberMessage.Builder, info.abelian.sdk.proto.Core.RingMemberMessageOrBuilder>(
+                  members_,
+                  ((bitField0_ & 0x00000020) != 0),
+                  getParentForChildren(),
+                  isClean());
+          members_ = null;
+        }
+        return membersBuilder_;
+      }
+
+      private boolean isCoinbase_ ;
+      /**
+       * <code>bool isCoinbase = 7;</code>
+       * @return The isCoinbase.
+       */
+      @java.lang.Override
+      public boolean getIsCoinbase() {
+        return isCoinbase_;
+      }
+      /**
+       * <code>bool isCoinbase = 7;</code>
+       * @param value The isCoinbase to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIsCoinbase(boolean value) {
+
+        isCoinbase_ = value;
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bool isCoinbase = 7;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearIsCoinbase() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        isCoinbase_ = false;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:core.TxInDescWithRingMessage)
+    }
+
+    // @@protoc_insertion_point(class_scope:core.TxInDescWithRingMessage)
+    private static final info.abelian.sdk.proto.Core.TxInDescWithRingMessage DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new info.abelian.sdk.proto.Core.TxInDescWithRingMessage();
+    }
+
+    public static info.abelian.sdk.proto.Core.TxInDescWithRingMessage getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<TxInDescWithRingMessage>
+        PARSER = new com.google.protobuf.AbstractParser<TxInDescWithRingMessage>() {
+      @java.lang.Override
+      public TxInDescWithRingMessage parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<TxInDescWithRingMessage> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<TxInDescWithRingMessage> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.TxInDescWithRingMessage getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface GenerateUnsignedRawTxWithRingArgsOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:core.GenerateUnsignedRawTxWithRingArgs)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+     */
+    java.util.List<info.abelian.sdk.proto.Core.TxInDescWithRingMessage>
+        getTxInDescsList();
+    /**
+     * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+     */
+    info.abelian.sdk.proto.Core.TxInDescWithRingMessage getTxInDescs(int index);
+    /**
+     * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+     */
+    int getTxInDescsCount();
+    /**
+     * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+     */
+    java.util.List<? extends info.abelian.sdk.proto.Core.TxInDescWithRingMessageOrBuilder>
+        getTxInDescsOrBuilderList();
+    /**
+     * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+     */
+    info.abelian.sdk.proto.Core.TxInDescWithRingMessageOrBuilder getTxInDescsOrBuilder(
+        int index);
+
+    /**
+     * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+     */
+    java.util.List<info.abelian.sdk.proto.Core.TxOutDescMessage>
+        getTxOutDescsList();
+    /**
+     * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+     */
+    info.abelian.sdk.proto.Core.TxOutDescMessage getTxOutDescs(int index);
+    /**
+     * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+     */
+    int getTxOutDescsCount();
+    /**
+     * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+     */
+    java.util.List<? extends info.abelian.sdk.proto.Core.TxOutDescMessageOrBuilder>
+        getTxOutDescsOrBuilderList();
+    /**
+     * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+     */
+    info.abelian.sdk.proto.Core.TxOutDescMessageOrBuilder getTxOutDescsOrBuilder(
+        int index);
+
+    /**
+     * <code>int64 txFee = 3;</code>
+     * @return The txFee.
+     */
+    long getTxFee();
+
+    /**
+     * <pre>
+     * For CTAUT this contains the packaged script.
+     * </pre>
+     *
+     * <code>bytes txMemo = 4;</code>
+     * @return The txMemo.
+     */
+    com.google.protobuf.ByteString getTxMemo();
+  }
+  /**
+   * Protobuf type {@code core.GenerateUnsignedRawTxWithRingArgs}
+   */
+  public static final class GenerateUnsignedRawTxWithRingArgs extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:core.GenerateUnsignedRawTxWithRingArgs)
+      GenerateUnsignedRawTxWithRingArgsOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        GenerateUnsignedRawTxWithRingArgs.class.getName());
+    }
+    // Use GenerateUnsignedRawTxWithRingArgs.newBuilder() to construct.
+    private GenerateUnsignedRawTxWithRingArgs(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private GenerateUnsignedRawTxWithRingArgs() {
+      txInDescs_ = java.util.Collections.emptyList();
+      txOutDescs_ = java.util.Collections.emptyList();
+      txMemo_ = com.google.protobuf.ByteString.EMPTY;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return info.abelian.sdk.proto.Core.internal_static_core_GenerateUnsignedRawTxWithRingArgs_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return info.abelian.sdk.proto.Core.internal_static_core_GenerateUnsignedRawTxWithRingArgs_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs.class, info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs.Builder.class);
+    }
+
+    public static final int TXINDESCS_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private java.util.List<info.abelian.sdk.proto.Core.TxInDescWithRingMessage> txInDescs_;
+    /**
+     * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<info.abelian.sdk.proto.Core.TxInDescWithRingMessage> getTxInDescsList() {
+      return txInDescs_;
+    }
+    /**
+     * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends info.abelian.sdk.proto.Core.TxInDescWithRingMessageOrBuilder>
+        getTxInDescsOrBuilderList() {
+      return txInDescs_;
+    }
+    /**
+     * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+     */
+    @java.lang.Override
+    public int getTxInDescsCount() {
+      return txInDescs_.size();
+    }
+    /**
+     * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+     */
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.TxInDescWithRingMessage getTxInDescs(int index) {
+      return txInDescs_.get(index);
+    }
+    /**
+     * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+     */
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.TxInDescWithRingMessageOrBuilder getTxInDescsOrBuilder(
+        int index) {
+      return txInDescs_.get(index);
+    }
+
+    public static final int TXOUTDESCS_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private java.util.List<info.abelian.sdk.proto.Core.TxOutDescMessage> txOutDescs_;
+    /**
+     * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+     */
+    @java.lang.Override
+    public java.util.List<info.abelian.sdk.proto.Core.TxOutDescMessage> getTxOutDescsList() {
+      return txOutDescs_;
+    }
+    /**
+     * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends info.abelian.sdk.proto.Core.TxOutDescMessageOrBuilder>
+        getTxOutDescsOrBuilderList() {
+      return txOutDescs_;
+    }
+    /**
+     * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+     */
+    @java.lang.Override
+    public int getTxOutDescsCount() {
+      return txOutDescs_.size();
+    }
+    /**
+     * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+     */
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.TxOutDescMessage getTxOutDescs(int index) {
+      return txOutDescs_.get(index);
+    }
+    /**
+     * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+     */
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.TxOutDescMessageOrBuilder getTxOutDescsOrBuilder(
+        int index) {
+      return txOutDescs_.get(index);
+    }
+
+    public static final int TXFEE_FIELD_NUMBER = 3;
+    private long txFee_ = 0L;
+    /**
+     * <code>int64 txFee = 3;</code>
+     * @return The txFee.
+     */
+    @java.lang.Override
+    public long getTxFee() {
+      return txFee_;
+    }
+
+    public static final int TXMEMO_FIELD_NUMBER = 4;
+    private com.google.protobuf.ByteString txMemo_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <pre>
+     * For CTAUT this contains the packaged script.
+     * </pre>
+     *
+     * <code>bytes txMemo = 4;</code>
+     * @return The txMemo.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getTxMemo() {
+      return txMemo_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < txInDescs_.size(); i++) {
+        output.writeMessage(1, txInDescs_.get(i));
+      }
+      for (int i = 0; i < txOutDescs_.size(); i++) {
+        output.writeMessage(2, txOutDescs_.get(i));
+      }
+      if (txFee_ != 0L) {
+        output.writeInt64(3, txFee_);
+      }
+      if (!txMemo_.isEmpty()) {
+        output.writeBytes(4, txMemo_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < txInDescs_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, txInDescs_.get(i));
+      }
+      for (int i = 0; i < txOutDescs_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, txOutDescs_.get(i));
+      }
+      if (txFee_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt64Size(3, txFee_);
+      }
+      if (!txMemo_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(4, txMemo_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs)) {
+        return super.equals(obj);
+      }
+      info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs other = (info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs) obj;
+
+      if (!getTxInDescsList()
+          .equals(other.getTxInDescsList())) return false;
+      if (!getTxOutDescsList()
+          .equals(other.getTxOutDescsList())) return false;
+      if (getTxFee()
+          != other.getTxFee()) return false;
+      if (!getTxMemo()
+          .equals(other.getTxMemo())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getTxInDescsCount() > 0) {
+        hash = (37 * hash) + TXINDESCS_FIELD_NUMBER;
+        hash = (53 * hash) + getTxInDescsList().hashCode();
+      }
+      if (getTxOutDescsCount() > 0) {
+        hash = (37 * hash) + TXOUTDESCS_FIELD_NUMBER;
+        hash = (53 * hash) + getTxOutDescsList().hashCode();
+      }
+      hash = (37 * hash) + TXFEE_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getTxFee());
+      hash = (37 * hash) + TXMEMO_FIELD_NUMBER;
+      hash = (53 * hash) + getTxMemo().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code core.GenerateUnsignedRawTxWithRingArgs}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:core.GenerateUnsignedRawTxWithRingArgs)
+        info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgsOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return info.abelian.sdk.proto.Core.internal_static_core_GenerateUnsignedRawTxWithRingArgs_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return info.abelian.sdk.proto.Core.internal_static_core_GenerateUnsignedRawTxWithRingArgs_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs.class, info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs.Builder.class);
+      }
+
+      // Construct using info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        if (txInDescsBuilder_ == null) {
+          txInDescs_ = java.util.Collections.emptyList();
+        } else {
+          txInDescs_ = null;
+          txInDescsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        if (txOutDescsBuilder_ == null) {
+          txOutDescs_ = java.util.Collections.emptyList();
+        } else {
+          txOutDescs_ = null;
+          txOutDescsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        txFee_ = 0L;
+        txMemo_ = com.google.protobuf.ByteString.EMPTY;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return info.abelian.sdk.proto.Core.internal_static_core_GenerateUnsignedRawTxWithRingArgs_descriptor;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs getDefaultInstanceForType() {
+        return info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs build() {
+        info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs buildPartial() {
+        info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs result = new info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs result) {
+        if (txInDescsBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)) {
+            txInDescs_ = java.util.Collections.unmodifiableList(txInDescs_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.txInDescs_ = txInDescs_;
+        } else {
+          result.txInDescs_ = txInDescsBuilder_.build();
+        }
+        if (txOutDescsBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) != 0)) {
+            txOutDescs_ = java.util.Collections.unmodifiableList(txOutDescs_);
+            bitField0_ = (bitField0_ & ~0x00000002);
+          }
+          result.txOutDescs_ = txOutDescs_;
+        } else {
+          result.txOutDescs_ = txOutDescsBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.txFee_ = txFee_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.txMemo_ = txMemo_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs) {
+          return mergeFrom((info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs other) {
+        if (other == info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs.getDefaultInstance()) return this;
+        if (txInDescsBuilder_ == null) {
+          if (!other.txInDescs_.isEmpty()) {
+            if (txInDescs_.isEmpty()) {
+              txInDescs_ = other.txInDescs_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureTxInDescsIsMutable();
+              txInDescs_.addAll(other.txInDescs_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.txInDescs_.isEmpty()) {
+            if (txInDescsBuilder_.isEmpty()) {
+              txInDescsBuilder_.dispose();
+              txInDescsBuilder_ = null;
+              txInDescs_ = other.txInDescs_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              txInDescsBuilder_ =
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getTxInDescsFieldBuilder() : null;
+            } else {
+              txInDescsBuilder_.addAllMessages(other.txInDescs_);
+            }
+          }
+        }
+        if (txOutDescsBuilder_ == null) {
+          if (!other.txOutDescs_.isEmpty()) {
+            if (txOutDescs_.isEmpty()) {
+              txOutDescs_ = other.txOutDescs_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+            } else {
+              ensureTxOutDescsIsMutable();
+              txOutDescs_.addAll(other.txOutDescs_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.txOutDescs_.isEmpty()) {
+            if (txOutDescsBuilder_.isEmpty()) {
+              txOutDescsBuilder_.dispose();
+              txOutDescsBuilder_ = null;
+              txOutDescs_ = other.txOutDescs_;
+              bitField0_ = (bitField0_ & ~0x00000002);
+              txOutDescsBuilder_ =
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getTxOutDescsFieldBuilder() : null;
+            } else {
+              txOutDescsBuilder_.addAllMessages(other.txOutDescs_);
+            }
+          }
+        }
+        if (other.getTxFee() != 0L) {
+          setTxFee(other.getTxFee());
+        }
+        if (other.getTxMemo() != com.google.protobuf.ByteString.EMPTY) {
+          setTxMemo(other.getTxMemo());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                info.abelian.sdk.proto.Core.TxInDescWithRingMessage m =
+                    input.readMessage(
+                        info.abelian.sdk.proto.Core.TxInDescWithRingMessage.parser(),
+                        extensionRegistry);
+                if (txInDescsBuilder_ == null) {
+                  ensureTxInDescsIsMutable();
+                  txInDescs_.add(m);
+                } else {
+                  txInDescsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 10
+              case 18: {
+                info.abelian.sdk.proto.Core.TxOutDescMessage m =
+                    input.readMessage(
+                        info.abelian.sdk.proto.Core.TxOutDescMessage.parser(),
+                        extensionRegistry);
+                if (txOutDescsBuilder_ == null) {
+                  ensureTxOutDescsIsMutable();
+                  txOutDescs_.add(m);
+                } else {
+                  txOutDescsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 18
+              case 24: {
+                txFee_ = input.readInt64();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              case 34: {
+                txMemo_ = input.readBytes();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 34
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<info.abelian.sdk.proto.Core.TxInDescWithRingMessage> txInDescs_ =
+        java.util.Collections.emptyList();
+      private void ensureTxInDescsIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          txInDescs_ = new java.util.ArrayList<info.abelian.sdk.proto.Core.TxInDescWithRingMessage>(txInDescs_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          info.abelian.sdk.proto.Core.TxInDescWithRingMessage, info.abelian.sdk.proto.Core.TxInDescWithRingMessage.Builder, info.abelian.sdk.proto.Core.TxInDescWithRingMessageOrBuilder> txInDescsBuilder_;
+
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public java.util.List<info.abelian.sdk.proto.Core.TxInDescWithRingMessage> getTxInDescsList() {
+        if (txInDescsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(txInDescs_);
+        } else {
+          return txInDescsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public int getTxInDescsCount() {
+        if (txInDescsBuilder_ == null) {
+          return txInDescs_.size();
+        } else {
+          return txInDescsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public info.abelian.sdk.proto.Core.TxInDescWithRingMessage getTxInDescs(int index) {
+        if (txInDescsBuilder_ == null) {
+          return txInDescs_.get(index);
+        } else {
+          return txInDescsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public Builder setTxInDescs(
+          int index, info.abelian.sdk.proto.Core.TxInDescWithRingMessage value) {
+        if (txInDescsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureTxInDescsIsMutable();
+          txInDescs_.set(index, value);
+          onChanged();
+        } else {
+          txInDescsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public Builder setTxInDescs(
+          int index, info.abelian.sdk.proto.Core.TxInDescWithRingMessage.Builder builderForValue) {
+        if (txInDescsBuilder_ == null) {
+          ensureTxInDescsIsMutable();
+          txInDescs_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          txInDescsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public Builder addTxInDescs(info.abelian.sdk.proto.Core.TxInDescWithRingMessage value) {
+        if (txInDescsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureTxInDescsIsMutable();
+          txInDescs_.add(value);
+          onChanged();
+        } else {
+          txInDescsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public Builder addTxInDescs(
+          int index, info.abelian.sdk.proto.Core.TxInDescWithRingMessage value) {
+        if (txInDescsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureTxInDescsIsMutable();
+          txInDescs_.add(index, value);
+          onChanged();
+        } else {
+          txInDescsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public Builder addTxInDescs(
+          info.abelian.sdk.proto.Core.TxInDescWithRingMessage.Builder builderForValue) {
+        if (txInDescsBuilder_ == null) {
+          ensureTxInDescsIsMutable();
+          txInDescs_.add(builderForValue.build());
+          onChanged();
+        } else {
+          txInDescsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public Builder addTxInDescs(
+          int index, info.abelian.sdk.proto.Core.TxInDescWithRingMessage.Builder builderForValue) {
+        if (txInDescsBuilder_ == null) {
+          ensureTxInDescsIsMutable();
+          txInDescs_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          txInDescsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public Builder addAllTxInDescs(
+          java.lang.Iterable<? extends info.abelian.sdk.proto.Core.TxInDescWithRingMessage> values) {
+        if (txInDescsBuilder_ == null) {
+          ensureTxInDescsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, txInDescs_);
+          onChanged();
+        } else {
+          txInDescsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public Builder clearTxInDescs() {
+        if (txInDescsBuilder_ == null) {
+          txInDescs_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          txInDescsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public Builder removeTxInDescs(int index) {
+        if (txInDescsBuilder_ == null) {
+          ensureTxInDescsIsMutable();
+          txInDescs_.remove(index);
+          onChanged();
+        } else {
+          txInDescsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public info.abelian.sdk.proto.Core.TxInDescWithRingMessage.Builder getTxInDescsBuilder(
+          int index) {
+        return getTxInDescsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public info.abelian.sdk.proto.Core.TxInDescWithRingMessageOrBuilder getTxInDescsOrBuilder(
+          int index) {
+        if (txInDescsBuilder_ == null) {
+          return txInDescs_.get(index);  } else {
+          return txInDescsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public java.util.List<? extends info.abelian.sdk.proto.Core.TxInDescWithRingMessageOrBuilder>
+           getTxInDescsOrBuilderList() {
+        if (txInDescsBuilder_ != null) {
+          return txInDescsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(txInDescs_);
+        }
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public info.abelian.sdk.proto.Core.TxInDescWithRingMessage.Builder addTxInDescsBuilder() {
+        return getTxInDescsFieldBuilder().addBuilder(
+            info.abelian.sdk.proto.Core.TxInDescWithRingMessage.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public info.abelian.sdk.proto.Core.TxInDescWithRingMessage.Builder addTxInDescsBuilder(
+          int index) {
+        return getTxInDescsFieldBuilder().addBuilder(
+            index, info.abelian.sdk.proto.Core.TxInDescWithRingMessage.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .core.TxInDescWithRingMessage txInDescs = 1;</code>
+       */
+      public java.util.List<info.abelian.sdk.proto.Core.TxInDescWithRingMessage.Builder>
+           getTxInDescsBuilderList() {
+        return getTxInDescsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          info.abelian.sdk.proto.Core.TxInDescWithRingMessage, info.abelian.sdk.proto.Core.TxInDescWithRingMessage.Builder, info.abelian.sdk.proto.Core.TxInDescWithRingMessageOrBuilder>
+          getTxInDescsFieldBuilder() {
+        if (txInDescsBuilder_ == null) {
+          txInDescsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              info.abelian.sdk.proto.Core.TxInDescWithRingMessage, info.abelian.sdk.proto.Core.TxInDescWithRingMessage.Builder, info.abelian.sdk.proto.Core.TxInDescWithRingMessageOrBuilder>(
+                  txInDescs_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          txInDescs_ = null;
+        }
+        return txInDescsBuilder_;
+      }
+
+      private java.util.List<info.abelian.sdk.proto.Core.TxOutDescMessage> txOutDescs_ =
+        java.util.Collections.emptyList();
+      private void ensureTxOutDescsIsMutable() {
+        if (!((bitField0_ & 0x00000002) != 0)) {
+          txOutDescs_ = new java.util.ArrayList<info.abelian.sdk.proto.Core.TxOutDescMessage>(txOutDescs_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+          info.abelian.sdk.proto.Core.TxOutDescMessage, info.abelian.sdk.proto.Core.TxOutDescMessage.Builder, info.abelian.sdk.proto.Core.TxOutDescMessageOrBuilder> txOutDescsBuilder_;
+
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public java.util.List<info.abelian.sdk.proto.Core.TxOutDescMessage> getTxOutDescsList() {
+        if (txOutDescsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(txOutDescs_);
+        } else {
+          return txOutDescsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public int getTxOutDescsCount() {
+        if (txOutDescsBuilder_ == null) {
+          return txOutDescs_.size();
+        } else {
+          return txOutDescsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public info.abelian.sdk.proto.Core.TxOutDescMessage getTxOutDescs(int index) {
+        if (txOutDescsBuilder_ == null) {
+          return txOutDescs_.get(index);
+        } else {
+          return txOutDescsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public Builder setTxOutDescs(
+          int index, info.abelian.sdk.proto.Core.TxOutDescMessage value) {
+        if (txOutDescsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureTxOutDescsIsMutable();
+          txOutDescs_.set(index, value);
+          onChanged();
+        } else {
+          txOutDescsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public Builder setTxOutDescs(
+          int index, info.abelian.sdk.proto.Core.TxOutDescMessage.Builder builderForValue) {
+        if (txOutDescsBuilder_ == null) {
+          ensureTxOutDescsIsMutable();
+          txOutDescs_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          txOutDescsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public Builder addTxOutDescs(info.abelian.sdk.proto.Core.TxOutDescMessage value) {
+        if (txOutDescsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureTxOutDescsIsMutable();
+          txOutDescs_.add(value);
+          onChanged();
+        } else {
+          txOutDescsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public Builder addTxOutDescs(
+          int index, info.abelian.sdk.proto.Core.TxOutDescMessage value) {
+        if (txOutDescsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureTxOutDescsIsMutable();
+          txOutDescs_.add(index, value);
+          onChanged();
+        } else {
+          txOutDescsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public Builder addTxOutDescs(
+          info.abelian.sdk.proto.Core.TxOutDescMessage.Builder builderForValue) {
+        if (txOutDescsBuilder_ == null) {
+          ensureTxOutDescsIsMutable();
+          txOutDescs_.add(builderForValue.build());
+          onChanged();
+        } else {
+          txOutDescsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public Builder addTxOutDescs(
+          int index, info.abelian.sdk.proto.Core.TxOutDescMessage.Builder builderForValue) {
+        if (txOutDescsBuilder_ == null) {
+          ensureTxOutDescsIsMutable();
+          txOutDescs_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          txOutDescsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public Builder addAllTxOutDescs(
+          java.lang.Iterable<? extends info.abelian.sdk.proto.Core.TxOutDescMessage> values) {
+        if (txOutDescsBuilder_ == null) {
+          ensureTxOutDescsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, txOutDescs_);
+          onChanged();
+        } else {
+          txOutDescsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public Builder clearTxOutDescs() {
+        if (txOutDescsBuilder_ == null) {
+          txOutDescs_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+          onChanged();
+        } else {
+          txOutDescsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public Builder removeTxOutDescs(int index) {
+        if (txOutDescsBuilder_ == null) {
+          ensureTxOutDescsIsMutable();
+          txOutDescs_.remove(index);
+          onChanged();
+        } else {
+          txOutDescsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public info.abelian.sdk.proto.Core.TxOutDescMessage.Builder getTxOutDescsBuilder(
+          int index) {
+        return getTxOutDescsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public info.abelian.sdk.proto.Core.TxOutDescMessageOrBuilder getTxOutDescsOrBuilder(
+          int index) {
+        if (txOutDescsBuilder_ == null) {
+          return txOutDescs_.get(index);  } else {
+          return txOutDescsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public java.util.List<? extends info.abelian.sdk.proto.Core.TxOutDescMessageOrBuilder>
+           getTxOutDescsOrBuilderList() {
+        if (txOutDescsBuilder_ != null) {
+          return txOutDescsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(txOutDescs_);
+        }
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public info.abelian.sdk.proto.Core.TxOutDescMessage.Builder addTxOutDescsBuilder() {
+        return getTxOutDescsFieldBuilder().addBuilder(
+            info.abelian.sdk.proto.Core.TxOutDescMessage.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public info.abelian.sdk.proto.Core.TxOutDescMessage.Builder addTxOutDescsBuilder(
+          int index) {
+        return getTxOutDescsFieldBuilder().addBuilder(
+            index, info.abelian.sdk.proto.Core.TxOutDescMessage.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .core.TxOutDescMessage txOutDescs = 2;</code>
+       */
+      public java.util.List<info.abelian.sdk.proto.Core.TxOutDescMessage.Builder>
+           getTxOutDescsBuilderList() {
+        return getTxOutDescsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilder<
+          info.abelian.sdk.proto.Core.TxOutDescMessage, info.abelian.sdk.proto.Core.TxOutDescMessage.Builder, info.abelian.sdk.proto.Core.TxOutDescMessageOrBuilder>
+          getTxOutDescsFieldBuilder() {
+        if (txOutDescsBuilder_ == null) {
+          txOutDescsBuilder_ = new com.google.protobuf.RepeatedFieldBuilder<
+              info.abelian.sdk.proto.Core.TxOutDescMessage, info.abelian.sdk.proto.Core.TxOutDescMessage.Builder, info.abelian.sdk.proto.Core.TxOutDescMessageOrBuilder>(
+                  txOutDescs_,
+                  ((bitField0_ & 0x00000002) != 0),
+                  getParentForChildren(),
+                  isClean());
+          txOutDescs_ = null;
+        }
+        return txOutDescsBuilder_;
+      }
+
+      private long txFee_ ;
+      /**
+       * <code>int64 txFee = 3;</code>
+       * @return The txFee.
+       */
+      @java.lang.Override
+      public long getTxFee() {
+        return txFee_;
+      }
+      /**
+       * <code>int64 txFee = 3;</code>
+       * @param value The txFee to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTxFee(long value) {
+
+        txFee_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int64 txFee = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTxFee() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        txFee_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString txMemo_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <pre>
+       * For CTAUT this contains the packaged script.
+       * </pre>
+       *
+       * <code>bytes txMemo = 4;</code>
+       * @return The txMemo.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getTxMemo() {
+        return txMemo_;
+      }
+      /**
+       * <pre>
+       * For CTAUT this contains the packaged script.
+       * </pre>
+       *
+       * <code>bytes txMemo = 4;</code>
+       * @param value The txMemo to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTxMemo(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        txMemo_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * For CTAUT this contains the packaged script.
+       * </pre>
+       *
+       * <code>bytes txMemo = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTxMemo() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        txMemo_ = getDefaultInstance().getTxMemo();
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:core.GenerateUnsignedRawTxWithRingArgs)
+    }
+
+    // @@protoc_insertion_point(class_scope:core.GenerateUnsignedRawTxWithRingArgs)
+    private static final info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs();
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GenerateUnsignedRawTxWithRingArgs>
+        PARSER = new com.google.protobuf.AbstractParser<GenerateUnsignedRawTxWithRingArgs>() {
+      @java.lang.Override
+      public GenerateUnsignedRawTxWithRingArgs parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<GenerateUnsignedRawTxWithRingArgs> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GenerateUnsignedRawTxWithRingArgs> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingArgs getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface GenerateUnsignedRawTxWithRingResultOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:core.GenerateUnsignedRawTxWithRingResult)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>bytes data = 1;</code>
+     * @return The data.
+     */
+    com.google.protobuf.ByteString getData();
+  }
+  /**
+   * Protobuf type {@code core.GenerateUnsignedRawTxWithRingResult}
+   */
+  public static final class GenerateUnsignedRawTxWithRingResult extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:core.GenerateUnsignedRawTxWithRingResult)
+      GenerateUnsignedRawTxWithRingResultOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        GenerateUnsignedRawTxWithRingResult.class.getName());
+    }
+    // Use GenerateUnsignedRawTxWithRingResult.newBuilder() to construct.
+    private GenerateUnsignedRawTxWithRingResult(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private GenerateUnsignedRawTxWithRingResult() {
+      data_ = com.google.protobuf.ByteString.EMPTY;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return info.abelian.sdk.proto.Core.internal_static_core_GenerateUnsignedRawTxWithRingResult_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return info.abelian.sdk.proto.Core.internal_static_core_GenerateUnsignedRawTxWithRingResult_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult.class, info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult.Builder.class);
+    }
+
+    public static final int DATA_FIELD_NUMBER = 1;
+    private com.google.protobuf.ByteString data_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes data = 1;</code>
+     * @return The data.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getData() {
+      return data_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!data_.isEmpty()) {
+        output.writeBytes(1, data_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!data_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, data_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult)) {
+        return super.equals(obj);
+      }
+      info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult other = (info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult) obj;
+
+      if (!getData()
+          .equals(other.getData())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + DATA_FIELD_NUMBER;
+      hash = (53 * hash) + getData().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code core.GenerateUnsignedRawTxWithRingResult}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:core.GenerateUnsignedRawTxWithRingResult)
+        info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResultOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return info.abelian.sdk.proto.Core.internal_static_core_GenerateUnsignedRawTxWithRingResult_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return info.abelian.sdk.proto.Core.internal_static_core_GenerateUnsignedRawTxWithRingResult_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult.class, info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult.Builder.class);
+      }
+
+      // Construct using info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        data_ = com.google.protobuf.ByteString.EMPTY;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return info.abelian.sdk.proto.Core.internal_static_core_GenerateUnsignedRawTxWithRingResult_descriptor;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult getDefaultInstanceForType() {
+        return info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult build() {
+        info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult buildPartial() {
+        info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult result = new info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.data_ = data_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult) {
+          return mergeFrom((info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult other) {
+        if (other == info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult.getDefaultInstance()) return this;
+        if (other.getData() != com.google.protobuf.ByteString.EMPTY) {
+          setData(other.getData());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                data_ = input.readBytes();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.ByteString data_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes data = 1;</code>
+       * @return The data.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getData() {
+        return data_;
+      }
+      /**
+       * <code>bytes data = 1;</code>
+       * @param value The data to set.
+       * @return This builder for chaining.
+       */
+      public Builder setData(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        data_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes data = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearData() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        data_ = getDefaultInstance().getData();
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:core.GenerateUnsignedRawTxWithRingResult)
+    }
+
+    // @@protoc_insertion_point(class_scope:core.GenerateUnsignedRawTxWithRingResult)
+    private static final info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult();
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GenerateUnsignedRawTxWithRingResult>
+        PARSER = new com.google.protobuf.AbstractParser<GenerateUnsignedRawTxWithRingResult>() {
+      @java.lang.Override
+      public GenerateUnsignedRawTxWithRingResult parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<GenerateUnsignedRawTxWithRingResult> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GenerateUnsignedRawTxWithRingResult> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.GenerateUnsignedRawTxWithRingResult getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface GenerateSignedRawTxForCTAUTArgsOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:core.GenerateSignedRawTxForCTAUTArgs)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * One seed slot per input, in request order.
+     * </pre>
+     *
+     * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+     * @return Whether the transaction field is set.
+     */
+    boolean hasTransaction();
+    /**
+     * <pre>
+     * One seed slot per input, in request order.
+     * </pre>
+     *
+     * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+     * @return The transaction.
+     */
+    info.abelian.sdk.proto.Core.GenerateRawTxDataArgs getTransaction();
+    /**
+     * <pre>
+     * One seed slot per input, in request order.
+     * </pre>
+     *
+     * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+     */
+    info.abelian.sdk.proto.Core.GenerateRawTxDataArgsOrBuilder getTransactionOrBuilder();
+
+    /**
+     * <code>bytes autWitness = 2;</code>
+     * @return The autWitness.
+     */
+    com.google.protobuf.ByteString getAutWitness();
+
+    /**
+     * <code>int32 chainID = 3;</code>
+     * @return The chainID.
+     */
+    int getChainID();
+  }
+  /**
+   * Protobuf type {@code core.GenerateSignedRawTxForCTAUTArgs}
+   */
+  public static final class GenerateSignedRawTxForCTAUTArgs extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:core.GenerateSignedRawTxForCTAUTArgs)
+      GenerateSignedRawTxForCTAUTArgsOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        GenerateSignedRawTxForCTAUTArgs.class.getName());
+    }
+    // Use GenerateSignedRawTxForCTAUTArgs.newBuilder() to construct.
+    private GenerateSignedRawTxForCTAUTArgs(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private GenerateSignedRawTxForCTAUTArgs() {
+      autWitness_ = com.google.protobuf.ByteString.EMPTY;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return info.abelian.sdk.proto.Core.internal_static_core_GenerateSignedRawTxForCTAUTArgs_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return info.abelian.sdk.proto.Core.internal_static_core_GenerateSignedRawTxForCTAUTArgs_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs.class, info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int TRANSACTION_FIELD_NUMBER = 1;
+    private info.abelian.sdk.proto.Core.GenerateRawTxDataArgs transaction_;
+    /**
+     * <pre>
+     * One seed slot per input, in request order.
+     * </pre>
+     *
+     * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+     * @return Whether the transaction field is set.
+     */
+    @java.lang.Override
+    public boolean hasTransaction() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <pre>
+     * One seed slot per input, in request order.
+     * </pre>
+     *
+     * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+     * @return The transaction.
+     */
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.GenerateRawTxDataArgs getTransaction() {
+      return transaction_ == null ? info.abelian.sdk.proto.Core.GenerateRawTxDataArgs.getDefaultInstance() : transaction_;
+    }
+    /**
+     * <pre>
+     * One seed slot per input, in request order.
+     * </pre>
+     *
+     * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+     */
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.GenerateRawTxDataArgsOrBuilder getTransactionOrBuilder() {
+      return transaction_ == null ? info.abelian.sdk.proto.Core.GenerateRawTxDataArgs.getDefaultInstance() : transaction_;
+    }
+
+    public static final int AUTWITNESS_FIELD_NUMBER = 2;
+    private com.google.protobuf.ByteString autWitness_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes autWitness = 2;</code>
+     * @return The autWitness.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getAutWitness() {
+      return autWitness_;
+    }
+
+    public static final int CHAINID_FIELD_NUMBER = 3;
+    private int chainID_ = 0;
+    /**
+     * <code>int32 chainID = 3;</code>
+     * @return The chainID.
+     */
+    @java.lang.Override
+    public int getChainID() {
+      return chainID_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeMessage(1, getTransaction());
+      }
+      if (!autWitness_.isEmpty()) {
+        output.writeBytes(2, autWitness_);
+      }
+      if (chainID_ != 0) {
+        output.writeInt32(3, chainID_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, getTransaction());
+      }
+      if (!autWitness_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, autWitness_);
+      }
+      if (chainID_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeInt32Size(3, chainID_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs)) {
+        return super.equals(obj);
+      }
+      info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs other = (info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs) obj;
+
+      if (hasTransaction() != other.hasTransaction()) return false;
+      if (hasTransaction()) {
+        if (!getTransaction()
+            .equals(other.getTransaction())) return false;
+      }
+      if (!getAutWitness()
+          .equals(other.getAutWitness())) return false;
+      if (getChainID()
+          != other.getChainID()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasTransaction()) {
+        hash = (37 * hash) + TRANSACTION_FIELD_NUMBER;
+        hash = (53 * hash) + getTransaction().hashCode();
+      }
+      hash = (37 * hash) + AUTWITNESS_FIELD_NUMBER;
+      hash = (53 * hash) + getAutWitness().hashCode();
+      hash = (37 * hash) + CHAINID_FIELD_NUMBER;
+      hash = (53 * hash) + getChainID();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code core.GenerateSignedRawTxForCTAUTArgs}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:core.GenerateSignedRawTxForCTAUTArgs)
+        info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgsOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return info.abelian.sdk.proto.Core.internal_static_core_GenerateSignedRawTxForCTAUTArgs_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return info.abelian.sdk.proto.Core.internal_static_core_GenerateSignedRawTxForCTAUTArgs_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs.class, info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs.Builder.class);
+      }
+
+      // Construct using info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage
+                .alwaysUseFieldBuilders) {
+          getTransactionFieldBuilder();
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        transaction_ = null;
+        if (transactionBuilder_ != null) {
+          transactionBuilder_.dispose();
+          transactionBuilder_ = null;
+        }
+        autWitness_ = com.google.protobuf.ByteString.EMPTY;
+        chainID_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return info.abelian.sdk.proto.Core.internal_static_core_GenerateSignedRawTxForCTAUTArgs_descriptor;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs getDefaultInstanceForType() {
+        return info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs build() {
+        info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs buildPartial() {
+        info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs result = new info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.transaction_ = transactionBuilder_ == null
+              ? transaction_
+              : transactionBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.autWitness_ = autWitness_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.chainID_ = chainID_;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs) {
+          return mergeFrom((info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs other) {
+        if (other == info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs.getDefaultInstance()) return this;
+        if (other.hasTransaction()) {
+          mergeTransaction(other.getTransaction());
+        }
+        if (other.getAutWitness() != com.google.protobuf.ByteString.EMPTY) {
+          setAutWitness(other.getAutWitness());
+        }
+        if (other.getChainID() != 0) {
+          setChainID(other.getChainID());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                input.readMessage(
+                    getTransactionFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                autWitness_ = input.readBytes();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 24: {
+                chainID_ = input.readInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private info.abelian.sdk.proto.Core.GenerateRawTxDataArgs transaction_;
+      private com.google.protobuf.SingleFieldBuilder<
+          info.abelian.sdk.proto.Core.GenerateRawTxDataArgs, info.abelian.sdk.proto.Core.GenerateRawTxDataArgs.Builder, info.abelian.sdk.proto.Core.GenerateRawTxDataArgsOrBuilder> transactionBuilder_;
+      /**
+       * <pre>
+       * One seed slot per input, in request order.
+       * </pre>
+       *
+       * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+       * @return Whether the transaction field is set.
+       */
+      public boolean hasTransaction() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+      /**
+       * <pre>
+       * One seed slot per input, in request order.
+       * </pre>
+       *
+       * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+       * @return The transaction.
+       */
+      public info.abelian.sdk.proto.Core.GenerateRawTxDataArgs getTransaction() {
+        if (transactionBuilder_ == null) {
+          return transaction_ == null ? info.abelian.sdk.proto.Core.GenerateRawTxDataArgs.getDefaultInstance() : transaction_;
+        } else {
+          return transactionBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * One seed slot per input, in request order.
+       * </pre>
+       *
+       * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+       */
+      public Builder setTransaction(info.abelian.sdk.proto.Core.GenerateRawTxDataArgs value) {
+        if (transactionBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          transaction_ = value;
+        } else {
+          transactionBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * One seed slot per input, in request order.
+       * </pre>
+       *
+       * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+       */
+      public Builder setTransaction(
+          info.abelian.sdk.proto.Core.GenerateRawTxDataArgs.Builder builderForValue) {
+        if (transactionBuilder_ == null) {
+          transaction_ = builderForValue.build();
+        } else {
+          transactionBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * One seed slot per input, in request order.
+       * </pre>
+       *
+       * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+       */
+      public Builder mergeTransaction(info.abelian.sdk.proto.Core.GenerateRawTxDataArgs value) {
+        if (transactionBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0) &&
+            transaction_ != null &&
+            transaction_ != info.abelian.sdk.proto.Core.GenerateRawTxDataArgs.getDefaultInstance()) {
+            getTransactionBuilder().mergeFrom(value);
+          } else {
+            transaction_ = value;
+          }
+        } else {
+          transactionBuilder_.mergeFrom(value);
+        }
+        if (transaction_ != null) {
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * One seed slot per input, in request order.
+       * </pre>
+       *
+       * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+       */
+      public Builder clearTransaction() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        transaction_ = null;
+        if (transactionBuilder_ != null) {
+          transactionBuilder_.dispose();
+          transactionBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * One seed slot per input, in request order.
+       * </pre>
+       *
+       * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+       */
+      public info.abelian.sdk.proto.Core.GenerateRawTxDataArgs.Builder getTransactionBuilder() {
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return getTransactionFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * One seed slot per input, in request order.
+       * </pre>
+       *
+       * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+       */
+      public info.abelian.sdk.proto.Core.GenerateRawTxDataArgsOrBuilder getTransactionOrBuilder() {
+        if (transactionBuilder_ != null) {
+          return transactionBuilder_.getMessageOrBuilder();
+        } else {
+          return transaction_ == null ?
+              info.abelian.sdk.proto.Core.GenerateRawTxDataArgs.getDefaultInstance() : transaction_;
+        }
+      }
+      /**
+       * <pre>
+       * One seed slot per input, in request order.
+       * </pre>
+       *
+       * <code>.core.GenerateRawTxDataArgs transaction = 1;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          info.abelian.sdk.proto.Core.GenerateRawTxDataArgs, info.abelian.sdk.proto.Core.GenerateRawTxDataArgs.Builder, info.abelian.sdk.proto.Core.GenerateRawTxDataArgsOrBuilder>
+          getTransactionFieldBuilder() {
+        if (transactionBuilder_ == null) {
+          transactionBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              info.abelian.sdk.proto.Core.GenerateRawTxDataArgs, info.abelian.sdk.proto.Core.GenerateRawTxDataArgs.Builder, info.abelian.sdk.proto.Core.GenerateRawTxDataArgsOrBuilder>(
+                  getTransaction(),
+                  getParentForChildren(),
+                  isClean());
+          transaction_ = null;
+        }
+        return transactionBuilder_;
+      }
+
+      private com.google.protobuf.ByteString autWitness_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes autWitness = 2;</code>
+       * @return The autWitness.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getAutWitness() {
+        return autWitness_;
+      }
+      /**
+       * <code>bytes autWitness = 2;</code>
+       * @param value The autWitness to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAutWitness(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        autWitness_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes autWitness = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearAutWitness() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        autWitness_ = getDefaultInstance().getAutWitness();
+        onChanged();
+        return this;
+      }
+
+      private int chainID_ ;
+      /**
+       * <code>int32 chainID = 3;</code>
+       * @return The chainID.
+       */
+      @java.lang.Override
+      public int getChainID() {
+        return chainID_;
+      }
+      /**
+       * <code>int32 chainID = 3;</code>
+       * @param value The chainID to set.
+       * @return This builder for chaining.
+       */
+      public Builder setChainID(int value) {
+
+        chainID_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>int32 chainID = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearChainID() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        chainID_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:core.GenerateSignedRawTxForCTAUTArgs)
+    }
+
+    // @@protoc_insertion_point(class_scope:core.GenerateSignedRawTxForCTAUTArgs)
+    private static final info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs();
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GenerateSignedRawTxForCTAUTArgs>
+        PARSER = new com.google.protobuf.AbstractParser<GenerateSignedRawTxForCTAUTArgs>() {
+      @java.lang.Override
+      public GenerateSignedRawTxForCTAUTArgs parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<GenerateSignedRawTxForCTAUTArgs> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GenerateSignedRawTxForCTAUTArgs> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTArgs getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface GenerateSignedRawTxForCTAUTResultOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:core.GenerateSignedRawTxForCTAUTResult)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>bytes data = 1;</code>
+     * @return The data.
+     */
+    com.google.protobuf.ByteString getData();
+
+    /**
+     * <pre>
+     * Same internal byte order as GenerateRawTxDataResult.
+     * </pre>
+     *
+     * <code>bytes txid = 2;</code>
+     * @return The txid.
+     */
+    com.google.protobuf.ByteString getTxid();
+  }
+  /**
+   * Protobuf type {@code core.GenerateSignedRawTxForCTAUTResult}
+   */
+  public static final class GenerateSignedRawTxForCTAUTResult extends
+      com.google.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:core.GenerateSignedRawTxForCTAUTResult)
+      GenerateSignedRawTxForCTAUTResultOrBuilder {
+  private static final long serialVersionUID = 0L;
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+        com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+        /* major= */ 4,
+        /* minor= */ 29,
+        /* patch= */ 1,
+        /* suffix= */ "",
+        GenerateSignedRawTxForCTAUTResult.class.getName());
+    }
+    // Use GenerateSignedRawTxForCTAUTResult.newBuilder() to construct.
+    private GenerateSignedRawTxForCTAUTResult(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+    private GenerateSignedRawTxForCTAUTResult() {
+      data_ = com.google.protobuf.ByteString.EMPTY;
+      txid_ = com.google.protobuf.ByteString.EMPTY;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return info.abelian.sdk.proto.Core.internal_static_core_GenerateSignedRawTxForCTAUTResult_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return info.abelian.sdk.proto.Core.internal_static_core_GenerateSignedRawTxForCTAUTResult_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult.class, info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult.Builder.class);
+    }
+
+    public static final int DATA_FIELD_NUMBER = 1;
+    private com.google.protobuf.ByteString data_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <code>bytes data = 1;</code>
+     * @return The data.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getData() {
+      return data_;
+    }
+
+    public static final int TXID_FIELD_NUMBER = 2;
+    private com.google.protobuf.ByteString txid_ = com.google.protobuf.ByteString.EMPTY;
+    /**
+     * <pre>
+     * Same internal byte order as GenerateRawTxDataResult.
+     * </pre>
+     *
+     * <code>bytes txid = 2;</code>
+     * @return The txid.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getTxid() {
+      return txid_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!data_.isEmpty()) {
+        output.writeBytes(1, data_);
+      }
+      if (!txid_.isEmpty()) {
+        output.writeBytes(2, txid_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!data_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(1, data_);
+      }
+      if (!txid_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, txid_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult)) {
+        return super.equals(obj);
+      }
+      info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult other = (info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult) obj;
+
+      if (!getData()
+          .equals(other.getData())) return false;
+      if (!getTxid()
+          .equals(other.getTxid())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + DATA_FIELD_NUMBER;
+      hash = (53 * hash) + getData().hashCode();
+      hash = (37 * hash) + TXID_FIELD_NUMBER;
+      hash = (53 * hash) + getTxid().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input);
+    }
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code core.GenerateSignedRawTxForCTAUTResult}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:core.GenerateSignedRawTxForCTAUTResult)
+        info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResultOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return info.abelian.sdk.proto.Core.internal_static_core_GenerateSignedRawTxForCTAUTResult_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return info.abelian.sdk.proto.Core.internal_static_core_GenerateSignedRawTxForCTAUTResult_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult.class, info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult.Builder.class);
+      }
+
+      // Construct using info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        data_ = com.google.protobuf.ByteString.EMPTY;
+        txid_ = com.google.protobuf.ByteString.EMPTY;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return info.abelian.sdk.proto.Core.internal_static_core_GenerateSignedRawTxForCTAUTResult_descriptor;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult getDefaultInstanceForType() {
+        return info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult build() {
+        info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult buildPartial() {
+        info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult result = new info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.data_ = data_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.txid_ = txid_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult) {
+          return mergeFrom((info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult other) {
+        if (other == info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult.getDefaultInstance()) return this;
+        if (other.getData() != com.google.protobuf.ByteString.EMPTY) {
+          setData(other.getData());
+        }
+        if (other.getTxid() != com.google.protobuf.ByteString.EMPTY) {
+          setTxid(other.getTxid());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                data_ = input.readBytes();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                txid_ = input.readBytes();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private com.google.protobuf.ByteString data_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <code>bytes data = 1;</code>
+       * @return The data.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getData() {
+        return data_;
+      }
+      /**
+       * <code>bytes data = 1;</code>
+       * @param value The data to set.
+       * @return This builder for chaining.
+       */
+      public Builder setData(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        data_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>bytes data = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearData() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        data_ = getDefaultInstance().getData();
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString txid_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <pre>
+       * Same internal byte order as GenerateRawTxDataResult.
+       * </pre>
+       *
+       * <code>bytes txid = 2;</code>
+       * @return The txid.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getTxid() {
+        return txid_;
+      }
+      /**
+       * <pre>
+       * Same internal byte order as GenerateRawTxDataResult.
+       * </pre>
+       *
+       * <code>bytes txid = 2;</code>
+       * @param value The txid to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTxid(com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        txid_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Same internal byte order as GenerateRawTxDataResult.
+       * </pre>
+       *
+       * <code>bytes txid = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTxid() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        txid_ = getDefaultInstance().getTxid();
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:core.GenerateSignedRawTxForCTAUTResult)
+    }
+
+    // @@protoc_insertion_point(class_scope:core.GenerateSignedRawTxForCTAUTResult)
+    private static final info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult();
+    }
+
+    public static info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GenerateSignedRawTxForCTAUTResult>
+        PARSER = new com.google.protobuf.AbstractParser<GenerateSignedRawTxForCTAUTResult>() {
+      @java.lang.Override
+      public GenerateSignedRawTxForCTAUTResult parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<GenerateSignedRawTxForCTAUTResult> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GenerateSignedRawTxForCTAUTResult> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public info.abelian.sdk.proto.Core.GenerateSignedRawTxForCTAUTResult getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_core_TxInDescMessage_descriptor;
   private static final 
@@ -26916,6 +34086,56 @@ public final class Core {
   private static final 
     com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_core_DecodeCoinAddressFromSerializedTxOutDataResult_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_core_MessageSignatureSignArgs_descriptor;
+  private static final
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_core_MessageSignatureSignArgs_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_core_MessageSignatureSignResult_descriptor;
+  private static final
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_core_MessageSignatureSignResult_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_core_MessageSignatureVerifyArgs_descriptor;
+  private static final
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_core_MessageSignatureVerifyArgs_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_core_MessageSignatureVerifyResult_descriptor;
+  private static final
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_core_MessageSignatureVerifyResult_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_core_RingMemberMessage_descriptor;
+  private static final
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_core_RingMemberMessage_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_core_TxInDescWithRingMessage_descriptor;
+  private static final
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_core_TxInDescWithRingMessage_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_core_GenerateUnsignedRawTxWithRingArgs_descriptor;
+  private static final
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_core_GenerateUnsignedRawTxWithRingArgs_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_core_GenerateUnsignedRawTxWithRingResult_descriptor;
+  private static final
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_core_GenerateUnsignedRawTxWithRingResult_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_core_GenerateSignedRawTxForCTAUTArgs_descriptor;
+  private static final
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_core_GenerateSignedRawTxForCTAUTArgs_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_core_GenerateSignedRawTxForCTAUTResult_descriptor;
+  private static final
+    com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_core_GenerateSignedRawTxForCTAUTResult_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -27026,9 +34246,34 @@ public final class Core {
       "ddressFromSerializedTxOutDataArgs\022\021\n\ttxV" +
       "ersion\030\001 \001(\r\022\033\n\023serializedTxOutData\030\002 \001(" +
       "\014\"E\n.DecodeCoinAddressFromSerializedTxOu" +
-      "tDataResult\022\023\n\013coinAddress\030\001 \001(\014B0\n\026info" +
-      ".abelian.sdk.protoZ\026abelian.info/sdk/pro" +
-      "tob\006proto3"
+      "tDataResult\022\023\n\013coinAddress\030\001 \001(\014\"\251\001\n\030Mes" +
+      "sageSignatureSignArgs\022\023\n\013abelAddress\030\001 \001" +
+      "(\014\022\017\n\007message\030\002 \001(\014\022\030\n\020spendKeyRootSeed\030" +
+      "\003 \001(\014\022\033\n\023serialNoKeyRootSeed\030\004 \001(\014\022\027\n\017vi" +
+      "ewKeyRootSeed\030\005 \001(\014\022\027\n\017detectorRootKey\030\006" +
+      " \001(\014\"/\n\032MessageSignatureSignResult\022\021\n\tsi" +
+      "gnature\030\001 \001(\014\"U\n\032MessageSignatureVerifyA" +
+      "rgs\022\023\n\013abelAddress\030\001 \001(\014\022\017\n\007message\030\002 \001(" +
+      "\014\022\021\n\tsignature\030\003 \001(\014\"-\n\034MessageSignature" +
+      "VerifyResult\022\r\n\005valid\030\001 \001(\010\"C\n\021RingMembe" +
+      "rMessage\022\014\n\004txID\030\001 \001(\014\022\r\n\005index\030\002 \001(\005\022\021\n" +
+      "\ttxOutData\030\003 \001(\014\"\264\001\n\027TxInDescWithRingMes" +
+      "sage\022\014\n\004txID\030\001 \001(\014\022\r\n\005index\030\002 \001(\005\022\023\n\013rin" +
+      "gVersion\030\003 \001(\r\022\027\n\017ringBlockHeight\030\004 \001(\005\022" +
+      "\020\n\010blockIDs\030\005 \003(\014\022(\n\007members\030\006 \003(\0132\027.cor" +
+      "e.RingMemberMessage\022\022\n\nisCoinbase\030\007 \001(\010\"" +
+      "\240\001\n!GenerateUnsignedRawTxWithRingArgs\0220\n" +
+      "\ttxInDescs\030\001 \003(\0132\035.core.TxInDescWithRing" +
+      "Message\022*\n\ntxOutDescs\030\002 \003(\0132\026.core.TxOut" +
+      "DescMessage\022\r\n\005txFee\030\003 \001(\003\022\016\n\006txMemo\030\004 \001" +
+      "(\014\"3\n#GenerateUnsignedRawTxWithRingResul" +
+      "t\022\014\n\004data\030\001 \001(\014\"x\n\037GenerateSignedRawTxFo" +
+      "rCTAUTArgs\0220\n\013transaction\030\001 \001(\0132\033.core.G" +
+      "enerateRawTxDataArgs\022\022\n\nautWitness\030\002 \001(\014" +
+      "\022\017\n\007chainID\030\003 \001(\005\"?\n!GenerateSignedRawTx" +
+      "ForCTAUTResult\022\014\n\004data\030\001 \001(\014\022\014\n\004txid\030\002 \001" +
+      "(\014B0\n\026info.abelian.sdk.protoZ\026abelian.in" +
+      "fo/sdk/protob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -27316,6 +34561,66 @@ public final class Core {
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_core_DecodeCoinAddressFromSerializedTxOutDataResult_descriptor,
         new java.lang.String[] { "CoinAddress", });
+    internal_static_core_MessageSignatureSignArgs_descriptor =
+      getDescriptor().getMessageTypes().get(47);
+    internal_static_core_MessageSignatureSignArgs_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_core_MessageSignatureSignArgs_descriptor,
+        new java.lang.String[] { "AbelAddress", "Message", "SpendKeyRootSeed", "SerialNoKeyRootSeed", "ViewKeyRootSeed", "DetectorRootKey", });
+    internal_static_core_MessageSignatureSignResult_descriptor =
+      getDescriptor().getMessageTypes().get(48);
+    internal_static_core_MessageSignatureSignResult_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_core_MessageSignatureSignResult_descriptor,
+        new java.lang.String[] { "Signature", });
+    internal_static_core_MessageSignatureVerifyArgs_descriptor =
+      getDescriptor().getMessageTypes().get(49);
+    internal_static_core_MessageSignatureVerifyArgs_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_core_MessageSignatureVerifyArgs_descriptor,
+        new java.lang.String[] { "AbelAddress", "Message", "Signature", });
+    internal_static_core_MessageSignatureVerifyResult_descriptor =
+      getDescriptor().getMessageTypes().get(50);
+    internal_static_core_MessageSignatureVerifyResult_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_core_MessageSignatureVerifyResult_descriptor,
+        new java.lang.String[] { "Valid", });
+    internal_static_core_RingMemberMessage_descriptor =
+      getDescriptor().getMessageTypes().get(51);
+    internal_static_core_RingMemberMessage_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_core_RingMemberMessage_descriptor,
+        new java.lang.String[] { "TxID", "Index", "TxOutData", });
+    internal_static_core_TxInDescWithRingMessage_descriptor =
+      getDescriptor().getMessageTypes().get(52);
+    internal_static_core_TxInDescWithRingMessage_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_core_TxInDescWithRingMessage_descriptor,
+        new java.lang.String[] { "TxID", "Index", "RingVersion", "RingBlockHeight", "BlockIDs", "Members", "IsCoinbase", });
+    internal_static_core_GenerateUnsignedRawTxWithRingArgs_descriptor =
+      getDescriptor().getMessageTypes().get(53);
+    internal_static_core_GenerateUnsignedRawTxWithRingArgs_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_core_GenerateUnsignedRawTxWithRingArgs_descriptor,
+        new java.lang.String[] { "TxInDescs", "TxOutDescs", "TxFee", "TxMemo", });
+    internal_static_core_GenerateUnsignedRawTxWithRingResult_descriptor =
+      getDescriptor().getMessageTypes().get(54);
+    internal_static_core_GenerateUnsignedRawTxWithRingResult_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_core_GenerateUnsignedRawTxWithRingResult_descriptor,
+        new java.lang.String[] { "Data", });
+    internal_static_core_GenerateSignedRawTxForCTAUTArgs_descriptor =
+      getDescriptor().getMessageTypes().get(55);
+    internal_static_core_GenerateSignedRawTxForCTAUTArgs_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_core_GenerateSignedRawTxForCTAUTArgs_descriptor,
+        new java.lang.String[] { "Transaction", "AutWitness", "ChainID", });
+    internal_static_core_GenerateSignedRawTxForCTAUTResult_descriptor =
+      getDescriptor().getMessageTypes().get(56);
+    internal_static_core_GenerateSignedRawTxForCTAUTResult_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_core_GenerateSignedRawTxForCTAUTResult_descriptor,
+        new java.lang.String[] { "Data", "Txid", });
     descriptor.resolveAllFeaturesImmutable();
   }
 
