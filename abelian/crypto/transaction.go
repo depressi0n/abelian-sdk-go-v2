@@ -1,23 +1,26 @@
 package crypto
 
 import (
+	"fmt"
 	"os"
 
 	api "github.com/abesuite/abec/sdkapi/v2"
+	"github.com/pqabelian/abelian-sdk-go-v2/abelian/internal/txrequest"
 )
 
 func GenerateTransferTransactionByRootSeeds(transactionRequest []byte, serializedCryptoSeeds [][]byte) ([]byte, []byte, error) {
-	var err error
-	cryptoRootSeeds := make([]*CryptoSeeds, len(serializedCryptoSeeds))
-	for i := 0; i < len(serializedCryptoSeeds); i++ {
-		cryptoRootSeeds[i], err = deserializeSeed(serializedCryptoSeeds[i])
+	if err := txrequest.ValidateRootSeedCount(transactionRequest, len(serializedCryptoSeeds)); err != nil {
+		return nil, nil, err
+	}
+	apiCryptoSeeds := make([]*api.CryptoRootSeed, len(serializedCryptoSeeds))
+	for i, serializedSeeds := range serializedCryptoSeeds {
+		currentRootSeed, err := deserializeSeed(serializedSeeds)
 		if err != nil {
 			return nil, nil, err
 		}
-	}
-	apiCryptoSeeds := make([]*api.CryptoRootSeed, len(cryptoRootSeeds))
-	for i := 0; i < len(cryptoRootSeeds); i++ {
-		currentRootSeed := cryptoRootSeeds[i]
+		if currentRootSeed.seedsType != seedsTypeRoot {
+			return nil, nil, fmt.Errorf("transaction input %d: %w", i, ErrMismatchedSeedType)
+		}
 		apiCryptoSeeds[i] = api.NewRootSeed(
 			currentRootSeed.cryptoScheme,
 			currentRootSeed.privacyLevel,

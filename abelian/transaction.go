@@ -10,6 +10,7 @@ import (
 	"github.com/abesuite/abec/abeutil"
 	api "github.com/abesuite/abec/sdkapi/v2"
 	"github.com/pqabelian/abelian-sdk-go-v2/abelian/crypto"
+	"github.com/pqabelian/abelian-sdk-go-v2/abelian/internal/txrequest"
 )
 
 type TxInDesc struct {
@@ -303,7 +304,7 @@ type SignedRawTx struct {
 	TxID string
 }
 
-func validateTransferAmounts(outputs []*TxOutDesc, fee int64) error {
+func validateTransferOutputsAndFee(outputs []*TxOutDesc, fee int64) error {
 	if fee < 0 || fee > int64(abeutil.MaxNeutrino) {
 		return fmt.Errorf("transaction fee must be between 0 and %d neutrinos", abeutil.MaxNeutrino)
 	}
@@ -314,6 +315,9 @@ func validateTransferAmounts(outputs []*TxOutDesc, fee int64) error {
 		if output.CoinValue < 0 || output.CoinValue > int64(abeutil.MaxNeutrino) {
 			return fmt.Errorf("transaction output %d amount must be between 0 and %d neutrinos", i, abeutil.MaxNeutrino)
 		}
+		if err := output.AbelAddress.Validate(); err != nil {
+			return fmt.Errorf("transaction output %d address: %w", i, err)
+		}
 	}
 	return nil
 }
@@ -321,7 +325,7 @@ func validateTransferAmounts(outputs []*TxOutDesc, fee int64) error {
 // GenerateUnsignedRawTx make an unsigned transaction,
 // which can be signed with singer key by calling GenerateSignedRawTx
 func GenerateUnsignedRawTx(txDesc *TxDesc) (*UnsignedRawTx, error) {
-	if err := validateTransferAmounts(txDesc.TxOutDescs, txDesc.TxFee); err != nil {
+	if err := validateTransferOutputsAndFee(txDesc.TxOutDescs, txDesc.TxFee); err != nil {
 		return nil, err
 	}
 
@@ -369,7 +373,7 @@ func GenerateUnsignedRawTx(txDesc *TxDesc) (*UnsignedRawTx, error) {
 // GenerateUnsignedRawTxWithRing make an unsigned transaction,
 // which can be signed with singer key by calling GenerateSignedRawTx
 func GenerateUnsignedRawTxWithRing(txDesc *TxDescWithRing) (*UnsignedRawTx, error) {
-	if err := validateTransferAmounts(txDesc.TxOutDescs, txDesc.TxFee); err != nil {
+	if err := validateTransferOutputsAndFee(txDesc.TxOutDescs, txDesc.TxFee); err != nil {
 		return nil, err
 	}
 
@@ -431,6 +435,9 @@ func GenerateUnsignedRawTxWithRing(txDesc *TxDescWithRing) (*UnsignedRawTx, erro
 
 // GenerateSignedRawTx signs the unsigned transaction using specified account
 func GenerateSignedRawTx(unsignedRawTx *UnsignedRawTx, signerAccounts []Account) (*SignedRawTx, error) {
+	if unsignedRawTx == nil {
+		return nil, fmt.Errorf("unsigned transaction is required")
+	}
 	if len(signerAccounts) == 0 {
 		return nil, fmt.Errorf("no singer specified")
 	}
@@ -447,6 +454,9 @@ func GenerateSignedRawTx(unsignedRawTx *UnsignedRawTx, signerAccounts []Account)
 	var err error
 	switch firstAccountType {
 	case AccountTypeSeeds:
+		if err := txrequest.ValidateRootSeedCount(unsignedRawTx.Data, len(signerAccounts)); err != nil {
+			return nil, err
+		}
 		seeds := make([]*api.CryptoRootSeed, 0, len(signerAccounts))
 		for i := 0; i < len(signerAccounts); i++ {
 			coinSerialNumberKeyMaterial, coinValueKeyMaterial, coinDetectorKeyMaterial := signerAccounts[i].ViewKeyMaterial()
@@ -511,6 +521,9 @@ func GenerateSignedRawTx(unsignedRawTx *UnsignedRawTx, signerAccounts []Account)
 }
 
 func GenerateSignedRawTxForCTAUT(unsignedRawTx *UnsignedRawTx, signerAccounts []Account) (*SignedRawTx, error) {
+	if unsignedRawTx == nil {
+		return nil, fmt.Errorf("unsigned transaction is required")
+	}
 	if len(signerAccounts) == 0 {
 		return nil, fmt.Errorf("no singer specified")
 	}
@@ -527,6 +540,9 @@ func GenerateSignedRawTxForCTAUT(unsignedRawTx *UnsignedRawTx, signerAccounts []
 	var err error
 	switch firstAccountType {
 	case AccountTypeSeeds:
+		if err := txrequest.ValidateRootSeedCount(unsignedRawTx.Data, len(signerAccounts)); err != nil {
+			return nil, err
+		}
 		seeds := make([]*api.CryptoRootSeed, 0, len(signerAccounts))
 		for i := 0; i < len(signerAccounts); i++ {
 			coinSerialNumberKeyMaterial, coinValueKeyMaterial, coinDetectorKeyMaterial := signerAccounts[i].ViewKeyMaterial()

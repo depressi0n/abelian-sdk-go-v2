@@ -6,6 +6,21 @@ import (
 	"testing"
 )
 
+func TestRootSeedSigningRejectsRandSeeds(t *testing.T) {
+	seeds, err := GenerateSeed(CryptoSchemePQRingCT, PrivacyLevelFullPrivacyPre)
+	if err != nil {
+		t.Fatal(err)
+	}
+	encoded, err := seeds.Serialize()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if data, id, err := GenerateTransferTransactionByRootSeeds([]byte{1}, [][]byte{encoded}); data != nil ||
+		id != nil || !errors.Is(err, ErrMismatchedSeedType) {
+		t.Fatalf("expected a root seed type error, got %v", err)
+	}
+}
+
 func TestCryptoSeedsRejectInvalidLengths(t *testing.T) {
 	const scheme, privacy = CryptoSchemePQRingCT, PrivacyLevelFullPrivacyPre
 	size, err := GetCryptoSchemeParamSeedBytesLen(scheme)
