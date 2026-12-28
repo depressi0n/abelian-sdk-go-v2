@@ -2,6 +2,7 @@ package main
 
 /*
 #include <memory.h>
+#include <stdlib.h>
 */
 import "C"
 
@@ -62,6 +63,11 @@ func packToRetData(data []byte) *C.char {
 	}
 
 	return (*C.char)(retData)
+}
+
+// Go callers of the native exports own the result just like C callers do.
+func freeResult(data unsafe.Pointer) {
+	C.free(data)
 }
 
 // recoverResult contains unexpected Go panics within the C call. Expected errors

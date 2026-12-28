@@ -96,6 +96,9 @@ func TestNativeMalformedProtobuf(t *testing.T) {
 		"MessageSignatureVerify":                                returnsNull(MessageSignatureVerify),
 		"GenerateUnsignedRawTxWithRing":                         returnsNull(GenerateUnsignedRawTxWithRing),
 		"GenerateSignedRawTxForCTAUT":                           returnsNull(GenerateSignedRawTxForCTAUT),
+		"PrepareAuthorizeTransferTx":                            returnsNull(PrepareAuthorizeTransferTx),
+		"AuthorizeRawTransferTx":                                returnsNull(AuthorizeRawTransferTx),
+		"AssembleAuthorizedRawTransferTx":                       returnsNull(AssembleAuthorizedRawTransferTx),
 	}
 	for name, call := range exports {
 		t.Run(name, func(t *testing.T) {
@@ -121,6 +124,9 @@ func TestNativeCoreErrors(t *testing.T) {
 		"message-verify": returnsNull(MessageSignatureVerify),
 		"ring-request":   returnsNull(GenerateUnsignedRawTxWithRing),
 		"ctaut":          returnsNull(GenerateSignedRawTxForCTAUT),
+		"prepare":        returnsNull(PrepareAuthorizeTransferTx),
+		"authorize":      returnsNull(AuthorizeRawTransferTx),
+		"assemble":       returnsNull(AssembleAuthorizedRawTransferTx),
 	} {
 		t.Run(name, func(t *testing.T) {
 			if !call(nil) {

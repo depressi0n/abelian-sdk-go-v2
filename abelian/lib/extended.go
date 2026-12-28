@@ -175,16 +175,7 @@ func GenerateSignedRawTxForCTAUT(argsData []byte) (ret *C.char) {
 	}
 	unsigned := &abelian.UnsignedRawTx{Data: args.Transaction.SerializedTxRequest, AutWitness: args.AutWitness}
 	signed, err := abelian.GenerateSignedRawTxForCTAUT(unsigned, signers)
-	if err != nil {
-		return nil
-	}
-	// The signer attaches the witness verbatim. The script parser checks its hash when present.
-	script, err := abelian.ExtractAutScriptFromHostTx(signed.Data)
-	if err != nil || script == nil {
-		return nil
-	}
-	registration := script.Type() == abelian.CTAUTTypeRegistration || script.Type() == abelian.CTAUTTypeReRegistration
-	if registration != (len(args.AutWitness) == 0) {
+	if err != nil || !validTransferWitness(signed.Data, args.AutWitness, true) {
 		return nil
 	}
 	txid, err := chainhash.NewHashFromStr(signed.TxID)
@@ -192,4 +183,17 @@ func GenerateSignedRawTxForCTAUT(argsData []byte) (ret *C.char) {
 		return nil
 	}
 	return marshalResultAndPackToRetData(&pb.GenerateSignedRawTxForCTAUTResult{Data: signed.Data, Txid: txid[:]})
+}
+
+// The SDK attaches the witness verbatim. The script parser checks its hash when present.
+func validTransferWitness(data, witness []byte, requireCTAUT bool) bool {
+	script, err := abelian.ExtractAutScriptFromHostTx(data)
+	if err != nil {
+		return false
+	}
+	if script == nil {
+		return !requireCTAUT && len(witness) == 0
+	}
+	registration := script.Type() == abelian.CTAUTTypeRegistration || script.Type() == abelian.CTAUTTypeReRegistration
+	return registration == (len(witness) == 0)
 }

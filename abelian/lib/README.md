@@ -37,6 +37,30 @@ For ordinary ABEL transfers use `GenerateRawTxData`. Both signing functions
 return full transaction bytes and a raw `txid`. Reverse the ID bytes before
 hex encoding for display.
 
+### Separate transfer authorizations
+
+This flow supports PseudonymCT inputs with one ring member each and PseudonymCT
+outputs. It works for ABEL and CTAUT transactions. Keep the root seeds on each
+signer's device.
+
+1. Call `PrepareAuthorizeTransferTx` with the unsigned `data` as
+   `serializedTxRequest`. Keep the returned `serializedRawTxTemplate` unchanged.
+   The template excludes witnesses, even if you supplied `autWitness` here.
+2. Call `AuthorizeRawTransferTx` once per distinct input coin address. Pass the
+   original request, the same template, the zero-based index of that address's
+   first input in `signIdx`, and the signer's `chainID`, `spendKeyRootSeed`,
+   `viewKeyRootSeed` and `detectorRootKey`. Each result pairs a public key with
+   its signature.
+3. Call `AssembleAuthorizedRawTransferTx` with the template and the decoded
+   authorization results in `authorizations`, ordered by increasing `signIdx`.
+   Supply the original `autWitness` for CTAUT mint, transfer or burn. Leave it
+   empty for ordinary ABEL transfers, registration and re-registration.
+   The result contains full transaction `data` and the raw `txid` as above.
+
+Assembly does not verify the signatures against the spent outputs. The
+[offline test](authorize_test.go) shows how to verify the assembled transaction
+with the original ring members.
+
 [![GitHub Release](https://img.shields.io/badge/Latest%20release-1.0.0-blue.svg)]()
 [![Made with Java](https://img.shields.io/badge/Powered%20by-Go-lightblue.svg)](https://www.java.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg)](https://opensource.org/licenses/MIT)

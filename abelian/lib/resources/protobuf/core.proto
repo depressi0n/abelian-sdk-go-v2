@@ -306,3 +306,39 @@ message GenerateSignedRawTxForCTAUTResult {
   bytes data = 1;
   bytes txid = 2; // Same internal byte order as GenerateRawTxDataResult.
 }
+
+message PrepareAuthorizeTransferTxArgs {
+  bytes serializedTxRequest = 1;
+  bytes autWitness = 2; // Optional. Keep it separately for assembly.
+}
+
+message PrepareAuthorizeTransferTxResult {
+  bytes serializedRawTxTemplate = 1; // Does not include witnesses.
+}
+
+message AuthorizeRawTransferTxArgs {
+  bytes serializedTxRequest = 1;
+  bytes serializedRawTxTemplate = 2;
+  int32 signIdx = 3; // Zero-based index of the first input for this coin address.
+  int32 chainID = 4;
+  // Only PseudonymCT root-seed accounts are supported.
+  bytes spendKeyRootSeed = 5;
+  bytes viewKeyRootSeed = 6;
+  bytes detectorRootKey = 7;
+}
+
+message AuthorizeRawTransferTxResult {
+  bytes serializedAddressPublicKeyForSingle = 1;
+  bytes serializedSimpleSignatureMLP = 2;
+}
+
+message AssembleAuthorizedRawTransferTxArgs {
+  bytes serializedRawTxTemplate = 1;
+  repeated AuthorizeRawTransferTxResult authorizations = 2; // In first-input order.
+  bytes autWitness = 3;
+}
+
+message AssembleAuthorizedRawTransferTxResult {
+  bytes data = 1;
+  bytes txid = 2; // Same internal byte order as GenerateRawTxDataResult.
+}

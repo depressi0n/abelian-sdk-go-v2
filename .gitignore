@@ -1,4 +1,5 @@
 lib/proto
+/abelian/lib/build/
 
 # Local SDK and example data
 .abelian/
